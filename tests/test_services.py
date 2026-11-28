@@ -242,3 +242,22 @@ def test_volumes_create_an_external_volume() -> None:
     assert (v.volume_type, v.storage_location, v.storage_path) == ("EXTERNAL", "landing", "orders")
     volumes.create("sales", "sales", "landing", "raw")
     assert json.loads(sent[-1].content) == {"name": "raw", "volume_type": "MANAGED"}
+
+
+def test_storage_location_grants() -> None:
+    """ai-portal-data data-file-arrival FA8 (catalog 1.14): CREATE EXTERNAL VOLUME granted on a storage location."""
+    sent: list[httpx.Request] = []
+    grants = {"grants": [{"group": "CUST_data", "privilege": "CREATE EXTERNAL VOLUME", "granted_by": "admin",
+                          "granted_at": "2026-11-28T12:00:00Z"}]}  # fmt: skip
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        return httpx.Response(200, json=grants)
+
+    locations = services.StorageLocations(Http("https://portal.example.org", None, transport=httpx.MockTransport(answer)))
+    got = locations.permissions("landing")
+    assert (sent[-1].method, sent[-1].url.path) == ("GET", "/api/data/v1/storage-locations/landing/permissions")
+    assert [(g.group, g.privilege) for g in got.grants] == [("CUST_data", "CREATE EXTERNAL VOLUME")]
+    locations.update_permissions("landing", grants=[{"group": "CUST_data", "privilege": "CREATE EXTERNAL VOLUME"}])
+    assert sent[-1].method == "PUT"
+    assert json.loads(sent[-1].content) == {"grants": [{"group": "CUST_data", "privilege": "CREATE EXTERNAL VOLUME"}]}

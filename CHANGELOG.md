@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `storage_locations.permissions()` and `update_permissions(name, grants=[...])`: `data.admin` grants
+  `CREATE EXTERNAL VOLUME` on a storage location to a group, as Unity Catalog; a workspace administrator in a granted
+  group may then create an external volume over it. Contract refreshed: catalog 1.14 (ai-portal-data data-file-arrival
+  FA8, task 2.5b, #974).
 - `volumes.stream()` answers a volume file in chunks (`chunk_size`, default 1 MiB), never whole in memory; a refusal
   raises before the first chunk, and closing the iterator ends the download. `volumes.download_to()` streams it into a
   binary file or a local path, and answers the bytes written; a path is written beside it and renamed into place only
