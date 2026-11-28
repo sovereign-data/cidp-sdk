@@ -174,7 +174,7 @@ cidp bundle deploy etl --target dev      # deploy the default branch's bundle; e
 cidp bundle destroy etl --yes            # undeploy every job; history stays
 cidp grants list catalog sales
 cidp grants add schema sales.tpch SG-Analysts SELECT "USE SCHEMA"   # or remove
-cidp volumes ls raw.docs                 # also list, put, get
+cidp volumes ls raw.docs                 # also list, put, get (get streams: never whole in memory)
 cidp ingest orders.csv --table tpch.orders --mode append   # into the home catalog
 cidp ingest orders.csv --table tpch.orders --catalog finance   # into another read-write catalog
 cidp statements submit|get|cancel|result

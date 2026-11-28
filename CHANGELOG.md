@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- `volumes.stream()` answers a volume file in chunks (`chunk_size`, default 1 MiB), never whole in memory; a refusal
+  raises before the first chunk, and closing the iterator ends the download. `volumes.download_to()` streams it into a
+  binary file or a local path, and answers the bytes written; a path is written beside it and renamed into place only
+  when the download is complete (owner-readable only, as `tempfile` makes it), so a broken download leaves no partial
+  file. `volumes.download()` still answers bytes. `cidp volumes get` now streams (ai-portal-data data-cli-coverage
+  5.2).
+- `volumes.create()` takes `storage_location` and `storage_path` for an external volume over a registered storage
+  location's prefix (`data.admin` only; deleting it keeps the files); `VolumeInfo` names `volume_type`,
+  `storage_location` and `storage_path`. Contract refreshed: catalog 1.13 (ai-portal-data data-file-arrival FA5, #964).
 - `lineage.get` takes `columns="all"` (the edges of every column, not one `column` at a time) and
   `indirect="dataset"` (the table-level join, filter and group by inputs), as the data service's governance 1.27
   allows (ai-portal-data data-dbt-lineage-quality, DL-5 and DL-6).

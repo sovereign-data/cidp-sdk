@@ -7,7 +7,7 @@ first use (``PreviewWarning``). ``internal`` operations, the data UI's own, are 
 without notice.
 """
 
-# contract sha256: 8dd2b82734904236c53af4d3a7db04c7b5e2e081f8a47e2b64cede6bab86c25b
+# contract sha256: e21750b8aa114e3e8be33625b6c43f684f5a62d6e4245566b882931cfc7a0342
 # ruff: noqa: E501
 
 OPERATIONS: dict[str, tuple[str, str, str, str]] = {

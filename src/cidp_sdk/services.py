@@ -11,8 +11,11 @@ listing answered in one page is a list.
 
 from __future__ import annotations
 
+import contextlib
 import functools
 import json
+import os
+import tempfile
 import warnings
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from typing import IO, Any, TypeVar
@@ -323,6 +326,20 @@ class Views(_Service):
                               m.ViewInfo)  # fmt: skip
 
 
+def _copy(chunks: Iterator[bytes], to: IO[bytes]) -> int:
+    """Write every chunk to ``to``; the bytes written. The chunks' connection is closed whatever happens."""
+    written = 0
+    try:
+        for chunk in chunks:
+            to.write(chunk)
+            written += len(chunk)
+    finally:
+        close = getattr(chunks, "close", None)
+        if close:
+            close()
+    return written
+
+
 class Volumes(_Service):
     def _path(self, slug: str, catalog: str, schema: str, *rest: str) -> str:
         return _p("workspaces", slug, "catalogs", catalog, "schemas", schema, "volumes", *rest)
@@ -333,9 +350,15 @@ class Volumes(_Service):
 
     @op("volumes_create")
     def create(self, slug: str, catalog: str, schema: str, name: str, *, comment: str | None = None,
-               owner_group: str | None = None) -> m.VolumeInfo:  # fmt: skip
-        return self._http.send("POST", self._path(slug, catalog, schema), m.VolumeInfo,
-                               _body(m.VolumeCreate, name=name, comment=comment, owner_group=owner_group))  # fmt: skip
+               owner_group: str | None = None, storage_location: str | None = None,
+               storage_path: str | None = None) -> m.VolumeInfo:  # fmt: skip
+        """A managed volume; with ``storage_location`` and ``storage_path``, an external one over that prefix of a
+        registered storage location (``data.admin`` only; deleting it keeps the files)."""
+        external = storage_location is not None or storage_path is not None
+        body = _body(m.VolumeCreate, name=name, comment=comment, owner_group=owner_group,
+                     volume_type="EXTERNAL" if external else None, storage_location=storage_location,
+                     storage_path=storage_path)  # fmt: skip
+        return self._http.send("POST", self._path(slug, catalog, schema), m.VolumeInfo, body)
 
     @op("volumes_get")
     def get(self, slug: str, catalog: str, schema: str, volume: str) -> m.VolumeInfo:
@@ -362,8 +385,39 @@ class Volumes(_Service):
 
     @op("volumes_files_download")
     def download(self, slug: str, catalog: str, schema: str, volume: str, path: str) -> bytes:
-        return self._http.call("GET", self._path(slug, catalog, schema, volume, "files", "content"),
-                               params={"path": path}).content  # fmt: skip
+        """The file at ``path``, whole in memory; for a large file use ``stream`` or ``download_to``."""
+        return b"".join(self.stream(slug, catalog, schema, volume, path))
+
+    @op("volumes_files_download")
+    def stream(self, slug: str, catalog: str, schema: str, volume: str, path: str, *,
+               chunk_size: int = 1 << 20) -> Iterator[bytes]:  # fmt: skip
+        """The file at ``path`` in chunks of at most ``chunk_size`` bytes, never whole in memory. A refusal (404,
+        403) raises here, before the first chunk; close the iterator to stop early."""
+        return self._http.chunks(self._path(slug, catalog, schema, volume, "files", "content"),
+                                 params={"path": path}, chunk_size=chunk_size)  # fmt: skip
+
+    @op("volumes_files_download")
+    def download_to(self, slug: str, catalog: str, schema: str, volume: str, path: str,
+                    to: str | os.PathLike[str] | IO[bytes], *, chunk_size: int = 1 << 20) -> int:  # fmt: skip
+        """Stream the file at ``path`` into ``to`` (a binary file, or a local path) and answer the bytes written. A
+        local path is written beside it first and renamed into place only when the download is complete, so a
+        broken download never leaves a partial file there."""
+        chunks = self.stream(slug, catalog, schema, volume, path, chunk_size=chunk_size)
+        if not isinstance(to, (str, os.PathLike)):
+            written = _copy(chunks, to)
+            to.flush()
+            return written
+        target = os.fspath(to)
+        fd, part = tempfile.mkstemp(prefix=".cidp-", suffix=".part", dir=os.path.dirname(target) or ".")
+        try:
+            with os.fdopen(fd, "wb") as f:
+                written = _copy(chunks, f)
+            os.replace(part, target)
+        except BaseException:
+            with contextlib.suppress(OSError):
+                os.unlink(part)
+            raise
+        return written
 
     @op("volumes_files_delete")
     def delete_file(self, slug: str, catalog: str, schema: str, volume: str, path: str) -> None:

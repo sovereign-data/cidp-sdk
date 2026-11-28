@@ -1027,12 +1027,16 @@ def volumes_get(
     to: Annotated[Path | None, typer.Option("--out", help="Write it here (default: stdout)")] = None,
     catalog: CatalogOpt = None,
 ) -> None:  # fmt: skip
-    """Download a file of a volume."""
+    """Download a file of a volume, streamed (never whole in memory)."""
     schema, name = _split(volume)
 
     def work(client: CIDPClient, state: State) -> None:
         slug, cat = _catalog(client, catalog)
-        _write_bytes(client.volumes.download(slug, cat, schema, name, path), to)
+        if to is not None:
+            written = client.volumes.download_to(slug, cat, schema, name, path, to)
+            err.print(f"Wrote {written} bytes to {to}.", markup=False)
+        else:
+            client.volumes.download_to(slug, cat, schema, name, path, typer.get_binary_stream("stdout"))
 
     _run(ctx, work)
 
