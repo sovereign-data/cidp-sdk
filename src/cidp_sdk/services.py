@@ -241,6 +241,17 @@ class StorageLocations(_Service):
     def delete(self, name: str) -> None:
         self._http.call("DELETE", _p("storage-locations", name))
 
+    @op("storage_locations_permissions_get")
+    def permissions(self, name: str) -> m.StorageLocationPermissions:
+        return self._http.get(_p("storage-locations", name, "permissions"), m.StorageLocationPermissions)
+
+    @op("storage_locations_permissions_update")
+    def update_permissions(
+        self, name: str, *, grants: Sequence[Mapping[str, Any] | m.StorageLocationGrant]
+    ) -> m.StorageLocationPermissions:
+        return self._http.send("PUT", _p("storage-locations", name, "permissions"), m.StorageLocationPermissions,
+                               _body(m.StorageLocationPermissionsUpdate, grants=list(grants)))  # fmt: skip
+
 
 class Schemas(_Service):
     @op("schemas_list")

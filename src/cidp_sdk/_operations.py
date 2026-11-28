@@ -7,7 +7,7 @@ first use (``PreviewWarning``). ``internal`` operations, the data UI's own, are 
 without notice.
 """
 
-# contract sha256: e21750b8aa114e3e8be33625b6c43f684f5a62d6e4245566b882931cfc7a0342
+# contract sha256: 2367e0e5ddb0c25be4ef1158b21dc7ef5e09251266e6328cb90f4374e6a15e65
 # ruff: noqa: E501
 
 OPERATIONS: dict[str, tuple[str, str, str, str]] = {
@@ -191,6 +191,8 @@ OPERATIONS: dict[str, tuple[str, str, str, str]] = {
     'storage_locations_create': ('POST', '/storage-locations', 'stable', 'catalog'),
     'storage_locations_delete': ('DELETE', '/storage-locations/{storage_location}', 'stable', 'catalog'),
     'storage_locations_list': ('GET', '/storage-locations', 'stable', 'catalog'),
+    'storage_locations_permissions_get': ('GET', '/storage-locations/{storage_location}/permissions', 'stable', 'catalog'),
+    'storage_locations_permissions_update': ('PUT', '/storage-locations/{storage_location}/permissions', 'stable', 'catalog'),
     'storage_locations_update': ('PATCH', '/storage-locations/{storage_location}', 'stable', 'catalog'),
     'storage_notifications': ('POST', '/storage/notifications/{source}', 'stable', 'ingest'),
     'subjects_erase': ('POST', '/subjects/{subject}/erase', 'preview', 'admin'),
