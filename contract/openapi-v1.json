@@ -6,7 +6,7 @@
     "x-service-versions": {
       "admin": "1.3",
       "audit": "1.5",
-      "catalog": "1.12",
+      "catalog": "1.13",
       "governance": "1.28",
       "iceberg": "1.0",
       "ingest": "1.4",
@@ -483,7 +483,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view",
         "x-rate-class": "read",
@@ -621,7 +621,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -778,7 +778,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; a workspace the caller can see (in the handler)",
         "x-rate-class": "read",
@@ -924,7 +924,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; operate on the workspace",
         "x-rate-class": "write",
@@ -1052,7 +1052,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -1182,7 +1182,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "preview",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -1300,7 +1300,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "internal",
         "x-permission": "data.admin",
         "x-rate-class": "admin"
@@ -1417,7 +1417,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "internal",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -1588,7 +1588,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -1734,7 +1734,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; data.admin or the workspace's admin group (in the handler)",
         "x-rate-class": "write",
@@ -1896,7 +1896,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2034,7 +2034,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2166,7 +2166,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -2319,7 +2319,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2464,7 +2464,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -2635,7 +2635,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2773,7 +2773,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -2891,7 +2891,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -3048,7 +3048,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "search"
@@ -3203,7 +3203,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin; data.view; view on the workspace",
         "x-rate-class": "search"
@@ -3364,7 +3364,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin"
@@ -3501,7 +3501,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -3630,7 +3630,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -3741,7 +3741,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -3921,7 +3921,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -4077,7 +4077,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -4253,7 +4253,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -4418,7 +4418,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -4609,7 +4609,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -4811,7 +4811,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -4968,7 +4968,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; operate on the workspace",
         "x-rate-class": "write",
@@ -5260,7 +5260,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -5443,7 +5443,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query"
@@ -5605,7 +5605,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -5803,7 +5803,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -5992,7 +5992,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -6175,7 +6175,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -25755,7 +25755,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view",
         "x-rate-class": "search"
@@ -25911,7 +25911,7 @@
         },
         "x-paged": false,
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a privilege on the volume (in the handler)",
         "x-rate-class": "read"
@@ -25921,7 +25921,7 @@
           "volumes"
         ],
         "summary": "Volumes Create",
-        "description": "A managed volume in an existing schema, owned by a group of the workspace the caller is in. The schema is\nlisted from Polaris as the person.\n\nStability: stable. Permission: data.view; view on the workspace; a workspace operator (in the handler).",
+        "description": "A volume in an existing schema, owned by a group of the workspace the caller is in. The schema is listed from\nPolaris as the person. An external volume (``data.admin`` only) keeps its files below a storage location; its\nprefix may not overlap a catalog, a schema or another volume, and deleting it leaves the files (FA5).\n\nStability: stable. Permission: data.view; view on the workspace; a workspace operator (in the handler).",
         "operationId": "volumes_create",
         "parameters": [
           {
@@ -26055,7 +26055,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a workspace operator (in the handler)",
         "x-rate-class": "write",
@@ -26237,7 +26237,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a privilege on the volume (in the handler)",
         "x-rate-class": "read",
@@ -26405,7 +26405,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -26584,7 +26584,7 @@
         },
         "x-paged": false,
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; READ VOLUME (in the handler)",
         "x-rate-class": "read",
@@ -26760,7 +26760,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; WRITE VOLUME; scanned before it is stored (in the handler)",
         "x-rate-class": "ingest",
@@ -26908,7 +26908,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; WRITE VOLUME (in the handler)",
         "x-rate-class": "write",
@@ -27075,7 +27075,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; READ VOLUME (in the handler)",
         "x-rate-class": "read",
@@ -27258,7 +27258,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a privilege on the volume (in the handler)",
         "x-rate-class": "read"
@@ -27430,7 +27430,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -27624,7 +27624,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.12",
+        "x-service-version": "1.13",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -57336,6 +57336,42 @@
             ],
             "title": "Owner Group",
             "description": "None: the workspace's admin group"
+          },
+          "volume_type": {
+            "type": "string",
+            "enum": [
+              "MANAGED",
+              "EXTERNAL"
+            ],
+            "title": "Volume Type",
+            "description": "EXTERNAL: over storage_path below storage_location; data.admin only (FA5)",
+            "default": "MANAGED"
+          },
+          "storage_location": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storage Location",
+            "description": "EXTERNAL: a registered storage location"
+          },
+          "storage_path": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storage Path",
+            "description": "EXTERNAL: the prefix below the location"
           }
         },
         "additionalProperties": false,
@@ -57561,9 +57597,36 @@
           },
           "volume_type": {
             "type": "string",
-            "const": "MANAGED",
+            "enum": [
+              "MANAGED",
+              "EXTERNAL"
+            ],
             "title": "Volume Type",
             "default": "MANAGED"
+          },
+          "storage_location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storage Location",
+            "description": "EXTERNAL: the storage location it sits in"
+          },
+          "storage_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storage Path",
+            "description": "EXTERNAL: its prefix below the storage location"
           },
           "comment": {
             "anyOf": [

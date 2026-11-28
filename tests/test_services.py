@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import importlib.util
 import inspect
+import io
+import json
 import re
 import warnings
 from collections.abc import Callable, Iterator
@@ -23,6 +25,7 @@ import pytest
 from cidp_sdk import PreviewWarning, services
 from cidp_sdk._http import Http
 from cidp_sdk._operations import INTERNAL_OPERATIONS, OPERATIONS
+from cidp_sdk.errors import NotFound, TransportError
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "/api/data/v1"
@@ -35,6 +38,7 @@ WHOLE = {
     "changes": [{"principal": "SG-A", "add": ["SELECT"]}],
     "grants": [],
     "ids": ["a"],
+    "to": io.BytesIO(),
 }
 
 
@@ -141,3 +145,100 @@ def test_lineage_get_sends_columns_and_indirect() -> None:
     with pytest.raises(pydantic.ValidationError):
         service.get("sales", "finance", "raw", "orders", columns="all", indirect="dataset")
     assert dict(sent[-1].url.params) == {"columns": "all", "indirect": "dataset"}
+
+
+class _Body(httpx.SyncByteStream):
+    """An answer body sent in pieces, which can break off after ``fail_after`` of them."""
+
+    def __init__(self, pieces: list[bytes], fail_after: int | None = None):
+        self.pieces, self.fail_after, self.sent, self.closed = pieces, fail_after, 0, False
+
+    def __iter__(self) -> Iterator[bytes]:
+        for piece in self.pieces:
+            if self.fail_after is not None and self.sent >= self.fail_after:
+                raise httpx.ReadError("connection reset")
+            self.sent += 1
+            yield piece
+
+    def close(self) -> None:
+        self.closed = True
+
+
+def _volumes(answer: Callable[[httpx.Request], httpx.Response]) -> services.Volumes:
+    return services.Volumes(Http("https://portal.example.org", None, transport=httpx.MockTransport(answer)))
+
+
+VOL = ("sales", "sales", "landing", "raw")
+
+
+def test_volumes_stream_answers_chunks_and_closes_the_connection() -> None:
+    """data-cli-coverage 5.2: a download is streamed in chunks, never whole in memory, and the connection closes."""
+    body = _Body([b"a" * 700, b"b" * 700, b"c" * 100])
+    sent: list[httpx.Request] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        return httpx.Response(200, stream=body, headers={"content-type": "application/octet-stream"})
+
+    volumes = _volumes(answer)
+    chunks = volumes.stream(*VOL, "in/a.bin", chunk_size=512)
+    assert sent and sent[0].url.params["path"] == "in/a.bin"
+    assert body.sent == 0  # nothing read before the caller asks
+    got = list(chunks)
+    assert all(len(c) <= 512 for c in got) and len(got) >= 3
+    assert b"".join(got) == b"a" * 700 + b"b" * 700 + b"c" * 100
+    assert body.closed
+
+    stopped = _Body([b"x" * 10] * 5)
+    early = _volumes(lambda r: httpx.Response(200, stream=stopped)).stream(*VOL, "in/a.bin", chunk_size=10)
+    next(early)
+    early.close()
+    assert stopped.closed and stopped.sent < 5
+    assert volumes.download(*VOL, "in/a.bin") == b"a" * 700 + b"b" * 700 + b"c" * 100  # whole, as before
+
+
+def test_volumes_stream_raises_a_refusal_before_the_first_chunk() -> None:
+    volumes = _volumes(lambda r: httpx.Response(404, json={"error_code": "not_found", "message": "no such file"}))
+    with pytest.raises(NotFound):
+        volumes.stream(*VOL, "in/missing.bin")
+    with pytest.raises(NotFound):
+        volumes.download_to(*VOL, "in/missing.bin", io.BytesIO())
+
+
+def test_volumes_download_to_writes_whole_files_only(tmp_path: Path) -> None:
+    """A complete download is renamed into place; a broken one leaves the old file and no part file."""
+    target = tmp_path / "a.bin"
+    good = _volumes(lambda r: httpx.Response(200, stream=_Body([b"12345", b"67890"])))
+    assert good.download_to(*VOL, "in/a.bin", target, chunk_size=4) == 10
+    assert target.read_bytes() == b"1234567890"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["a.bin"]
+
+    broken = _volumes(lambda r: httpx.Response(200, stream=_Body([b"new", b"data", b"lost"], fail_after=2)))
+    with pytest.raises(TransportError, match="broke off"):
+        broken.download_to(*VOL, "in/a.bin", str(target))
+    assert target.read_bytes() == b"1234567890"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["a.bin"]
+
+    out = io.BytesIO()
+    assert good.download_to(*VOL, "in/a.bin", out) == 10 and out.getvalue() == b"1234567890"
+
+
+def test_volumes_create_an_external_volume() -> None:
+    """ai-portal-data data-file-arrival FA5 (catalog 1.13): an external volume over a storage location's prefix."""
+    sent: list[httpx.Request] = []
+    info = {"volume_id": "v1", "name": "orders", "catalog_name": "sales", "schema_name": "landing",
+            "full_name": "sales.landing.orders", "volume_type": "EXTERNAL", "storage_location": "landing",
+            "storage_path": "orders", "comment": None, "owner_group": None, "privileges": ["READ VOLUME"],
+            "read_only": False, "created_at": "2026-11-28T12:00:00Z", "created_by": "admin"}  # fmt: skip
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        return httpx.Response(201, json=info)
+
+    volumes = _volumes(answer)
+    v = volumes.create("sales", "sales", "landing", "orders", storage_location="landing", storage_path="orders")
+    assert json.loads(sent[-1].content) == {"name": "orders", "volume_type": "EXTERNAL",
+                                            "storage_location": "landing", "storage_path": "orders"}  # fmt: skip
+    assert (v.volume_type, v.storage_location, v.storage_path) == ("EXTERNAL", "landing", "orders")
+    volumes.create("sales", "sales", "landing", "raw")
+    assert json.loads(sent[-1].content) == {"name": "raw", "volume_type": "MANAGED"}

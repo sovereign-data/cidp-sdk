@@ -216,6 +216,38 @@ class Http:
             raise TransportError(f"GET {API}{path}: the stream broke off ({type(e).__name__})",
                                  code="transport", request_id=rid) from None  # fmt: skip
 
+    def chunks(self, path: str, *, params: Mapping[str, Any] | None = None,
+               chunk_size: int = 1 << 20) -> Iterator[bytes]:  # fmt: skip
+        """A GET answer's body in chunks of at most ``chunk_size`` bytes, never whole in memory. The request is sent
+        and its status checked before this returns (an answer of 400 or more raises as ``call`` does); the
+        connection is closed when the chunks run out, or when the iterator is closed or dropped."""
+        rid = uuid.uuid4().hex
+        query = {k: v for k, v in (params or {}).items() if v is not None}
+        log.debug("GET %s%s (download) request_id=%s", API, path, rid)
+        try:
+            r = self._client.send(self._client.build_request("GET", path, params=query, headers={"X-Request-Id": rid}),
+                                  stream=True)  # fmt: skip
+        except httpx.HTTPError as e:
+            raise TransportError(f"GET {API}{path}: the service did not answer ({type(e).__name__})",
+                                 code="transport", request_id=rid) from None  # fmt: skip
+        if r.status_code >= 400:
+            try:
+                r.read()
+            finally:
+                r.close()
+            raise _error("GET", path, r, rid)
+
+        def body() -> Iterator[bytes]:
+            try:
+                yield from r.iter_bytes(chunk_size)
+            except httpx.HTTPError as e:
+                raise TransportError(f"GET {API}{path}: the download broke off ({type(e).__name__})",
+                                     code="transport", request_id=rid) from None  # fmt: skip
+            finally:
+                r.close()
+
+        return body()
+
     def get(self, path: str, model: type[T], /, **params: Any) -> T:
         return model.model_validate(self.call("GET", path, params=params).json())
 

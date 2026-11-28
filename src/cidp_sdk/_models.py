@@ -4,7 +4,7 @@ Do not edit: `make sdk-models` writes this file (scripts/sdk_models.py). Unknown
 accepts values added within v1, so a newer service does not break this SDK.
 """
 
-# contract sha256: 8dd2b82734904236c53af4d3a7db04c7b5e2e081f8a47e2b64cede6bab86c25b
+# contract sha256: e21750b8aa114e3e8be33625b6c43f684f5a62d6e4245566b882931cfc7a0342
 # ruff: noqa: E501
 
 from __future__ import annotations
@@ -2830,6 +2830,9 @@ class VolumeCreate(_Model):
     name: str
     comment: str | None = None
     owner_group: str | None = Field(default=None, description="None: the workspace's admin group")
+    volume_type: Literal['MANAGED', 'EXTERNAL'] | str = Field(default='MANAGED', description='EXTERNAL: over storage_path below storage_location; data.admin only (FA5)')
+    storage_location: str | None = Field(default=None, description='EXTERNAL: a registered storage location')
+    storage_path: str | None = Field(default=None, description='EXTERNAL: the prefix below the location')
 
 
 class VolumeExplanation(_Model):
@@ -2872,7 +2875,9 @@ class VolumeInfo(_Model):
     catalog_name: str
     schema_name: str
     full_name: str
-    volume_type: Literal['MANAGED'] | str = Field(default='MANAGED')
+    volume_type: Literal['MANAGED', 'EXTERNAL'] | str = Field(default='MANAGED')
+    storage_location: str | None = Field(default=None, description='EXTERNAL: the storage location it sits in')
+    storage_path: str | None = Field(default=None, description='EXTERNAL: its prefix below the storage location')
     comment: str | None
     owner_group: str | None
     privileges: list[str] = Field(description="The caller's privileges on the volume")
