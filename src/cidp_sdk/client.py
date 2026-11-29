@@ -83,6 +83,18 @@ class CIDPClient:
         """Each service of the deployment's API and its version (``x-service-versions``), as ``/v1/config`` says."""
         return dict(self.config.service_versions or {})
 
+    def sql_endpoint(self, protocol: str = "trino") -> m.SqlEndpoint:
+        """Where SQE's own SQL protocol is published (``/v1/config``, data-api-consistency C21): ``"trino"`` or
+        ``"flight"`` (``"flight_sql"``), with how a client signs in as the person (the realm, the public client and its
+        flows), never a token. Raises ``ConfigError`` (``no_sql_endpoint``) when the deployment publishes none."""
+        wanted = {"trino": "trino", "flight": "flight_sql", "flight_sql": "flight_sql"}.get(protocol)
+        if wanted is None:
+            raise ConfigError(f"Unknown SQL protocol {protocol!r}: use 'trino' or 'flight'", code="bad_protocol")
+        for endpoint in self.config.sql_endpoints or []:
+            if endpoint.protocol == wanted:
+                return endpoint
+        raise ConfigError(f"The deployment publishes no {wanted} endpoint", code="no_sql_endpoint")
+
     def _tokens(self, opener: Callable[[str], Any], clock: Callable[[], float]) -> TokenSource:
         c = self.connection
         if c.auth == "token":

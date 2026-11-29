@@ -6,17 +6,17 @@
     "x-service-versions": {
       "admin": "1.3",
       "audit": "1.5",
-      "catalog": "1.14",
+      "catalog": "1.15",
       "governance": "1.28",
       "iceberg": "1.0",
-      "ingest": "1.4",
+      "ingest": "1.5",
       "jobs": "1.11",
       "me": "1.8",
       "notifications": "1.2",
       "projects": "1.9",
       "secrets": "1.3",
       "sql": "1.7",
-      "system": "1.5"
+      "system": "1.6"
     }
   },
   "paths": {
@@ -139,7 +139,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.5",
+        "x-service-version": "1.6",
         "x-stability": "stable",
         "x-permission": "public or key",
         "x-rate-class": "read",
@@ -286,7 +286,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.5",
+        "x-service-version": "1.6",
         "x-stability": "internal",
         "x-permission": "public or key",
         "x-rate-class": "read",
@@ -483,7 +483,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view",
         "x-rate-class": "read",
@@ -621,7 +621,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -778,7 +778,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; a workspace the caller can see (in the handler)",
         "x-rate-class": "read",
@@ -924,7 +924,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; operate on the workspace",
         "x-rate-class": "write",
@@ -1052,7 +1052,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -1182,7 +1182,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "preview",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -1300,7 +1300,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "internal",
         "x-permission": "data.admin",
         "x-rate-class": "admin"
@@ -1417,7 +1417,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "internal",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -1588,7 +1588,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -1734,7 +1734,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; data.admin or the workspace's admin group (in the handler)",
         "x-rate-class": "write",
@@ -1896,7 +1896,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2034,7 +2034,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2166,7 +2166,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -2319,7 +2319,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2464,7 +2464,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -2635,7 +2635,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2773,7 +2773,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -2891,7 +2891,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -3048,7 +3048,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "search"
@@ -3203,7 +3203,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin; data.view; view on the workspace",
         "x-rate-class": "search"
@@ -3364,7 +3364,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin"
@@ -3501,7 +3501,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -3630,7 +3630,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -3741,7 +3741,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -3897,7 +3897,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin"
@@ -4042,7 +4042,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -4222,7 +4222,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -4378,7 +4378,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -4554,7 +4554,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -4719,7 +4719,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -4910,7 +4910,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -5112,7 +5112,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -5269,7 +5269,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; operate on the workspace",
         "x-rate-class": "write",
@@ -5561,7 +5561,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -5744,7 +5744,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query"
@@ -5906,7 +5906,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -6104,7 +6104,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -6293,7 +6293,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -6476,7 +6476,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -26056,7 +26056,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view",
         "x-rate-class": "search"
@@ -26212,7 +26212,7 @@
         },
         "x-paged": false,
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a privilege on the volume (in the handler)",
         "x-rate-class": "read"
@@ -26356,7 +26356,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a workspace operator (in the handler)",
         "x-rate-class": "write",
@@ -26538,7 +26538,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a privilege on the volume (in the handler)",
         "x-rate-class": "read",
@@ -26706,11 +26706,149 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; MANAGE (in the handler)",
         "x-rate-class": "write",
         "x-audit-action": "data.volume.delete"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/catalogs/{catalog}/volumes/import": {
+      "post": {
+        "tags": [
+          "volumes"
+        ],
+        "summary": "Volumes Import",
+        "description": "Import a dbx-migrator bundle's Unity volumes and their grants (data-volumes V8), never wider: a MANAGED volume\nof ``source`` is made in its schema (which must exist), owned by the workspace's admin group; ``read`` becomes\nREAD VOLUME and ``write`` WRITE VOLUME for a group the principal map names. EXTERNAL volumes, inherited grants,\n``manage`` and other privileges, people, service principals and unmapped groups are reported by reason and count.\nA workspace operator only. Checked before anything is written; a re-run changes nothing. The files come from the\nmigrator's volume sync, not from here.\n\nStability: preview. Permission: data.view; view on the workspace; a workspace operator; MANAGE on a volume that was already there for its grants (in the handler).",
+        "operationId": "volumes_import",
+        "parameters": [
+          {
+            "name": "catalog",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Catalog"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VolumeImportIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeImportOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "catalog",
+        "x-service-version": "1.15",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; a workspace operator; MANAGE on a volume that was already there for its grants (in the handler)",
+        "x-rate-class": "write",
+        "x-audit-action": "data.volume.import"
       }
     },
     "/api/data/v1/workspaces/{workspace}/catalogs/{catalog}/schemas/{schema}/volumes/{volume}/files": {
@@ -26885,7 +27023,7 @@
         },
         "x-paged": false,
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; READ VOLUME (in the handler)",
         "x-rate-class": "read",
@@ -27061,7 +27199,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; WRITE VOLUME; scanned before it is stored (in the handler)",
         "x-rate-class": "ingest",
@@ -27209,7 +27347,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; WRITE VOLUME (in the handler)",
         "x-rate-class": "write",
@@ -27376,7 +27514,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; READ VOLUME (in the handler)",
         "x-rate-class": "read",
@@ -27559,7 +27697,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a privilege on the volume (in the handler)",
         "x-rate-class": "read"
@@ -27731,7 +27869,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -27925,7 +28063,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.14",
+        "x-service-version": "1.15",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -28063,7 +28201,7 @@
         },
         "x-paged": false,
         "x-service": "ingest",
-        "x-service-version": "1.4",
+        "x-service-version": "1.5",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; the caller's own and shared ones (in the handler)",
         "x-rate-class": "read"
@@ -28239,9 +28377,138 @@
           }
         },
         "x-service": "ingest",
-        "x-service-version": "1.4",
+        "x-service-version": "1.5",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace",
+        "x-rate-class": "ingest",
+        "x-audit-action": "data.ingest.upload"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/uploads/from-volume": {
+      "post": {
+        "tags": [
+          "uploads"
+        ],
+        "summary": "Ingest Uploads From Volume",
+        "description": "Stage a volume's file to load (data-volumes V6): READ VOLUME, then the file is copied to the caller's own\nstaging area, counted, hashed and scanned as an upload, and loaded with ``\u2026/uploads/{upload_id}/load`` as the\nperson. SQE's prefix gate never opens to volumes: SQL reads the staged copy, never the volume. Always personal;\na volume's file starts no job (an ``ingest.staged`` trigger needs a workspace upload). The copy is a snapshot: a\nrevoke after it does not recall it, the sweep expires it unloaded. 404 for a volume the caller holds nothing on,\n403 without READ VOLUME, 413 over the upload cap: all before anything is recorded or copied.\n\nStability: preview. Permission: data.view; view on the workspace; READ VOLUME (in the handler).",
+        "operationId": "ingest_uploads_from_volume",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadFromVolume"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Upload"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "ingest",
+        "x-service-version": "1.5",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; READ VOLUME (in the handler)",
         "x-rate-class": "ingest",
         "x-audit-action": "data.ingest.upload"
       }
@@ -28405,7 +28672,7 @@
           }
         },
         "x-service": "ingest",
-        "x-service-version": "1.4",
+        "x-service-version": "1.5",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; as the person (in the handler)",
         "x-rate-class": "query"
@@ -28563,7 +28830,7 @@
           }
         },
         "x-service": "ingest",
-        "x-service-version": "1.4",
+        "x-service-version": "1.5",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; as the person: Polaris and Ranger decide (in the handler)",
         "x-rate-class": "query",
@@ -28686,7 +28953,7 @@
           }
         },
         "x-service": "ingest",
-        "x-service-version": "1.4",
+        "x-service-version": "1.5",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; its uploader or a workspace operator (in the handler)",
         "x-rate-class": "write",
@@ -33798,7 +34065,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.5",
+        "x-service-version": "1.6",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; everyone's for operators (in the handler)",
         "x-rate-class": "read"
@@ -33919,7 +34186,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.5",
+        "x-service-version": "1.6",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; anyone's for operators (in the handler)",
         "x-rate-class": "write",
@@ -34048,7 +34315,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.5",
+        "x-service-version": "1.6",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; the workspace's operate action (in the handler)",
         "x-rate-class": "write",
@@ -34177,7 +34444,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.5",
+        "x-service-version": "1.6",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; the workspace's operate action (in the handler)",
         "x-rate-class": "write",
@@ -34362,7 +34629,7 @@
         },
         "x-paged": false,
         "x-service": "system",
-        "x-service-version": "1.5",
+        "x-service-version": "1.6",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; everyone's for operators (in the handler)",
         "x-rate-class": "read"
@@ -39153,7 +39420,7 @@
           }
         },
         "x-service": "ingest",
-        "x-service-version": "1.4",
+        "x-service-version": "1.5",
         "x-stability": "stable",
         "x-permission": "public or key; a notification source's key (in the handler)",
         "x-rate-class": "ingest",
@@ -40396,6 +40663,42 @@
         ],
         "title": "BundleEntryOut"
       },
+      "BundleGrantIn": {
+        "properties": {
+          "principal": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Principal",
+            "examples": [
+              "group:account/analysts"
+            ]
+          },
+          "securable": {
+            "type": "string",
+            "maxLength": 600,
+            "title": "Securable"
+          },
+          "privilege": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Privilege",
+            "description": "dbx-migrator's neutral privilege: read, write, manage, \u2026"
+          },
+          "inherited": {
+            "type": "boolean",
+            "title": "Inherited",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "principal",
+          "securable",
+          "privilege"
+        ],
+        "title": "BundleGrantIn"
+      },
       "BundlePolicyIn": {
         "properties": {
           "kind": {
@@ -40515,6 +40818,31 @@
           "name"
         ],
         "title": "BundleTargetOut"
+      },
+      "BundleVolumeIn": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "maxLength": 600,
+            "title": "Ref",
+            "examples": [
+              "volume:ms-eu/main.sales.landing"
+            ]
+          },
+          "volume_type": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Volume Type",
+            "description": "MANAGED is imported; EXTERNAL is reported"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ref",
+          "volume_type"
+        ],
+        "title": "BundleVolumeIn"
       },
       "CatalogBindingInfo": {
         "properties": {
@@ -41644,6 +41972,14 @@
           },
           "run_catalog_scope": {
             "$ref": "#/components/schemas/RunCatalogScope"
+          },
+          "sql_endpoints": {
+            "items": {
+              "$ref": "#/components/schemas/SqlEndpoint"
+            },
+            "type": "array",
+            "title": "Sql Endpoints",
+            "default": []
           }
         },
         "type": "object",
@@ -54246,6 +54582,75 @@
         ],
         "title": "SqeOut"
       },
+      "SqlEndpoint": {
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "trino",
+              "flight_sql"
+            ],
+            "title": "Protocol"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "tls": {
+            "type": "boolean",
+            "title": "Tls"
+          },
+          "auth": {
+            "$ref": "#/components/schemas/SqlEndpointAuth"
+          }
+        },
+        "type": "object",
+        "required": [
+          "protocol",
+          "url",
+          "tls",
+          "auth"
+        ],
+        "title": "SqlEndpoint",
+        "description": "A SQL endpoint the deployment publishes (data-api-consistency C21): SQE's own protocol, never proxied."
+      },
+      "SqlEndpointAuth": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "oauth2",
+            "title": "Type",
+            "default": "oauth2"
+          },
+          "issuer": {
+            "type": "string",
+            "title": "Issuer"
+          },
+          "client_id": {
+            "type": "string",
+            "title": "Client Id"
+          },
+          "flows": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "device_code",
+                "authorization_code"
+              ]
+            },
+            "type": "array",
+            "title": "Flows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "issuer",
+          "client_id",
+          "flows"
+        ],
+        "title": "SqlEndpointAuth",
+        "description": "How a SQL client signs in (C21): the person's own token from the realm, through the CLI's public client.\n``device_code`` for scripts, ``authorization_code`` (PKCE) for Trino's external authentication. Never a token."
+      },
       "StatementColumn": {
         "properties": {
           "name": {
@@ -57234,6 +57639,67 @@
         ],
         "title": "Upload"
       },
+      "UploadFromVolume": {
+        "properties": {
+          "catalog": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Catalog",
+            "description": "The volume's catalog, one of the workspace's"
+          },
+          "schema": {
+            "type": "string",
+            "maxLength": 127,
+            "minLength": 1,
+            "title": "Schema"
+          },
+          "volume": {
+            "type": "string",
+            "maxLength": 63,
+            "minLength": 1,
+            "title": "Volume"
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Path",
+            "description": "The file, relative to the volume's root"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "parquet",
+              "csv",
+              "json"
+            ],
+            "title": "Format"
+          },
+          "delimiter": {
+            "type": "string",
+            "maxLength": 1,
+            "minLength": 1,
+            "title": "Delimiter",
+            "default": ","
+          },
+          "header": {
+            "type": "boolean",
+            "title": "Header",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "catalog",
+          "schema",
+          "volume",
+          "path",
+          "format"
+        ],
+        "title": "UploadFromVolume"
+      },
       "UploadLoad": {
         "properties": {
           "catalog": {
@@ -57956,6 +58422,137 @@
           "granted_at"
         ],
         "title": "VolumeGrantInfo"
+      },
+      "VolumeImportIn": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 104,
+            "pattern": "^(account|[a-z0-9][a-z0-9-]{0,39})/[^/.\\s]+$",
+            "title": "Source",
+            "examples": [
+              "ms-eu/main"
+            ]
+          },
+          "volumes": {
+            "items": {
+              "$ref": "#/components/schemas/BundleVolumeIn"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Volumes"
+          },
+          "grants": {
+            "items": {
+              "$ref": "#/components/schemas/BundleGrantIn"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Grants"
+          },
+          "principals": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 1000,
+            "title": "Principals"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "title": "VolumeImportIn",
+        "description": "A dbx-migrator bundle's volumes and grants for this catalog. ``source`` is the bundle's catalog that lands here\n(``<metastore alias>/<catalog>``); ``principals`` is the migrator's principal map for groups (``group:account/\nanalysts`` to ``SG-DataAnalysts``): a group it does not name gets nothing."
+      },
+      "VolumeImportOut": {
+        "properties": {
+          "created": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Created",
+            "description": "Full names of the volumes made"
+          },
+          "existing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Existing",
+            "description": "Full names of the bundle's volumes that were already here (kept)"
+          },
+          "grants_added": {
+            "type": "integer",
+            "title": "Grants Added"
+          },
+          "grants_unchanged": {
+            "type": "integer",
+            "title": "Grants Unchanged"
+          },
+          "reported": {
+            "items": {
+              "$ref": "#/components/schemas/VolumeImportReport"
+            },
+            "type": "array",
+            "title": "Reported"
+          }
+        },
+        "type": "object",
+        "required": [
+          "created",
+          "existing",
+          "grants_added",
+          "grants_unchanged",
+          "reported"
+        ],
+        "title": "VolumeImportOut"
+      },
+      "VolumeImportReport": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "unreadable",
+              "other_source",
+              "external",
+              "name",
+              "duplicate",
+              "kind_not_imported",
+              "volume_not_imported",
+              "inherited",
+              "privilege_not_imported",
+              "person",
+              "unmapped_group",
+              "schema_not_found",
+              "not_permitted"
+            ],
+            "title": "Reason"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "volume",
+              "grant"
+            ],
+            "title": "Kind"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "kind",
+          "count"
+        ],
+        "title": "VolumeImportReport",
+        "description": "Volumes or grants not imported, by reason; never a name or a principal."
       },
       "VolumeInfo": {
         "properties": {

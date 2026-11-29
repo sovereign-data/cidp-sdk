@@ -50,6 +50,8 @@ NOT_IN_SDK: dict[str, str] = {
     "jobs_ingest_ledger_list": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
     "jobs_ingest_ledger_retry": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
     "jobs_ingest_ledger_summary": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
+    "ingest_uploads_from_volume": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
+    "volumes_import": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
 }
 
 _warned: set[str] = set()

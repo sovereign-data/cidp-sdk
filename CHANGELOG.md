@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `client.sql_endpoint("trino" | "flight")`: SQE's published Trino or Flight SQL endpoint (`SqlEndpoint`: protocol,
+  url, tls, and `auth` with the realm, the public client and its flows, never a token), from `/v1/config`'s
+  `sql_endpoints`; `ConfigError` `no_sql_endpoint` when the deployment publishes none. Contract refreshed: system 1.6
+  (ai-portal-data data-api-consistency C21, task 3c.1b). The model generator accepts the annotation `examples`. The refresh brings two preview
+  operations not wrapped yet (`ingest_uploads_from_volume`, `volumes_import`; named in `NOT_IN_SDK`).
 - `storage_locations.permissions()` and `update_permissions(name, grants=[...])`: `data.admin` grants
   `CREATE EXTERNAL VOLUME` on a storage location to a group, as Unity Catalog; a workspace administrator in a granted
   group may then create an external volume over it. Contract refreshed: catalog 1.14 (ai-portal-data data-file-arrival
