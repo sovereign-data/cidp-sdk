@@ -47,11 +47,6 @@ NOT_IN_SDK: dict[str, str] = {
     "spark_audit_ingest": "the Spark gateway posts it with its own key, not a person",
     "lineage_events_ingest": "engines post OpenLineage events with a producer key, not a person",
     "quality_runs_run_all": "a server-sent stream for the quality page; Quality.run() runs a table's checks",
-    "jobs_ingest_ledger_list": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
-    "jobs_ingest_ledger_retry": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
-    "jobs_ingest_ledger_summary": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
-    "ingest_uploads_from_volume": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
-    "volumes_import": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
 }
 
 _warned: set[str] = set()
@@ -455,6 +450,21 @@ class Volumes(_Service):
         """Why the caller has (or lacks) ``need`` (default ``READ VOLUME``) on the volume."""
         return self._http.get(self._path(slug, catalog, schema, volume, "permissions", "explain"),
                               m.VolumeExplanation, need=need)  # fmt: skip
+
+    @op("volumes_import")
+    def import_bundle(self, slug: str, catalog: str, source: str, *,
+                      volumes: Sequence[Mapping[str, Any] | m.BundleVolumeIn] | None = None,
+                      grants: Sequence[Mapping[str, Any] | m.BundleGrantIn] | None = None,
+                      principals: Mapping[str, str] | None = None) -> m.VolumeImportOut:  # fmt: skip
+        """Import a dbx-migrator bundle's Unity volumes and their grants into ``catalog``, never wider: a MANAGED
+        volume of ``source`` (the bundle's ``<metastore alias>/<catalog>``) is made in its schema, which must exist;
+        ``read`` and ``write`` become READ and WRITE VOLUME for a group ``principals`` maps. What is not imported is
+        counted by reason in ``reported``."""
+        body = _body(m.VolumeImportIn, source=source, volumes=list(volumes) if volumes is not None else None,
+                     grants=list(grants) if grants is not None else None,
+                     principals=dict(principals) if principals is not None else None)  # fmt: skip
+        return self._http.send("POST", _p("workspaces", slug, "catalogs", catalog, "volumes", "import"),
+                               m.VolumeImportOut, body)  # fmt: skip
 
 
 class Search(_Service):
@@ -1076,6 +1086,29 @@ class Jobs(_Service):
         return self._http.send("POST", self._path(slug, project, "jobs", name, "runs", run_id, "retry"), m.JobRunInfo,
                                headers=_key(idempotency_key))  # fmt: skip
 
+    @op("jobs_ingest_ledger_list")
+    def ledger(self, slug: str, project: str, name: str, task_key: str, *, state: str | None = None,
+               limit: int | None = None) -> Iterator[m.IngestLedgerItem]:  # fmt: skip
+        """An ``auto_ingest`` task's files, most recently changed first; ``state``: ``pending``, ``loaded``,
+        ``failed`` or ``skipped``. ``path`` is set only for a caller who may read the task's volume (that read is
+        audited)."""
+        return self._http.pages(self._path(slug, project, "jobs", name, "tasks", task_key, "ledger"),
+                                m.IngestLedgerItem.model_validate, limit=limit, state=state)  # fmt: skip
+
+    @op("jobs_ingest_ledger_summary")
+    def ledger_summary(self, slug: str, project: str, name: str, task_key: str) -> m.IngestLedgerSummary:
+        """The ledger's files per state, its volume and table, and the tries a failed file gets."""
+        return self._http.get(self._path(slug, project, "jobs", name, "tasks", task_key, "ledger", "summary"),
+                              m.IngestLedgerSummary)  # fmt: skip
+
+    @op("jobs_ingest_ledger_retry")
+    def retry_ledger_item(self, slug: str, project: str, name: str, task_key: str,
+                          ledger_id: str) -> m.IngestLedgerItem:  # fmt: skip
+        """A failed file back to ``pending`` with its tries started over; the task's next run loads it (this starts
+        no run). 409 ``not_retryable`` or ``ledger_busy``."""
+        return self._http.send("POST", self._path(slug, project, "jobs", name, "tasks", task_key, "ledger", ledger_id,
+                                                  "retry"), m.IngestLedgerItem)  # fmt: skip
+
     @op("jobs_deployment_get")
     def deployment(self, slug: str, project: str) -> m.DeploymentOut:
         return self._http.get(self._path(slug, project, "deployment"), m.DeploymentOut)
@@ -1175,6 +1208,15 @@ class Uploads(_Service):
                             params={"format": format, "delimiter": delimiter, "header": header, "scope": scope},
                             headers=headers)  # fmt: skip
         return m.Upload.model_validate(r.json())
+
+    @op("ingest_uploads_from_volume")
+    def from_volume(self, slug: str, catalog: str, schema: str, volume: str, path: str, format: str, *,
+                    delimiter: str | None = None, header: bool | None = None) -> m.Upload:  # fmt: skip
+        """Stage a volume's file (``path`` inside the volume; READ VOLUME on it) as an upload: it is copied to the
+        caller's own staging area, counted, hashed and scanned, then ``load`` puts it in a table as the person."""
+        body = _body(m.UploadFromVolume, catalog=catalog, schema=schema, volume=volume, path=path, format=format,
+                     delimiter=delimiter, header=header)  # fmt: skip
+        return self._http.send("POST", _p("workspaces", slug, "uploads", "from-volume"), m.Upload, body)
 
     @op("ingest_uploads_preview")
     def preview(self, slug: str, upload_id: str) -> m.QueryOut:

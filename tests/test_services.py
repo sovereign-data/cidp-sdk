@@ -261,3 +261,87 @@ def test_storage_location_grants() -> None:
     locations.update_permissions("landing", grants=[{"group": "CUST_data", "privilege": "CREATE EXTERNAL VOLUME"}])
     assert sent[-1].method == "PUT"
     assert json.loads(sent[-1].content) == {"grants": [{"group": "CUST_data", "privilege": "CREATE EXTERNAL VOLUME"}]}
+
+
+def _recording(service: type[services._Service], answers: list[dict[str, Any]]) -> tuple[Any, list[httpx.Request]]:
+    """A service whose requests are kept, answered in turn from ``answers``."""
+    sent: list[httpx.Request] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        return httpx.Response(200, json=answers[min(len(sent), len(answers)) - 1])
+
+    return service(Http("https://portal.example.org", None, transport=httpx.MockTransport(answer))), sent
+
+
+UPLOAD = {"upload_id": "u1", "scope": "personal", "mine": True, "format": "csv", "options": {"delimiter": ";"},
+          "size_bytes": 3, "state": "STAGED", "scanner": "clamd", "catalog": "sales",
+          "created_at": "2026-11-29T00:00:00Z"}  # fmt: skip
+
+
+def test_ac6_uploads_from_volume_sends_the_volume_file() -> None:
+    """ai-portal-data data-volumes V6: a volume's file is staged as an upload; the body names it by catalog, schema
+    (sent as ``schema``), volume and path."""
+    uploads, sent = _recording(services.Uploads, [UPLOAD])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", PreviewWarning)
+        staged = uploads.from_volume("sales", "sales", "landing", "raw", "in/a.csv", "csv", delimiter=";")
+    assert sent[-1].method == "POST" and sent[-1].url.path == f"{API}/workspaces/sales/uploads/from-volume"
+    want = {"catalog": "sales", "schema": "landing", "volume": "raw", "path": "in/a.csv", "format": "csv",
+            "delimiter": ";", "header": True}  # fmt: skip
+    assert json.loads(sent[-1].content) == want
+    assert staged.state == "STAGED" and staged.mine
+
+
+def test_ac8_volumes_import_bundle_sends_the_bundle_and_reads_the_report() -> None:
+    """ai-portal-data data-volumes V8: a dbx-migrator bundle's volumes, grants and principal map; the answer counts
+    what was not imported by reason."""
+    out = {"created": ["sales.landing.raw"], "existing": [], "grants_added": 1, "grants_unchanged": 0,
+           "reported": [{"reason": "unmapped_group", "kind": "grant", "count": 2}]}  # fmt: skip
+    volumes, sent = _recording(services.Volumes, [out])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", PreviewWarning)
+        got = volumes.import_bundle("sales", "sales", "prod/sales",
+                                    volumes=[{"ref": "sales.landing.raw", "volume_type": "MANAGED"}],
+                                    grants=[{"principal": "group:account/analysts", "securable": "sales.landing.raw",
+                                             "privilege": "read"}],
+                                    principals={"group:account/analysts": "SG-DataAnalysts"})  # fmt: skip
+    assert sent[-1].url.path == f"{API}/workspaces/sales/catalogs/sales/volumes/import"
+    body = json.loads(sent[-1].content)
+    assert body["source"] == "prod/sales" and body["principals"] == {"group:account/analysts": "SG-DataAnalysts"}
+    assert body["grants"][0] == {"principal": "group:account/analysts", "securable": "sales.landing.raw",
+                                 "privilege": "read", "inherited": False}  # fmt: skip
+    assert got.created == ["sales.landing.raw"] and got.reported[0].reason == "unmapped_group"
+
+
+LEDGER_ITEM = {"id": "00000000-0000-0000-0000-000000000001", "state": "failed", "reason": "scan_refused",
+               "attempts": 3, "rows": None, "snapshot_id": None, "size_bytes": 10, "modified_at": None,
+               "created_at": "2026-11-29T00:00:00Z", "updated_at": "2026-11-29T00:00:00Z"}  # fmt: skip
+
+
+def test_ai6_jobs_ledger_follows_the_cursor_and_filters_by_state() -> None:
+    """ai-portal-data data-auto-ingest: an ``auto_ingest`` task's ledger is a listing that follows ``next_cursor``."""
+    second = {**LEDGER_ITEM, "id": "00000000-0000-0000-0000-000000000002"}
+    jobs, sent = _recording(services.Jobs, [{"items": [LEDGER_ITEM], "next_cursor": "c2"},
+                                            {"items": [second], "next_cursor": None}])  # fmt: skip
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", PreviewWarning)
+        got = list(jobs.ledger("sales", "etl", "nightly", "load", state="failed", limit=1))
+    assert [i.id for i in got] == [LEDGER_ITEM["id"], second["id"]]
+    assert sent[0].url.path == f"{API}/workspaces/sales/projects/etl/jobs/nightly/tasks/load/ledger"
+    assert dict(sent[0].url.params) == {"state": "failed", "limit": "1"}
+    assert dict(sent[1].url.params) == {"state": "failed", "limit": "1", "cursor": "c2"}
+
+
+def test_ai6_jobs_ledger_summary_and_retry() -> None:
+    summary = {"counts": {"failed": 1}, "volume": "sales.landing.raw", "table": "sales.raw.orders",
+               "paths_visible": False, "max_attempts": 3}  # fmt: skip
+    jobs, sent = _recording(services.Jobs, [summary, {**LEDGER_ITEM, "state": "pending", "attempts": 0}])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", PreviewWarning)
+        got = jobs.ledger_summary("sales", "etl", "nightly", "load")
+        retried = jobs.retry_ledger_item("sales", "etl", "nightly", "load", LEDGER_ITEM["id"])
+    assert got.counts == {"failed": 1} and got.max_attempts == 3 and not got.paths_visible
+    assert sent[1].method == "POST"
+    assert sent[1].url.path.endswith(f"/jobs/nightly/tasks/load/ledger/{LEDGER_ITEM['id']}/retry")
+    assert retried.state == "pending" and retried.attempts == 0
