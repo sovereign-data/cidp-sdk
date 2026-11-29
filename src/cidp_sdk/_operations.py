@@ -7,7 +7,7 @@ first use (``PreviewWarning``). ``internal`` operations, the data UI's own, are 
 without notice.
 """
 
-# contract sha256: 2367e0e5ddb0c25be4ef1158b21dc7ef5e09251266e6328cb90f4374e6a15e65
+# contract sha256: ec908448f8d76c20012022c02142e37f81f0e2f4839be734dd9a390de5321aaa
 # ruff: noqa: E501
 
 OPERATIONS: dict[str, tuple[str, str, str, str]] = {
@@ -60,6 +60,7 @@ OPERATIONS: dict[str, tuple[str, str, str, str]] = {
     'identities_delete': ('DELETE', '/identities/{username}', 'preview', 'admin'),
     'ingest_uploads_create': ('POST', '/workspaces/{workspace}/uploads', 'preview', 'ingest'),
     'ingest_uploads_delete': ('DELETE', '/workspaces/{workspace}/uploads/{upload_id}', 'preview', 'ingest'),
+    'ingest_uploads_from_volume': ('POST', '/workspaces/{workspace}/uploads/from-volume', 'preview', 'ingest'),
     'ingest_uploads_list': ('GET', '/workspaces/{workspace}/uploads', 'preview', 'ingest'),
     'ingest_uploads_load': ('POST', '/workspaces/{workspace}/uploads/{upload_id}/load', 'preview', 'ingest'),
     'ingest_uploads_preview': ('GET', '/workspaces/{workspace}/uploads/{upload_id}/preview', 'preview', 'ingest'),
@@ -223,6 +224,7 @@ OPERATIONS: dict[str, tuple[str, str, str, str]] = {
     'volumes_files_list': ('GET', '/workspaces/{workspace}/catalogs/{catalog}/schemas/{schema}/volumes/{volume}/files', 'stable', 'catalog'),
     'volumes_files_upload': ('PUT', '/workspaces/{workspace}/catalogs/{catalog}/schemas/{schema}/volumes/{volume}/files', 'stable', 'catalog'),
     'volumes_get': ('GET', '/workspaces/{workspace}/catalogs/{catalog}/schemas/{schema}/volumes/{volume}', 'stable', 'catalog'),
+    'volumes_import': ('POST', '/workspaces/{workspace}/catalogs/{catalog}/volumes/import', 'preview', 'catalog'),
     'volumes_list': ('GET', '/workspaces/{workspace}/catalogs/{catalog}/schemas/{schema}/volumes', 'stable', 'catalog'),
     'volumes_permissions_explain': ('GET', '/workspaces/{workspace}/catalogs/{catalog}/schemas/{schema}/volumes/{volume}/permissions/explain', 'stable', 'catalog'),
     'volumes_permissions_get': ('GET', '/workspaces/{workspace}/catalogs/{catalog}/schemas/{schema}/volumes/{volume}/permissions', 'stable', 'catalog'),

@@ -36,7 +36,7 @@ INTERNAL_IN_SDK = frozenset({"governance_get", "governance_changes_apply", "gove
                              "governance_tags_list"})  # fmt: skip
 KNOWN = {"$ref", "anyOf", "type", "format", "enum", "items", "additionalProperties", "properties", "required",
          "title", "description", "default", "maxLength", "minLength", "maxItems", "minItems", "maximum", "minimum",
-         "pattern", "maxProperties", "const", "patternProperties"}  # fmt: skip
+         "pattern", "maxProperties", "const", "patternProperties", "examples"}  # fmt: skip
 
 
 def _type(s: dict[str, Any]) -> str:

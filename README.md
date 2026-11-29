@@ -74,6 +74,9 @@ with CIDPClient("dev") as client:
   `warnings.filterwarnings("ignore", category=PreviewWarning)`.
 - `client.governance` reaches a few `internal` operations as well (see [Governance](#governance)). Their first call
   in a process warns with `InternalWarning`, a subclass of `PreviewWarning`.
+- `client.sql_endpoint("trino")` (or `"flight"`) names SQE's published Trino or Flight SQL address from
+  `/v1/config`, with how a SQL client signs in as you (`auth.issuer`, `auth.client_id`, `auth.flows`); a deployment
+  that publishes none raises `ConfigError` (`no_sql_endpoint`).
 - `client.versions` gives each service's version as the deployment states it (`/v1/config`).
 - Listings are iterators that follow `next_cursor`.
 - `client.jobs.wait_run(...)` and `client.projects.wait_run(...)` (or `JobRef.wait` and `ProjectRef.wait`) return a
