@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Five preview operations that came in with contract refreshes are now methods (out of `NOT_IN_SDK`):
+  `uploads.from_volume(slug, catalog, schema, volume, path, format)` stages a volume's file as an upload (READ VOLUME;
+  copied to the caller's staging area and scanned, then `uploads.load()`; ai-portal-data data-volumes V6);
+  `volumes.import_bundle(slug, catalog, source, volumes=, grants=, principals=)` imports a dbx-migrator bundle's
+  MANAGED volumes and their read and write grants, never wider, and answers `VolumeImportOut` with what was not
+  imported counted by reason (data-volumes V8); `jobs.ledger()` pages through an `auto_ingest` task's files (`state`
+  filters), `jobs.ledger_summary()` counts them per state and `jobs.retry_ledger_item()` puts a failed file back to
+  `pending` (data-auto-ingest). Each warns `PreviewWarning` once.
 - `client.sql_endpoint("trino" | "flight")`: SQE's published Trino or Flight SQL endpoint (`SqlEndpoint`: protocol,
   url, tls, and `auth` with the realm, the public client and its flows, never a token), from `/v1/config`'s
   `sql_endpoints`; `ConfigError` `no_sql_endpoint` when the deployment publishes none. Contract refreshed: system 1.6
