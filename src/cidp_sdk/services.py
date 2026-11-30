@@ -96,6 +96,16 @@ def _csv(value: str | Sequence[str] | None) -> str | None:
     return value if value is None or isinstance(value, str) else ",".join(value)
 
 
+def _given(values: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None) -> list[Any] | None:
+    """Statement parameters (data-parameters): a mapping of name to value, each then a ``string``, or full ``Given``
+    rows with their type, default and choices; ``None`` in a mapping or a row means the parameter's default."""
+    if values is None:
+        return None
+    if isinstance(values, Mapping):
+        return [{"name": k, "value": v} for k, v in values.items()]
+    return list(values)
+
+
 class _Service:
     def __init__(self, http: Http):
         self._http = http
@@ -517,23 +527,32 @@ class Statements(_Service):
 
     @op("statements_execute")
     def execute(self, slug: str, sql: str, *, engine: str = "sqe", catalog: str | None = None,
-                schema: str | None = None, row_limit: int | None = None) -> m.StatementRows:  # fmt: skip
-        """Run one statement and answer its rows directly (capped; nothing is stored, as the query page)."""
-        body = _body(m.StatementExecute, sql=sql, engine=engine, catalog=catalog, schema=schema, row_limit=row_limit)
+                schema: str | None = None, row_limit: int | None = None,
+                parameters: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None = None,
+                ) -> m.StatementRows:  # fmt: skip
+        """Run one statement and answer its rows directly (capped; nothing is stored, as the query page).
+        ``parameters``: values for its ``:name`` markers (data-parameters)."""
+        body = _body(m.StatementExecute, sql=sql, engine=engine, catalog=catalog, schema=schema, row_limit=row_limit,
+                     parameters=_given(parameters))  # fmt: skip
         return self._http.send("POST", _p("workspaces", slug, "statements", "execute"), m.StatementRows, body)
 
     @op("statements_export")
     def export(self, slug: str, sql: str, *, format: str = "csv", engine: str = "sqe", catalog: str | None = None,
-               schema: str | None = None, row_limit: int | None = None) -> bytes:  # fmt: skip
+               schema: str | None = None, row_limit: int | None = None,
+               parameters: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None = None) -> bytes:  # fmt: skip
         """A statement's rows as a ``csv`` or ``parquet`` file (capped by the deployment's export limit)."""
-        body = _body(m.StatementExecute, sql=sql, engine=engine, catalog=catalog, schema=schema, row_limit=row_limit)
+        body = _body(m.StatementExecute, sql=sql, engine=engine, catalog=catalog, schema=schema, row_limit=row_limit,
+                     parameters=_given(parameters))  # fmt: skip
         return self._http.call("POST", _p("workspaces", slug, "statements", "export"), json=body,
                                params={"format": format}).content  # fmt: skip
 
     @op("statements_explain")
     def explain(self, slug: str, sql: str, *, engine: str = "sqe", catalog: str | None = None,
-                schema: str | None = None) -> m.ExplainOut:  # fmt: skip
-        body = _body(m.StatementExplain, sql=sql, engine=engine, catalog=catalog, schema=schema)
+                schema: str | None = None,
+                parameters: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None = None,
+                ) -> m.ExplainOut:  # fmt: skip
+        body = _body(m.StatementExplain, sql=sql, engine=engine, catalog=catalog, schema=schema,
+                     parameters=_given(parameters))  # fmt: skip
         return self._http.send("POST", _p("workspaces", slug, "statements", "explain"), m.ExplainOut, body)
 
     @op("statements_transpile")
@@ -574,8 +593,12 @@ class SavedQueries(_Service):
 
     @op("saved_queries_create")
     def create(self, slug: str, name: str, sql: str, *, description: str | None = None, shared: bool | None = None,
-               folder: str | None = None) -> m.SavedQueryOut:  # fmt: skip
-        body = _body(m.SavedQueryIn, name=name, sql=sql, description=description, shared=shared, folder=folder)
+               folder: str | None = None,
+               parameters: Sequence[Mapping[str, Any] | m.Definition] | None = None) -> m.SavedQueryOut:  # fmt: skip
+        """``parameters``: a definition per ``:name`` marker the query uses (name, type, label, choices, default);
+        running it then takes their values (``Statements.execute`` and friends)."""
+        body = _body(m.SavedQueryIn, name=name, sql=sql, description=description, shared=shared, folder=folder,
+                     parameters=list(parameters) if parameters is not None else None)  # fmt: skip
         return self._http.send("POST", _p("workspaces", slug, "saved-queries"), m.SavedQueryOut, body)
 
     @op("saved_queries_get")
@@ -585,13 +608,15 @@ class SavedQueries(_Service):
     @op("saved_queries_update")
     def update(self, slug: str, saved_query_id: str, *, etag: str | None = None, name: str | None = None,
                description: str | None = None, sql: str | None = None, shared: bool | None = None,
-               folder: str | None = None) -> m.SavedQueryOut:  # fmt: skip
+               folder: str | None = None,
+               parameters: Sequence[Mapping[str, Any] | m.Definition] | None = None) -> m.SavedQueryOut:  # fmt: skip
         """Change the fields given. ``etag``: the version edited (``If-Match``); without one the current version is
         read first, so a change made in between is overwritten. A stale ``etag`` raises ``PreconditionFailed``."""
         path = _p("workspaces", slug, "saved-queries", saved_query_id)
         if etag is None:
             etag = self._http.call("GET", path).headers.get("etag")
-        body = _body(m.SavedQueryUpdate, name=name, description=description, sql=sql, shared=shared, folder=folder)
+        body = _body(m.SavedQueryUpdate, name=name, description=description, sql=sql, shared=shared, folder=folder,
+                     parameters=list(parameters) if parameters is not None else None)  # fmt: skip
         return self._http.send("PATCH", path, m.SavedQueryOut, body, headers={"If-Match": etag} if etag else None)
 
     @op("saved_queries_delete")
@@ -1030,9 +1055,11 @@ class Jobs(_Service):
 
     @op("jobs_get")
     def get(self, slug: str, project: str, name: str, *, expand: str | Sequence[str] | None = None,
-            days: int | None = None) -> m.JobInfo:  # fmt: skip
-        """``expand``: ``task_graph``, ``stats`` (over ``days``), ``definition``."""
-        return self._http.get(self._path(slug, project, "jobs", name), m.JobInfo, expand=_csv(expand), days=days)
+            days: int | None = None, runs: int | None = None) -> m.JobInfo:  # fmt: skip
+        """``expand``: ``task_graph``, ``stats`` (over ``days``), ``definition``, ``runs`` (``runs`` of them, 50 by
+        default) and ``latest_run``, the newest run that has started with its task runs (C18.5)."""
+        return self._http.get(self._path(slug, project, "jobs", name), m.JobInfo, expand=_csv(expand), days=days,
+                              runs=runs)  # fmt: skip
 
     @op("jobs_update")
     def update(self, slug: str, project: str, name: str, *, enabled: bool) -> m.JobInfo:

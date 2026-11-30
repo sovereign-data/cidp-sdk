@@ -147,6 +147,63 @@ def test_lineage_get_sends_columns_and_indirect() -> None:
     assert dict(sent[-1].url.params) == {"columns": "all", "indirect": "dataset"}
 
 
+def _sent_through() -> tuple[list[httpx.Request], Callable[[str], Any]]:
+    """A recorder of requests and a factory of services answering ``{}`` (which fits no model: the request is what
+    is checked)."""
+    sent: list[httpx.Request] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        return httpx.Response(200, json={}, headers={"etag": '"1"'})
+
+    http = Http("https://portal.example.org", None, transport=httpx.MockTransport(answer))
+    return sent, lambda cls: getattr(services, cls)(http)
+
+
+def test_statements_execute_sends_parameters() -> None:
+    """Values for ``:name`` markers reach the body, as a mapping or as ``Given`` rows (data-parameters PA-2)."""
+    sent, service = _sent_through()
+    statements = service("Statements")
+    with pytest.raises(pydantic.ValidationError):
+        statements.execute("sales", "SELECT * FROM t WHERE r = :region AND y = :year",
+                           parameters={"region": "eu", "year": 2026})  # fmt: skip
+    given = json.loads(sent[-1].content)["parameters"]
+    assert [(g["name"], g.get("value")) for g in given] == [("region", "eu"), ("year", 2026)]
+    assert all(g["type"] == "string" for g in given)
+    with pytest.raises(pydantic.ValidationError):
+        statements.explain("sales", "SELECT :x", parameters=[{"name": "x", "type": "integer", "value": 42}])
+    row = json.loads(sent[-1].content)["parameters"][0]
+    assert (row["name"], row["type"], row["value"]) == ("x", "integer", 42)
+    statements.export("sales", "SELECT * FROM t WHERE r = :region", format="parquet", parameters={"region": None})
+    assert json.loads(sent[-1].content)["parameters"] == [{"name": "region", "type": "string", "label": ""}]
+
+
+def test_saved_queries_keep_parameter_definitions() -> None:
+    """A saved query carries a definition per marker; ``update`` changes them (data-parameters PA-2)."""
+    sent, service = _sent_through()
+    saved = service("SavedQueries")
+    definitions = [{"name": "region", "type": "dropdown", "choices": ["eu", "us"], "default": "eu"}]
+    with pytest.raises(pydantic.ValidationError):
+        saved.create("sales", "orders", "SELECT * FROM o WHERE r = :region", parameters=definitions)
+    kept = json.loads(sent[-1].content)["parameters"][0]
+    assert (kept["name"], kept["type"], kept["choices"], kept["default"]) == ("region", "dropdown", ["eu", "us"], "eu")
+    with pytest.raises(pydantic.ValidationError):
+        saved.update("sales", "q1", etag='"1"', parameters=[])
+    assert json.loads(sent[-1].content)["parameters"] == []
+
+
+def test_jobs_get_sends_runs_and_latest_run() -> None:
+    """``expand=runs`` with its ``runs`` count, and ``latest_run``, reach the query (C18.5)."""
+    sent, service = _sent_through()
+    jobs = service("Jobs")
+    with pytest.raises(pydantic.ValidationError):
+        jobs.get("sales", "fin", "nightly", expand=["runs", "latest_run"], runs=5)
+    assert dict(sent[-1].url.params) == {"expand": "runs,latest_run", "runs": "5"}
+    with pytest.raises(pydantic.ValidationError):
+        jobs.get("sales", "fin", "nightly")
+    assert dict(sent[-1].url.params) == {}
+
+
 class _Body(httpx.SyncByteStream):
     """An answer body sent in pieces, which can break off after ``fail_after`` of them."""
 
