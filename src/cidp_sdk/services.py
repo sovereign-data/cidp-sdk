@@ -18,6 +18,8 @@ import os
 import tempfile
 import warnings
 from collections.abc import Callable, Iterator, Mapping, Sequence
+from datetime import date, datetime
+from decimal import Decimal
 from typing import IO, Any, TypeVar
 from urllib.parse import quote
 
@@ -28,7 +30,7 @@ from cidp_sdk import _models as m
 from cidp_sdk._events import wait_until
 from cidp_sdk._http import API, Http, raw_body
 from cidp_sdk._operations import INTERNAL_OPERATIONS, OPERATIONS
-from cidp_sdk.errors import InternalWarning, PreviewWarning
+from cidp_sdk.errors import InternalWarning, InvalidParameter, PreviewWarning
 
 ARROW = "application/vnd.apache.arrow.stream"
 F = TypeVar("F", bound=Callable[..., Any])
@@ -96,14 +98,83 @@ def _csv(value: str | Sequence[str] | None) -> str | None:
     return value if value is None or isinstance(value, str) else ",".join(value)
 
 
-def _given(values: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None) -> list[Any] | None:
-    """Statement parameters (data-parameters): a mapping of name to value, each then a ``string``, or full ``Given``
-    rows with their type, default and choices; ``None`` in a mapping or a row means the parameter's default."""
+def _bad(message: str) -> InvalidParameter:
+    return InvalidParameter(message, code="invalid_parameter")
+
+
+def _wire(name: str, value: Any) -> tuple[str, Any]:
+    """A Python value as the API takes it, with the type it implies (data-parameters): ``bool`` a ``boolean``,
+    ``int`` an ``integer``, ``Decimal`` a ``decimal`` (as text: never a float), ``date`` a ``date``, a naive
+    ``datetime`` a ``timestamp`` (both ISO text), ``str`` a ``string``."""
+    if isinstance(value, bool):
+        return "boolean", value
+    if isinstance(value, int):
+        return "integer", value
+    if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise _bad(f"Parameter {name} is not a finite decimal")
+        return "decimal", str(value)
+    if isinstance(value, datetime):
+        if value.tzinfo is not None:
+            raise _bad(f"Parameter {name} is a timestamp with a time zone; the API takes local date and time")
+        return "timestamp", value.isoformat(sep=" ")
+    if isinstance(value, date):
+        return "date", value.isoformat()
+    if isinstance(value, str):
+        return "string", value
+    if isinstance(value, float):
+        raise _bad(f"Parameter {name} is a float; send a Decimal or text (the API takes no binary floats)")
+    raise _bad(f"Parameter {name}: a {type(value).__name__} needs a full row (a multiselect needs its choices)")
+
+
+def _value(name: str, value: Any) -> Any:
+    """A value for a row whose type is already given: dates, timestamps and decimals as text, the rest as it is."""
+    if isinstance(value, (Decimal, date)) and not isinstance(value, bool):
+        return _wire(name, value)[1]
+    return value
+
+
+def _row(row: Mapping[str, Any] | BaseModel) -> dict[str, Any]:
+    data = row.model_dump(exclude_none=True) if isinstance(row, BaseModel) else dict(row)
+    if "name" not in data:
+        raise _bad("A parameter row needs a name")
+    for key in ("value", "default"):
+        if data.get(key) is not None:
+            data[key] = _value(data["name"], data[key])
+    return data
+
+
+def _given(values: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None,
+           definitions: Sequence[Mapping[str, Any] | m.Definition] | None = None) -> list[Any] | None:  # fmt: skip
+    """Statement parameters (data-parameters PA-2); each row the API takes is a definition with its value.
+
+    ``values`` a mapping of name to value: with ``definitions`` (a saved query's ``parameters``) each definition gets
+    its value, a missing or ``None`` one meaning its default, and a name no definition has is refused; without them
+    each value's type comes from its Python type (``_wire``), and ``None`` is refused (there is no default to use).
+    ``values`` a sequence: full ``Given`` rows, sent as they are (``value`` ``None``: the row's ``default``)."""
+    if definitions is not None:
+        if values is not None and not isinstance(values, Mapping):
+            raise _bad("With definitions, parameters is a mapping of name to value")
+        given = dict(values or {})
+        rows = [_row(d) for d in definitions]
+        unknown = sorted(set(given) - {r["name"] for r in rows})
+        if unknown:
+            raise _bad(f"Parameter {unknown[0]} is not defined")
+        for r in rows:
+            if given.get(r["name"]) is not None:
+                r["value"] = _value(r["name"], given[r["name"]])
+        return rows
     if values is None:
         return None
     if isinstance(values, Mapping):
-        return [{"name": k, "value": v} for k, v in values.items()]
-    return list(values)
+        rows = []
+        for name, value in values.items():
+            if value is None:
+                raise _bad(f"Parameter {name} has no value; without definitions there is no default to use")
+            kind, wire = _wire(name, value)
+            rows.append({"name": name, "type": kind, "value": wire})
+        return rows
+    return [_row(r) for r in values]
 
 
 class _Service:
@@ -529,20 +600,26 @@ class Statements(_Service):
     def execute(self, slug: str, sql: str, *, engine: str = "sqe", catalog: str | None = None,
                 schema: str | None = None, row_limit: int | None = None,
                 parameters: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None = None,
-                ) -> m.StatementRows:  # fmt: skip
+                definitions: Sequence[Mapping[str, Any] | m.Definition] | None = None) -> m.StatementRows:  # fmt: skip
         """Run one statement and answer its rows directly (capped; nothing is stored, as the query page).
-        ``parameters``: values for its ``:name`` markers (data-parameters)."""
+
+        ``parameters``: values for its ``:name`` markers (data-parameters), as ``{"region": "eu", "year": 2026}``
+        (each type from the Python value: ``str``, ``int``, ``bool``, ``Decimal``, ``date``, naive ``datetime``) or
+        as full ``Given`` rows. ``definitions``: a saved query's ``parameters``, which the mapping's values fill (a
+        value left out takes its default): ``execute(slug, q.sql, parameters={...}, definitions=q.parameters)``."""
         body = _body(m.StatementExecute, sql=sql, engine=engine, catalog=catalog, schema=schema, row_limit=row_limit,
-                     parameters=_given(parameters))  # fmt: skip
+                     parameters=_given(parameters, definitions))  # fmt: skip
         return self._http.send("POST", _p("workspaces", slug, "statements", "execute"), m.StatementRows, body)
 
     @op("statements_export")
     def export(self, slug: str, sql: str, *, format: str = "csv", engine: str = "sqe", catalog: str | None = None,
                schema: str | None = None, row_limit: int | None = None,
-               parameters: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None = None) -> bytes:  # fmt: skip
-        """A statement's rows as a ``csv`` or ``parquet`` file (capped by the deployment's export limit)."""
+               parameters: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None = None,
+               definitions: Sequence[Mapping[str, Any] | m.Definition] | None = None) -> bytes:  # fmt: skip
+        """A statement's rows as a ``csv`` or ``parquet`` file (capped by the deployment's export limit).
+        ``parameters`` and ``definitions``: as ``execute``."""
         body = _body(m.StatementExecute, sql=sql, engine=engine, catalog=catalog, schema=schema, row_limit=row_limit,
-                     parameters=_given(parameters))  # fmt: skip
+                     parameters=_given(parameters, definitions))  # fmt: skip
         return self._http.call("POST", _p("workspaces", slug, "statements", "export"), json=body,
                                params={"format": format}).content  # fmt: skip
 
@@ -550,9 +627,10 @@ class Statements(_Service):
     def explain(self, slug: str, sql: str, *, engine: str = "sqe", catalog: str | None = None,
                 schema: str | None = None,
                 parameters: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None = None,
-                ) -> m.ExplainOut:  # fmt: skip
+                definitions: Sequence[Mapping[str, Any] | m.Definition] | None = None) -> m.ExplainOut:  # fmt: skip
+        """The engine's plan for a statement. ``parameters`` and ``definitions``: as ``execute``."""
         body = _body(m.StatementExplain, sql=sql, engine=engine, catalog=catalog, schema=schema,
-                     parameters=_given(parameters))  # fmt: skip
+                     parameters=_given(parameters, definitions))  # fmt: skip
         return self._http.send("POST", _p("workspaces", slug, "statements", "explain"), m.ExplainOut, body)
 
     @op("statements_transpile")
@@ -596,9 +674,10 @@ class SavedQueries(_Service):
                folder: str | None = None,
                parameters: Sequence[Mapping[str, Any] | m.Definition] | None = None) -> m.SavedQueryOut:  # fmt: skip
         """``parameters``: a definition per ``:name`` marker the query uses (name, type, label, choices, default);
-        running it then takes their values (``Statements.execute`` and friends)."""
+        running it takes their values: ``statements.execute(slug, q.sql, parameters={...}, definitions=q.parameters)``
+        (``explain`` and ``export`` alike)."""
         body = _body(m.SavedQueryIn, name=name, sql=sql, description=description, shared=shared, folder=folder,
-                     parameters=list(parameters) if parameters is not None else None)  # fmt: skip
+                     parameters=None if parameters is None else [_row(d) for d in parameters])  # fmt: skip
         return self._http.send("POST", _p("workspaces", slug, "saved-queries"), m.SavedQueryOut, body)
 
     @op("saved_queries_get")
@@ -616,7 +695,7 @@ class SavedQueries(_Service):
         if etag is None:
             etag = self._http.call("GET", path).headers.get("etag")
         body = _body(m.SavedQueryUpdate, name=name, description=description, sql=sql, shared=shared, folder=folder,
-                     parameters=list(parameters) if parameters is not None else None)  # fmt: skip
+                     parameters=None if parameters is None else [_row(d) for d in parameters])  # fmt: skip
         return self._http.send("PATCH", path, m.SavedQueryOut, body, headers={"If-Match": etag} if etag else None)
 
     @op("saved_queries_delete")
@@ -1056,8 +1135,9 @@ class Jobs(_Service):
     @op("jobs_get")
     def get(self, slug: str, project: str, name: str, *, expand: str | Sequence[str] | None = None,
             days: int | None = None, runs: int | None = None) -> m.JobInfo:  # fmt: skip
-        """``expand``: ``task_graph``, ``stats`` (over ``days``), ``definition``, ``runs`` (``runs`` of them, 50 by
-        default) and ``latest_run``, the newest run that has started with its task runs (C18.5)."""
+        """``expand``: ``task_graph``, ``stats`` (over ``days``), ``definition``, ``runs`` and ``latest_run``, the newest
+        run that has started with its task runs (C18.5). ``runs``: how many runs ``expand="runs"`` lists (1 to 200, 50
+        by default); it does nothing without it."""
         return self._http.get(self._path(slug, project, "jobs", name), m.JobInfo, expand=_csv(expand), days=days,
                               runs=runs)  # fmt: skip
 

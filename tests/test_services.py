@@ -15,6 +15,8 @@ import json
 import re
 import warnings
 from collections.abc import Callable, Iterator
+from datetime import UTC, date, datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -23,9 +25,10 @@ import pydantic
 import pytest
 
 from cidp_sdk import PreviewWarning, services
+from cidp_sdk import _models as m
 from cidp_sdk._http import Http
 from cidp_sdk._operations import INTERNAL_OPERATIONS, OPERATIONS
-from cidp_sdk.errors import NotFound, TransportError
+from cidp_sdk.errors import InvalidParameter, NotFound, TransportError
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "/api/data/v1"
@@ -161,21 +164,54 @@ def _sent_through() -> tuple[list[httpx.Request], Callable[[str], Any]]:
 
 
 def test_statements_execute_sends_parameters() -> None:
-    """Values for ``:name`` markers reach the body, as a mapping or as ``Given`` rows (data-parameters PA-2)."""
+    """Values for ``:name`` markers reach the body typed as the server checks them (data-parameters PA-2): a mapping's
+    types come from the Python values, ``Given`` rows go as they are, and no ``parameters`` means none sent."""
     sent, service = _sent_through()
     statements = service("Statements")
     with pytest.raises(pydantic.ValidationError):
-        statements.execute("sales", "SELECT * FROM t WHERE r = :region AND y = :year",
-                           parameters={"region": "eu", "year": 2026})  # fmt: skip
+        statements.execute("sales", "SELECT :r, :y, :ok, :amount, :day, :at",
+                           parameters={"r": "eu", "y": 2026, "ok": True, "amount": Decimal("1.50"),
+                                       "day": date(2026, 10, 15), "at": datetime(2026, 10, 15, 8, 30)})  # fmt: skip
     given = json.loads(sent[-1].content)["parameters"]
-    assert [(g["name"], g.get("value")) for g in given] == [("region", "eu"), ("year", 2026)]
-    assert all(g["type"] == "string" for g in given)
+    assert [(g["name"], g["type"], g["value"]) for g in given] == [
+        ("r", "string", "eu"), ("y", "integer", 2026), ("ok", "boolean", True), ("amount", "decimal", "1.50"),
+        ("day", "date", "2026-10-15"), ("at", "timestamp", "2026-10-15 08:30:00")]  # fmt: skip
     with pytest.raises(pydantic.ValidationError):
         statements.explain("sales", "SELECT :x", parameters=[{"name": "x", "type": "integer", "value": 42}])
     row = json.loads(sent[-1].content)["parameters"][0]
     assert (row["name"], row["type"], row["value"]) == ("x", "integer", 42)
-    statements.export("sales", "SELECT * FROM t WHERE r = :region", format="parquet", parameters={"region": None})
-    assert json.loads(sent[-1].content)["parameters"] == [{"name": "region", "type": "string", "label": ""}]
+    with pytest.raises(pydantic.ValidationError):
+        statements.execute("sales", "SELECT 1")
+    assert "parameters" not in json.loads(sent[-1].content)
+
+
+@pytest.mark.parametrize("value", [None, 1.5, ["eu", "us"], datetime(2026, 1, 1, tzinfo=UTC), {"a": 1}])
+def test_statements_refuse_a_value_with_no_type(value: Any) -> None:
+    """A mapping value the server would refuse, or whose type cannot be told, is refused before sending: ``None`` (no
+    definition, so no default), a float, a list (a multiselect needs its choices), an aware timestamp."""
+    sent, service = _sent_through()
+    with pytest.raises(InvalidParameter, match="Parameter p"):
+        service("Statements").execute("sales", "SELECT :p", parameters={"p": value})
+    assert not sent
+
+
+def test_statements_fill_a_saved_querys_definitions() -> None:
+    """``definitions=`` (a saved query's ``parameters``) keeps their types, choices and defaults; the mapping fills
+    values, one left out runs with its default, and a name with no definition is refused."""
+    sent, service = _sent_through()
+    statements = service("Statements")
+    definitions = [m.Definition(name="region", type="dropdown", choices=["eu", "us"], default="eu"),
+                   {"name": "day", "type": "date"}]  # fmt: skip
+    statements.export("sales", "SELECT :region, :day", parameters={"day": date(2026, 10, 15)},
+                      definitions=definitions)  # fmt: skip
+    rows = {r["name"]: r for r in json.loads(sent[-1].content)["parameters"]}
+    assert (rows["region"]["type"], rows["region"]["choices"], rows["region"].get("value")) == (
+        "dropdown", ["eu", "us"], None)  # fmt: skip
+    assert (rows["day"]["type"], rows["day"]["value"]) == ("date", "2026-10-15")
+    count = len(sent)
+    with pytest.raises(InvalidParameter, match="Parameter other is not defined"):
+        statements.execute("sales", "SELECT :region", parameters={"other": "x"}, definitions=definitions)
+    assert len(sent) == count
 
 
 def test_saved_queries_keep_parameter_definitions() -> None:
@@ -190,6 +226,9 @@ def test_saved_queries_keep_parameter_definitions() -> None:
     with pytest.raises(pydantic.ValidationError):
         saved.update("sales", "q1", etag='"1"', parameters=[])
     assert json.loads(sent[-1].content)["parameters"] == []
+    with pytest.raises(pydantic.ValidationError):
+        saved.update("sales", "q1", etag='"1"', name="orders2")
+    assert "parameters" not in json.loads(sent[-1].content)
 
 
 def test_jobs_get_sends_runs_and_latest_run() -> None:

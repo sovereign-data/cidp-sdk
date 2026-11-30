@@ -4,10 +4,12 @@
 
 - Contract refreshed: query 1.8, jobs 1.12, projects 1.10 (ai-portal-data data-parameters #1024,
   data-api-consistency C18.5 #1042; no operation added or removed). `statements.execute()`, `explain()` and `export()`
-  take `parameters=` for the `:name` markers of the statement: a mapping of name to value (each then a `string`), or
-  `Given` rows with their `type`, `default` and `choices` (data-parameters PA-2); `statements.submit()` takes none, the
-  API accepts none there. `saved_queries.create()` and `update()` take `parameters=`: a `Definition` per marker (name,
-  type, label, choices, default), which `SavedQueryOut` now carries. `jobs.get()` takes `runs=` (how many
+  take `parameters=` for the `:name` markers of the statement (data-parameters PA-2): a mapping of name to value, each
+  typed from its Python value (`str`, `int`, `bool`, `Decimal`, `date`, naive `datetime`; `None`, a float, a list or
+  an aware `datetime` raise `InvalidParameter` before sending), or full `Given` rows with their `type`, `default` and
+  `choices`. `definitions=` takes a saved query's `parameters`, which the mapping fills, a value left out taking its
+  default. `statements.submit()` takes none, the API accepts none there. `saved_queries.create()` and `update()` take
+  `parameters=`: a `Definition` per marker (name, type, label, choices, default), which `SavedQueryOut` now carries. `jobs.get()` takes `runs=` (how many
   `expand="runs"` lists, 50 by default) and `expand="latest_run"` answers `JobInfo.latest_run`, the newest run that
   has started with its task runs, so the job page is one call (C18.5).
 - Five preview operations that came in with contract refreshes are now methods (out of `NOT_IN_SDK`):
