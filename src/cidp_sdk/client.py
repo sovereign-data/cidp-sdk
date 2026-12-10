@@ -38,7 +38,7 @@ class CIDPClient:
                  sleep: Callable[[float], Any] = time.sleep):  # fmt: skip
         self.connection = config.resolve(profile=profile, host=host, token=token, client_id=client_id,
                                          client_secret=client_secret, workspace=workspace, device=device,
-                                         upstream_token=upstream_token, env=env)  # fmt: skip
+                                         upstream_token=upstream_token, upstream_idp=upstream_idp, env=env)  # fmt: skip
         self._http = Http(self.connection.host, None, transport=transport, timeout=timeout, verify=verify)
         self._idp = httpx.Client(transport=transport, timeout=timeout, verify=verify, follow_redirects=False)
         try:
@@ -129,15 +129,16 @@ class CIDPClient:
             assert c.client_id is not None and c.client_secret is not None
             return auth.ClientCredentials(endpoints, c.client_id, c.client_secret, self._idp, clock)
         if c.auth == "token_exchange":
-            assert c.client_id is not None and c.client_secret is not None and upstream_token is not None
+            effective_upstream = upstream_token if upstream_token is not None else c.upstream_token
+            assert c.client_id is not None and c.client_secret is not None and effective_upstream is not None
             return auth.UpstreamTokenExchange(
                 endpoints,
                 c.client_id,
                 c.client_secret,
-                upstream_token,
+                effective_upstream,
                 self._idp,
                 audience=audience,
-                upstream_idp=upstream_idp,
+                upstream_idp=upstream_idp or c.upstream_idp,
                 clock=clock,
             )
         client_id = c.client_id or self.config.client_id
