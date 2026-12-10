@@ -3,7 +3,9 @@ package (``[cli]``).
 
 As Chameleon's CLI (``Applications/data-platform/cli``): typer sub-apps per area and ``--output`` table, json, jsonl
 or csv. Unlike it, nothing signs in with a password and no engine runs locally: every command is a v1 call through
-``CIDPClient``, as the person (browser login), a service principal (client credentials) or ``CIDP_TOKEN``.
+``CIDPClient``, as the person (browser login) or a service principal (client credentials). A bare token
+(``CIDP_TOKEN``, a ``token_env`` profile) is refused: it cannot be renewed, so a long command would fail halfway, and
+it is someone's token copied into a shell. The SDK still takes one (``token=``, ``CIDP_TOKEN``).
 
 A token is never an option (it would show in ``ps`` and the shell history), never printed, and never in a traceback:
 pretty exceptions are off, and a ``CIDPError`` ends the command with ``code: message`` on stderr and the exit code
@@ -36,7 +38,7 @@ try:
 except ImportError as e:  # pragma: no cover - the extra is missing
     raise SystemExit("The cidp command needs the cli extra: pip install 'cidp-sdk[cli]'") from e
 
-from cidp_sdk import __version__, auth, services
+from cidp_sdk import __version__, auth, config, services
 from cidp_sdk._events import Follower
 from cidp_sdk._http import raw_body
 from cidp_sdk._operations import OPERATIONS
@@ -93,8 +95,21 @@ def _open_browser(url: str) -> bool:
         return False
 
 
+SIGN_IN = (
+    "The CLI signs in as you (`cidp login`, a browser) or as a service principal (CIDP_CLIENT_ID and "
+    "CIDP_CLIENT_SECRET, or a client_credentials profile). Unset CIDP_TOKEN: a bare token is for the SDK"
+)
+
+
+def signs_in(connection: config.Connection) -> None:
+    """A browser login or client credentials, never a bare token (refused before any call)."""
+    if connection.auth not in ("browser", "client_credentials"):
+        raise ConfigError(SIGN_IN, code="token_not_for_cli")
+
+
 def make_client(state: State) -> CIDPClient:
     """The one place the CLI builds a client; tests replace it to pass a fake transport."""
+    signs_in(config.resolve(profile=state.profile, host=state.host, workspace=state.workspace))
     return CIDPClient(state.profile, host=state.host, workspace=state.workspace, opener=_open_browser)
 
 
@@ -138,8 +153,8 @@ def main(
     output: Annotated[Output, typer.Option("--output", "-o", help="How results are printed")] = Output.table,
     version: Annotated[bool, typer.Option("--version", callback=_version, is_eager=True, help="The version")] = False,
 ) -> None:  # fmt: skip
-    """Connect as the SDK does: options, then CIDP_* variables, then a profile. Tokens come from the environment
-    (CIDP_TOKEN, CIDP_CLIENT_SECRET) or a browser sign-in kept in the OS keyring, never from an option."""
+    """Connect as the SDK does: options, then CIDP_* variables, then a profile. Sign in with `cidp login` (a browser;
+    the refresh token stays in the OS keyring) or as a service principal (CIDP_CLIENT_SECRET), never with an option."""
     ctx.obj = State(profile=profile, host=host, workspace=workspace, output=output)
 
 

@@ -276,3 +276,31 @@ def test_cli2_no_token_in_options_output_or_tracebacks(deployment, memory_keyrin
     assert ACCESS not in r.output and REFRESH not in r.output
     r = cidp("logout")
     assert r.exit_code == 0 and memory_keyring.values == {}
+
+
+def test_cli3_the_cli_signs_in_as_a_person_or_a_service_principal(monkeypatch, tmp_path):
+    """A bare token is refused before any call; a browser login and client credentials are what the CLI takes."""
+    for key in ("CIDP_TOKEN", "CIDP_PROFILE", "CIDP_CLIENT_ID", "CIDP_CLIENT_SECRET", "CIDP_WORKSPACE"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("CIDP_HOST", "http://127.0.0.1:9")  # nothing listens: a call would fail differently
+    profiles = tmp_path / "connections.toml"
+    profiles.write_text('[ci]\nauth = "token_env"\ntoken_env = "CI_TOKEN"\n\n'
+                        '[etl]\nauth = "client_credentials"\nclient_id = "svc-etl"\n')  # fmt: skip
+    profiles.chmod(0o600)
+    monkeypatch.setenv("CIDP_CONFIG_FILE", str(profiles))
+
+    monkeypatch.setenv("CIDP_TOKEN", TOKEN)
+    r = cidp("workspaces", "list")
+    assert r.exit_code == 3 and r.stderr.startswith("token_not_for_cli:") and TOKEN not in r.output
+    assert "cidp login" in r.stderr and "CIDP_CLIENT_SECRET" in r.stderr
+    monkeypatch.delenv("CIDP_TOKEN")
+    monkeypatch.setenv("CI_TOKEN", TOKEN)
+    r = cidp("--profile", "ci", "workspaces", "list")
+    assert r.exit_code == 3 and r.stderr.startswith("token_not_for_cli:") and TOKEN not in r.output
+
+    # a person (browser, the default) and a service principal pass the check
+    resolve = cli.config.resolve
+    cli.signs_in(resolve(profile=None, host=None, workspace=None))
+    monkeypatch.setenv("CIDP_CLIENT_SECRET", "s")
+    assert resolve(profile="etl").auth == "client_credentials"
+    cli.signs_in(resolve(profile="etl"))

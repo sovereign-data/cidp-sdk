@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The `cidp` CLI signs in only as a person (`cidp login`, a browser with PKCE) or as a service principal (client
+  credentials). A bare token (`CIDP_TOKEN`, a `token_env` profile) is refused before any call: exit 3,
+  `token_not_for_cli`. Such a token cannot be renewed (people's tokens live 5 minutes on CIDP), so a long command
+  failed halfway. The SDK still takes `token=` and `CIDP_TOKEN` (ai-portal-data data-cli-signin, CLI-3).
 - Contract refreshed: query 1.8, jobs 1.12, projects 1.10 (ai-portal-data data-parameters #1024,
   data-api-consistency C18.5 #1042; no operation added or removed). `statements.execute()`, `explain()` and `export()`
   take `parameters=` for the `:name` markers of the statement (data-parameters PA-2): a mapping of name to value, each
