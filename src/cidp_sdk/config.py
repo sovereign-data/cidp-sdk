@@ -19,15 +19,15 @@ from __future__ import annotations
 import os
 import stat
 import tomllib
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
 from cidp_sdk.errors import ConfigError
 
-Auth = Literal["token", "client_credentials", "browser"]
-AUTHS = ("browser", "client_credentials", "token_env")
+Auth = Literal["token", "client_credentials", "browser", "device", "token_exchange"]
+AUTHS = ("browser", "device", "client_credentials", "token_env")
 SECRET_WORDS = ("token", "secret", "password")
 FILE = Path("~/.cidp/connections.toml")
 
@@ -88,8 +88,11 @@ def _profile(data: dict[str, Any], name: str, path: Path, explicit: bool) -> dic
 
 def resolve(*, profile: str | None = None, host: str | None = None, token: str | None = None,
             client_id: str | None = None, client_secret: str | None = None, workspace: str | None = None,
+            device: bool = False, upstream_token: str | Callable[[], str] | None = None,
             env: Mapping[str, str] | None = None) -> Connection:  # fmt: skip
     """The connection: each value from the arguments, else the environment, else the profile."""
+    if upstream_token is not None and (token is not None or device):
+        raise ConfigError("Pass only one of token, device or upstream_token", code="ambiguous_auth")
     env = os.environ if env is None else env
     path = config_file(env)
     explicit = profile or env.get("CIDP_PROFILE")
@@ -108,21 +111,31 @@ def resolve(*, profile: str | None = None, host: str | None = None, token: str |
     client_id = client_id or env.get("CIDP_CLIENT_ID") or section.get("client_id")
     client_secret = client_secret or env.get("CIDP_CLIENT_SECRET")
     kind = section.get("auth")
-    # The environment wins over the profile: a token there is used whatever the profile's auth says.
-    token = token or env.get(section.get("token_env") or "CIDP_TOKEN") or None
 
     auth: Auth
-    if token:
-        auth = "token"
-    elif kind == "client_credentials" or (kind is None and client_id and client_secret):
+    resolved_token: str | None = None
+    if upstream_token is not None:
         if not (client_id and client_secret):
-            raise ConfigError("client_credentials needs a client id and CIDP_CLIENT_SECRET", code="no_client_secret")
-        auth = "client_credentials"
-    elif kind == "token_env":
-        raise ConfigError(f"Profile [{name}] reads its token from {section.get('token_env') or 'CIDP_TOKEN'}, "
-                          "which is not set", code="no_token")  # fmt: skip
+            raise ConfigError("upstream_token exchange needs a client id and CIDP_CLIENT_SECRET",
+                              code="no_client_secret")  # fmt: skip
+        auth = "token_exchange"
     else:
-        auth = "browser"
+        # The environment wins over the profile: a token there is used whatever the profile's auth says.
+        resolved_token = token or env.get(section.get("token_env") or "CIDP_TOKEN") or None
+        if resolved_token:
+            auth = "token"
+        elif kind == "client_credentials" or (kind is None and client_id and client_secret and not device):
+            if not (client_id and client_secret):
+                raise ConfigError("client_credentials needs a client id and CIDP_CLIENT_SECRET",
+                                  code="no_client_secret")  # fmt: skip
+            auth = "client_credentials"
+        elif kind == "token_env":
+            raise ConfigError(f"Profile [{name}] reads its token from {section.get('token_env') or 'CIDP_TOKEN'}, "
+                              "which is not set", code="no_token")  # fmt: skip
+        elif device or kind == "device":
+            auth = "device"
+        else:
+            auth = "browser"
     return Connection(
         host=host.rstrip("/"),
         auth=auth,
@@ -130,6 +143,6 @@ def resolve(*, profile: str | None = None, host: str | None = None, token: str |
         workspace=workspace or env.get("CIDP_WORKSPACE") or section.get("workspace"),
         polaris_uri=section.get("polaris_uri"),
         client_id=client_id,
-        token=token,
-        client_secret=client_secret if auth == "client_credentials" else None,
+        token=resolved_token,
+        client_secret=client_secret if auth in ("client_credentials", "token_exchange") else None,
     )

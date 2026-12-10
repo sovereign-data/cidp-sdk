@@ -79,6 +79,7 @@ class State:
     host: str | None = None
     workspace: str | None = None
     output: Output = Output.table
+    device: bool = False
 
 
 out = Console(highlight=False, soft_wrap=True)
@@ -95,22 +96,39 @@ def _open_browser(url: str) -> bool:
         return False
 
 
+def _device_prompt(prompt: auth.DevicePrompt) -> None:
+    """Show RFC 8628 device sign-in instructions on stderr (carries no token or device code)."""
+    if prompt.verification_uri_complete:
+        err.print("Sign in in a browser by opening:", markup=False)
+        err.print(prompt.verification_uri_complete, markup=False)
+        err.print(f"Or go to {prompt.verification_uri} and enter code: {prompt.user_code}", markup=False)
+    else:
+        err.print(f"Go to {prompt.verification_uri} and enter code: {prompt.user_code}", markup=False)
+
+
 SIGN_IN = (
-    "The CLI signs in as you (`cidp login`, a browser) or as a service principal (CIDP_CLIENT_ID and "
+    "The CLI signs in as you (`cidp login`, browser or `--device`) or as a service principal (CIDP_CLIENT_ID and "
     "CIDP_CLIENT_SECRET, or a client_credentials profile). Unset CIDP_TOKEN: a bare token is for the SDK"
 )
 
 
 def signs_in(connection: config.Connection) -> None:
-    """A browser login or client credentials, never a bare token (refused before any call)."""
-    if connection.auth not in ("browser", "client_credentials"):
+    """A browser or device login or client credentials, never a bare token (refused before any call)."""
+    if connection.auth not in ("browser", "device", "client_credentials"):
         raise ConfigError(SIGN_IN, code="token_not_for_cli")
 
 
 def make_client(state: State) -> CIDPClient:
     """The one place the CLI builds a client; tests replace it to pass a fake transport."""
-    signs_in(config.resolve(profile=state.profile, host=state.host, workspace=state.workspace))
-    return CIDPClient(state.profile, host=state.host, workspace=state.workspace, opener=_open_browser)
+    signs_in(config.resolve(profile=state.profile, host=state.host, workspace=state.workspace, device=state.device))
+    return CIDPClient(
+        state.profile,
+        host=state.host,
+        workspace=state.workspace,
+        device=state.device,
+        device_notify=_device_prompt,
+        opener=_open_browser,
+    )
 
 
 app = typer.Typer(name="cidp", help="CIDP, the cloud independent data platform, from a terminal (API v1).",
@@ -245,22 +263,44 @@ def _models(items: Iterable[Any]) -> Iterator[dict[str, Any]]:
 
 
 @app.command()
-def login(ctx: typer.Context) -> None:
-    """Sign in (a browser login with PKCE; the refresh token goes to the OS keyring) and prove the token."""
+def login(
+    ctx: typer.Context,
+    device: Annotated[
+        bool,
+        typer.Option("--device", help="Sign in with a device code (no local browser, RFC 8628)"),
+    ] = False,
+) -> None:
+    """Sign in (browser PKCE or --device code; the refresh token goes to the OS keyring) and prove the token."""
+    ctx.obj.device = device
 
     def work(client: CIDPClient, state: State) -> None:
-        if isinstance(client.tokens, auth.BrowserLogin):
+        if state.device and isinstance(client.tokens, auth.ClientCredentials):
+            raise ConfigError(
+                "Device sign-in is for a person, not a client_credentials connection",
+                code="device_not_for_client_credentials",
+            )
+        if state.device and isinstance(client.tokens, auth.BrowserLogin):
+            client.tokens = auth.DeviceLogin(
+                client.tokens._endpoints,
+                client.tokens._client_id,
+                client.tokens.store,
+                client._idp,
+                notify=_device_prompt,
+            )
+            client._http.use(client.tokens)
+        if isinstance(client.tokens, auth._InteractiveLogin):
             client.tokens.login()
         next(iter(client.workspaces.list(limit=1)), None)  # the service accepts the token
         c = client.connection
-        err.print(f"Signed in to {c.host} ({c.auth}{f', profile {c.profile}' if c.profile else ''}).", markup=False)
+        mode = "device" if isinstance(client.tokens, auth.DeviceLogin) else c.auth
+        err.print(f"Signed in to {c.host} ({mode}{f', profile {c.profile}' if c.profile else ''}).", markup=False)
 
     _run(ctx, work)
 
 
 @app.command()
 def logout(ctx: typer.Context) -> None:
-    """Forget the browser sign-in of this host and profile (its refresh token in the keyring)."""
+    """Forget the browser or device sign-in of this host and profile (its refresh token in the keyring)."""
 
     def work(client: CIDPClient, state: State) -> None:
         client.logout()

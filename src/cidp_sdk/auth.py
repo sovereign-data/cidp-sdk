@@ -1,7 +1,8 @@
-"""Tokens (design A5): a fixed token, client credentials, or a browser login with code and PKCE over loopback.
+"""Tokens (design A5): a fixed token, client credentials, upstream JWT token exchange (RFC 8693), or a person's sign-in
+via browser PKCE or device authorization grant (RFC 8628).
 
 The service's ``/v1/config`` names the issuer and the public client; the issuer's discovery document names the
-endpoints. A browser login keeps its refresh token in the OS keyring under ``cidp-sdk``, keyed by host and
+endpoints. A browser or device login keeps its refresh token in the OS keyring under ``cidp-sdk``, keyed by host and
 profile, and never in a file; without a keyring backend it keeps it in memory and warns. Access tokens stay in
 memory. No token reaches a log, a ``repr`` or an error.
 """
@@ -12,11 +13,13 @@ import base64
 import hashlib
 import http.server
 import secrets
+import sys
 import threading
 import time
 import warnings
 import webbrowser
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any
 from urllib.parse import parse_qs, urlencode, urlparse
 
@@ -29,6 +32,10 @@ KEYRING_SERVICE = "cidp-sdk"
 SKEW = 30.0  # seconds before expiry a token counts as expired
 # The data service's own platform account: never a caller's identity (AGENTS.md, design A5).
 SERVICE_ACCOUNT = "portal-data-svc"
+DEVICE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:device_code"
+DEVICE_SCOPE = "openid profile email offline_access"
+TOKEN_EXCHANGE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:token-exchange"  # noqa: S105 - OAuth2 URN
+JWT_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:jwt"  # noqa: S105 - OAuth2 URN
 
 
 class StaticToken(TokenSource):
@@ -50,7 +57,7 @@ class _Endpoints:
         self._http = http
         self._doc: dict[str, Any] | None = None
 
-    def _get(self, key: str) -> str:
+    def _get(self, key: str, *, code: str = "issuer_invalid") -> str:
         if self._doc is None:
             url = f"{self.issuer}/.well-known/openid-configuration"
             try:
@@ -61,8 +68,8 @@ class _Endpoints:
                 raise ConfigError(f"The issuer's discovery document could not be read ({type(e).__name__})",
                                   code="issuer_unreachable") from None  # fmt: skip
         value = (self._doc or {}).get(key)
-        if not isinstance(value, str):
-            raise ConfigError(f"The issuer names no {key}", code="issuer_invalid")
+        if not isinstance(value, str) or not value:
+            raise ConfigError(f"The issuer names no {key}", code=code)
         return value
 
     @property
@@ -72,6 +79,10 @@ class _Endpoints:
     @property
     def authorize(self) -> str:
         return self._get("authorization_endpoint")
+
+    @property
+    def device_authorization(self) -> str:
+        return self._get("device_authorization_endpoint", code="no_device_endpoint")
 
 
 class _Grant(TokenSource):
@@ -123,21 +134,94 @@ class ClientCredentials(_Grant):
         remember(client_secret)
         self._client_id = client_id
         self._secret = client_secret
+        self._lock = threading.Lock()
 
     def __repr__(self) -> str:
         return f"ClientCredentials(client_id={self._client_id!r})"
 
     def token(self) -> str:
-        if not self._valid():
-            self._post({"grant_type": "client_credentials", "client_id": self._client_id,
-                        "client_secret": self._secret})  # fmt: skip
-        assert self._access is not None
-        return self._access
+        with self._lock:
+            if not self._valid():
+                self._post({"grant_type": "client_credentials", "client_id": self._client_id,
+                            "client_secret": self._secret})  # fmt: skip
+            assert self._access is not None
+            return self._access
 
     def refresh(self) -> bool:
-        self._access = None
-        self.token()
-        return True
+        with self._lock:
+            self._access = None
+            self._post({"grant_type": "client_credentials", "client_id": self._client_id,
+                        "client_secret": self._secret})  # fmt: skip
+            return True
+
+
+class UpstreamTokenExchange(_Grant):
+    """RFC 8693 token exchange: trade an upstream IdP JWT (Keycloak, Entra ID) for a CIDP access token."""
+
+    def __init__(
+        self,
+        endpoints: _Endpoints,
+        client_id: str,
+        client_secret: str,
+        upstream_token: str | Callable[[], str],
+        http: httpx.Client,
+        *,
+        audience: str | None = None,
+        upstream_idp: str | None = None,
+        subject_token_type: str = JWT_TOKEN_TYPE,
+        clock: Callable[[], float] = time.monotonic,
+    ):
+        if client_id == SERVICE_ACCOUNT:
+            raise ConfigError(f"{SERVICE_ACCOUNT} is the data service's platform account and never signs in through "
+                              "the SDK: use a project service principal", code="service_account")  # fmt: skip
+        super().__init__(endpoints, http, clock)
+        remember(client_secret)
+        if isinstance(upstream_token, str):
+            remember(upstream_token)
+        self._client_id = client_id
+        self._secret = client_secret
+        self._upstream = upstream_token
+        self._audience = audience
+        self._upstream_idp = upstream_idp
+        self._subject_token_type = subject_token_type
+        self._lock = threading.Lock()
+
+    def __repr__(self) -> str:
+        return (
+            f"UpstreamTokenExchange(client_id={self._client_id!r}, "
+            f"audience={self._audience!r}, upstream_idp={self._upstream_idp!r})"
+        )
+
+    def _exchange(self) -> None:
+        subject_token = self._upstream() if callable(self._upstream) else self._upstream
+        if not isinstance(subject_token, str) or not subject_token.strip():
+            raise Unauthenticated("The upstream token source returned no token", code="no_upstream_token")
+        remember(subject_token)
+        form: dict[str, str] = {
+            "grant_type": TOKEN_EXCHANGE_GRANT_TYPE,
+            "client_id": self._client_id,
+            "client_secret": self._secret,
+            "subject_token": subject_token,
+            "subject_token_type": self._subject_token_type,
+        }
+        if self._audience:
+            form["audience"] = self._audience
+        if self._upstream_idp:
+            form["upstream_idp"] = self._upstream_idp
+        self._post(form)
+
+    def token(self) -> str:
+        with self._lock:
+            if not self._valid():
+                self._exchange()
+            assert self._access is not None
+            return self._access
+
+    def refresh(self) -> bool:
+        with self._lock:
+            self._access = None
+            self._exchange()
+            return True
 
 
 class TokenStore:
@@ -210,21 +294,18 @@ class _Callback(http.server.BaseHTTPRequestHandler):
         pass
 
 
-class BrowserLogin(_Grant):
-    """A person's sign-in: authorization code with PKCE, the redirect to ``http://127.0.0.1:<random port>/callback``."""
+class _InteractiveLogin(_Grant):
+    """A person's sign-in whose refresh token lives in ``TokenStore`` (browser PKCE or RFC 8628 device code)."""
 
     def __init__(self, endpoints: _Endpoints, client_id: str, store: TokenStore, http: httpx.Client, *,
-                 opener: Callable[[str], Any] = webbrowser.open, timeout: float = 300.0,
                  clock: Callable[[], float] = time.monotonic):  # fmt: skip
         super().__init__(endpoints, http, clock)
         self._client_id = client_id
         self.store = store
-        self._opener = opener
-        self._timeout = timeout
         self._lock = threading.Lock()
 
     def __repr__(self) -> str:
-        return f"BrowserLogin(client_id={self._client_id!r}, store={self.store!r})"
+        return f"{type(self).__name__}(client_id={self._client_id!r}, store={self.store!r})"
 
     def token(self) -> str:
         with self._lock:
@@ -249,6 +330,24 @@ class BrowserLogin(_Grant):
             return False
         self.store.set(body.get("refresh_token") or rt)
         return True
+
+    def login(self) -> None:  # pragma: no cover - implemented by subclasses
+        raise NotImplementedError
+
+    def logout(self) -> None:
+        self.store.set(None)
+        self._access = None
+
+
+class BrowserLogin(_InteractiveLogin):
+    """A person's sign-in: authorization code with PKCE, the redirect to ``http://127.0.0.1:<random port>/callback``."""
+
+    def __init__(self, endpoints: _Endpoints, client_id: str, store: TokenStore, http: httpx.Client, *,
+                 opener: Callable[[str], Any] = webbrowser.open, timeout: float = 300.0,
+                 clock: Callable[[], float] = time.monotonic):  # fmt: skip
+        super().__init__(endpoints, client_id, store, http, clock=clock)
+        self._opener = opener
+        self._timeout = timeout
 
     def login(self) -> None:
         """Open the browser and wait for the redirect; raises ``Unauthenticated`` when it does not come."""
@@ -280,6 +379,137 @@ class BrowserLogin(_Grant):
                            "client_id": self._client_id, "code_verifier": verifier})  # fmt: skip
         self.store.set(body.get("refresh_token"))
 
-    def logout(self) -> None:
-        self.store.set(None)
-        self._access = None
+
+@dataclass(frozen=True)
+class DevicePrompt:
+    """Instructions for an RFC 8628 device sign-in. Carries no token or device code."""
+
+    verification_uri: str
+    user_code: str
+    verification_uri_complete: str | None = None
+    expires_in: int = 600
+
+
+def _default_device_notify(prompt: DevicePrompt) -> None:
+    if prompt.verification_uri_complete:
+        print(f"Sign in at: {prompt.verification_uri_complete}", file=sys.stderr)
+        print(f"Or go to {prompt.verification_uri} and enter code: {prompt.user_code}", file=sys.stderr)
+    else:
+        print(f"Go to {prompt.verification_uri} and enter code: {prompt.user_code}", file=sys.stderr)
+
+
+class DeviceLogin(_InteractiveLogin):
+    """A person's sign-in without a local browser: OAuth 2.0 Device Authorization Grant (RFC 8628)."""
+
+    def __init__(
+        self,
+        endpoints: _Endpoints,
+        client_id: str,
+        store: TokenStore,
+        http: httpx.Client,
+        *,
+        notify: Callable[[DevicePrompt], Any] | None = None,
+        scope: str = DEVICE_SCOPE,
+        timeout: float | None = None,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], Any] = time.sleep,
+    ):
+        super().__init__(endpoints, client_id, store, http, clock=clock)
+        self._notify = notify or _default_device_notify
+        self._scope = scope
+        self._timeout = timeout
+        self._sleep = sleep
+
+    def login(self) -> None:
+        """Start a device authorization flow, display instructions, poll for tokens, and store the refresh token."""
+        device_endpoint = self._endpoints.device_authorization
+        try:
+            r = self._http.post(
+                device_endpoint,
+                data={"client_id": self._client_id, "scope": self._scope},
+                headers={"Accept": "application/json"},
+            )
+        except httpx.HTTPError as e:
+            raise Unauthenticated(
+                f"The device authorization endpoint did not answer ({type(e).__name__})",
+                code="device_endpoint",
+            ) from None
+        try:
+            body = r.json()
+        except ValueError:
+            body = {}
+        data = body if isinstance(body, dict) else {}
+        device_code = data.get("device_code")
+        user_code = data.get("user_code")
+        verification_uri = data.get("verification_uri") or data.get("verification_url")
+        if r.status_code >= 400 or not (
+            isinstance(device_code, str) and isinstance(user_code, str) and isinstance(verification_uri, str)
+        ):
+            error = data.get("error") if isinstance(data.get("error"), str) else f"HTTP {r.status_code}"
+            raise Unauthenticated(
+                f"The issuer refused the device sign-in ({error})",
+                code="device_refused",
+                status=r.status_code,
+            )
+        remember(device_code)
+        complete = body.get("verification_uri_complete")
+        expires_in = float(body.get("expires_in") or 600)
+        interval = max(float(body.get("interval") or 5), 0.0)
+        self._notify(
+            DevicePrompt(
+                verification_uri=verification_uri,
+                user_code=user_code,
+                verification_uri_complete=complete if isinstance(complete, str) and complete else None,
+                expires_in=int(expires_in),
+            )
+        )
+
+        limit = min(expires_in, self._timeout) if self._timeout is not None else expires_in
+        deadline = self._clock() + limit
+        while True:
+            remaining = deadline - self._clock()
+            if remaining <= 0:
+                raise Unauthenticated("The device sign-in code expired", code="expired_token")
+            self._sleep(min(interval, remaining))
+            try:
+                tr = self._http.post(
+                    self._endpoints.token,
+                    data={
+                        "grant_type": DEVICE_GRANT_TYPE,
+                        "device_code": device_code,
+                        "client_id": self._client_id,
+                    },
+                    headers={"Accept": "application/json"},
+                )
+            except httpx.HTTPError as e:
+                raise Unauthenticated(
+                    f"The token endpoint did not answer ({type(e).__name__})",
+                    code="token_endpoint",
+                ) from None
+            try:
+                tbody = tr.json()
+            except ValueError:
+                tbody = {}
+            tdata = tbody if isinstance(tbody, dict) else {}
+            if tr.status_code < 400 and isinstance(tdata.get("access_token"), str):
+                remember(tdata["access_token"])
+                remember(tdata.get("refresh_token"))
+                self._access = tdata["access_token"]
+                self._expires = self._clock() + float(tdata.get("expires_in") or 300) - SKEW
+                self.store.set(tdata.get("refresh_token"))
+                return
+            error = tdata.get("error") if isinstance(tdata.get("error"), str) else f"HTTP {tr.status_code}"
+            if error == "authorization_pending":
+                continue
+            if error == "slow_down":
+                interval += 5.0
+                continue
+            if error == "expired_token":
+                raise Unauthenticated("The device sign-in code expired", code="expired_token", status=tr.status_code)
+            if error == "access_denied":
+                raise Unauthenticated("The device sign-in was refused", code="access_denied", status=tr.status_code)
+            raise Unauthenticated(
+                f"The issuer refused the sign-in ({error})",
+                code="token_refused",
+                status=tr.status_code,
+            )

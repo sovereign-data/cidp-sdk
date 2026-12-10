@@ -69,6 +69,22 @@ class WorkspaceRef:
     def iceberg(self, catalog: str | None = None) -> RestCatalog:
         return self._client.iceberg(self.slug, catalog)
 
+    def spark_session(
+        self,
+        remote: str | None = None,
+        *,
+        catalog: str | None = None,
+        schema: str | None = None,
+        extra_headers: Mapping[str, str] | None = None,
+    ) -> Any:
+        return self._client.spark_session(
+            remote,
+            workspace=self.slug,
+            catalog=catalog,
+            schema=schema,
+            extra_headers=extra_headers,
+        )
+
 
 class CatalogRef:
     def __init__(self, workspace: WorkspaceRef, name: str | None):

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 import webbrowser
 from collections.abc import Callable, Mapping
@@ -10,7 +11,7 @@ from typing import TYPE_CHECKING, Any
 import httpx
 
 from cidp_sdk import _models as m
-from cidp_sdk import auth, config, iceberg, services
+from cidp_sdk import auth, config, iceberg, services, spark
 from cidp_sdk._http import Http, TokenSource
 from cidp_sdk.errors import ConfigError
 from cidp_sdk.objects import WorkspaceRef
@@ -27,17 +28,30 @@ class CIDPClient:
     """
 
     def __init__(self, profile: str | None = None, *, host: str | None = None, token: str | None = None,
-                 client_id: str | None = None, client_secret: str | None = None, workspace: str | None = None,
+                 client_id: str | None = None, client_secret: str | None = None,
+                 upstream_token: str | Callable[[], str] | None = None, upstream_idp: str | None = None,
+                 audience: str | None = None, device: bool = False,
+                 device_notify: Callable[[auth.DevicePrompt], Any] | None = None, workspace: str | None = None,
                  env: Mapping[str, str] | None = None, transport: httpx.BaseTransport | None = None,
                  timeout: float = 60.0, verify: Any = True, opener: Callable[[str], Any] = webbrowser.open,
-                 clock: Callable[[], float] = time.monotonic):  # fmt: skip
+                 clock: Callable[[], float] = time.monotonic,
+                 sleep: Callable[[float], Any] = time.sleep):  # fmt: skip
         self.connection = config.resolve(profile=profile, host=host, token=token, client_id=client_id,
-                                         client_secret=client_secret, workspace=workspace, env=env)  # fmt: skip
+                                         client_secret=client_secret, workspace=workspace, device=device,
+                                         upstream_token=upstream_token, env=env)  # fmt: skip
         self._http = Http(self.connection.host, None, transport=transport, timeout=timeout, verify=verify)
         self._idp = httpx.Client(transport=transport, timeout=timeout, verify=verify, follow_redirects=False)
         try:
             self.config: m.ConfigInfo = services.Config(self._http).get()
-            self.tokens: TokenSource = self._tokens(opener, clock)
+            self.tokens: TokenSource = self._tokens(
+                opener,
+                clock,
+                sleep,
+                device_notify=device_notify,
+                upstream_token=upstream_token,
+                upstream_idp=upstream_idp,
+                audience=audience,
+            )
         except BaseException:
             self.close()
             raise
@@ -95,7 +109,17 @@ class CIDPClient:
                 return endpoint
         raise ConfigError(f"The deployment publishes no {wanted} endpoint", code="no_sql_endpoint")
 
-    def _tokens(self, opener: Callable[[str], Any], clock: Callable[[], float]) -> TokenSource:
+    def _tokens(
+        self,
+        opener: Callable[[str], Any],
+        clock: Callable[[], float],
+        sleep: Callable[[float], Any],
+        *,
+        device_notify: Callable[[auth.DevicePrompt], Any] | None = None,
+        upstream_token: str | Callable[[], str] | None = None,
+        upstream_idp: str | None = None,
+        audience: str | None = None,
+    ) -> TokenSource:
         c = self.connection
         if c.auth == "token":
             assert c.token is not None
@@ -104,10 +128,32 @@ class CIDPClient:
         if c.auth == "client_credentials":
             assert c.client_id is not None and c.client_secret is not None
             return auth.ClientCredentials(endpoints, c.client_id, c.client_secret, self._idp, clock)
+        if c.auth == "token_exchange":
+            assert c.client_id is not None and c.client_secret is not None and upstream_token is not None
+            return auth.UpstreamTokenExchange(
+                endpoints,
+                c.client_id,
+                c.client_secret,
+                upstream_token,
+                self._idp,
+                audience=audience,
+                upstream_idp=upstream_idp,
+                clock=clock,
+            )
         client_id = c.client_id or self.config.client_id
         if not client_id:
             raise ConfigError("The deployment names no public client for a browser sign-in", code="no_client_id")
         store = auth.TokenStore(f"{c.host}|{c.profile or 'default'}")
+        if c.auth == "device":
+            return auth.DeviceLogin(
+                endpoints,
+                client_id,
+                store,
+                self._idp,
+                notify=device_notify,
+                clock=clock,
+                sleep=sleep,
+            )
         return auth.BrowserLogin(endpoints, client_id, store, self._idp, opener=opener, clock=clock)
 
     def __repr__(self) -> str:
@@ -132,8 +178,8 @@ class CIDPClient:
         return WorkspaceRef(self, slug)
 
     def logout(self) -> None:
-        """Forget a browser sign-in (its refresh token in the keyring)."""
-        if isinstance(self.tokens, auth.BrowserLogin):
+        """Forget a browser or device sign-in (its refresh token in the keyring)."""
+        if isinstance(self.tokens, auth._InteractiveLogin):
             self.tokens.logout()
 
     def iceberg(self, workspace: str | None = None, catalog: str | None = None) -> RestCatalog:
@@ -141,3 +187,36 @@ class CIDPClient:
         ws = self.workspace(workspace)
         name = catalog or ws.home_catalog
         return iceberg.catalog(self.config, name, self.tokens, polaris_uri=self.connection.polaris_uri)
+
+    def spark_headers(self, *, extra_headers: Mapping[str, str] | None = None) -> list[tuple[str, str]]:
+        """Fresh Spark Connect gRPC metadata carrying the caller's current bearer token."""
+        return spark.spark_headers(self.tokens, extra_headers=extra_headers)
+
+    def spark_token_interceptor(
+        self,
+        *,
+        extra_headers: Mapping[str, str] | None = None,
+    ) -> spark.SparkTokenInterceptor:
+        """A gRPC client interceptor that injects a fresh bearer token on every Spark Connect RPC and renews on
+        ``UNAUTHENTICATED``."""
+        return spark.SparkTokenInterceptor(self.tokens, extra_headers=extra_headers)
+
+    def spark_session(
+        self,
+        remote: str | None = None,
+        *,
+        workspace: str | None = None,
+        catalog: str | None = None,
+        schema: str | None = None,
+        extra_headers: Mapping[str, str] | None = None,
+    ) -> Any:
+        """A PySpark Spark Connect session against ``remote`` (or ``SPARK_REMOTE``) with live bearer-token renewal."""
+        target = remote or os.environ.get("SPARK_REMOTE") or getattr(self.config, "spark_uri", None)
+        if not isinstance(target, str) or not target:
+            raise ConfigError(
+                "No Spark Connect remote: pass remote='sc://...' or set SPARK_REMOTE",
+                code="no_spark_remote",
+            )
+        if workspace is not None and catalog is None:
+            catalog = self.workspace(workspace).home_catalog
+        return spark.session(target, self.tokens, catalog=catalog, schema=schema, extra_headers=extra_headers)
