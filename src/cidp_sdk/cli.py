@@ -107,14 +107,16 @@ def _device_prompt(prompt: auth.DevicePrompt) -> None:
 
 
 SIGN_IN = (
-    "The CLI signs in as you (`cidp login`, browser or `--device`) or as a service principal (CIDP_CLIENT_ID and "
-    "CIDP_CLIENT_SECRET, or a client_credentials profile). Unset CIDP_TOKEN: a bare token is for the SDK"
+    "The CLI signs in as you (`cidp login`, browser or `--device`), via upstream JWT exchange "
+    "(CIDP_UPSTREAM_TOKEN + CIDP_CLIENT_ID + CIDP_CLIENT_SECRET, or a token_exchange profile), or as a service "
+    "principal (CIDP_CLIENT_ID and CIDP_CLIENT_SECRET, or a client_credentials profile). Unset CIDP_TOKEN: a bare "
+    "token is for the SDK"
 )
 
 
 def signs_in(connection: config.Connection) -> None:
-    """A browser or device login or client credentials, never a bare token (refused before any call)."""
-    if connection.auth not in ("browser", "device", "client_credentials"):
+    """A browser/device login, upstream token exchange, or client credentials, never a bare token."""
+    if connection.auth not in ("browser", "device", "client_credentials", "token_exchange"):
         raise ConfigError(SIGN_IN, code="token_not_for_cli")
 
 
@@ -269,11 +271,26 @@ def login(
         bool,
         typer.Option("--device", help="Sign in with a device code (no local browser, RFC 8628)"),
     ] = False,
+    exchange: Annotated[
+        bool,
+        typer.Option(
+            "--exchange",
+            help="Verify upstream federated JWT exchange (RFC 8693: CIDP_UPSTREAM_TOKEN + client credentials)",
+        ),
+    ] = False,
 ) -> None:
-    """Sign in (browser PKCE or --device code; the refresh token goes to the OS keyring) and prove the token."""
+    """Sign in (browser PKCE, --device code, or --exchange upstream JWT) and prove the token."""
+    if device and exchange:
+        raise ConfigError("Pass only one of --device or --exchange", code="ambiguous_auth")
     ctx.obj.device = device
 
     def work(client: CIDPClient, state: State) -> None:
+        if exchange and client.connection.auth != "token_exchange":
+            raise ConfigError(
+                "Upstream exchange sign-in needs CIDP_UPSTREAM_TOKEN (or a token_exchange profile) "
+                "with CIDP_CLIENT_ID and CIDP_CLIENT_SECRET",
+                code="exchange_not_configured",
+            )
         if state.device and isinstance(client.tokens, auth.ClientCredentials):
             raise ConfigError(
                 "Device sign-in is for a person, not a client_credentials connection",

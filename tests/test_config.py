@@ -201,3 +201,40 @@ def test_ac4_the_sdk_resolves_a_profile_and_never_keeps_a_secret_in_a_file(tmp_p
     assert ACCESS not in text and ACCESS2 not in text and REFRESH not in text
     # the SDK writes "Bearer ***"; the data service's own redactor, when imported in the same process, gets there first
     assert re.search(r"Bearer (\*\*\*|<redacted>)", text) and "the-code" not in text
+
+
+def test_token_exchange_profile_and_env_resolution(tmp_path):
+    """auth = 'token_exchange' resolves upstream_token from env/profile without storing secrets in connections.toml."""
+    toml = (
+        f'[fed]\nhost = "{HOST}"\nauth = "token_exchange"\nclient_id = "portal-data-upstream-exchange"\n'
+        'upstream_token_env = "UP_JWT"\nupstream_idp = "keycloak"\n'
+    )
+    env = write(tmp_path, toml)
+    with pytest.raises(ConfigError) as e:
+        resolve(profile="fed", env=env)
+    assert e.value.code == "no_upstream_token" and "UP_JWT" in e.value.message
+    with pytest.raises(ConfigError) as e:
+        resolve(profile="fed", env={**env, "UP_JWT": "ext-jwt"})
+    assert e.value.code == "no_client_secret"
+    c = resolve(profile="fed", env={**env, "UP_JWT": "ext-jwt", "CIDP_CLIENT_SECRET": "ex-sec"})
+    assert (c.auth, c.client_id, c.upstream_idp) == ("token_exchange", "portal-data-upstream-exchange", "keycloak")
+    assert c.upstream_token == "ext-jwt" and "ext-jwt" not in repr(c) and "ex-sec" not in repr(c)
+
+    # CIDP_UPSTREAM_TOKEN in env activates token_exchange without a profile
+    c2 = resolve(
+        host=HOST,
+        env={
+            "CIDP_CONFIG_FILE": str(tmp_path / "none.toml"),
+            "CIDP_UPSTREAM_TOKEN": "ext-jwt-2",
+            "CIDP_CLIENT_ID": "portal-data-upstream-exchange",
+            "CIDP_CLIENT_SECRET": "ex-sec",
+            "CIDP_UPSTREAM_IDP": "entra",
+        },
+    )
+    assert (c2.auth, c2.upstream_idp, c2.upstream_token) == ("token_exchange", "entra", "ext-jwt-2")
+
+    # Literal upstream_token in connections.toml is refused as a leaked secret
+    leaky = write(tmp_path, f'[bad]\nhost = "{HOST}"\nauth = "token_exchange"\nupstream_token = "raw-jwt-123"\n')
+    with pytest.raises(ConfigError) as e:
+        resolve(profile="bad", env=leaky)
+    assert e.value.code == "secret_in_profile" and "raw-jwt-123" not in e.value.message

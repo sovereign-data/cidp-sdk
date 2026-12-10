@@ -304,3 +304,58 @@ def test_cli3_the_cli_signs_in_as_a_person_or_a_service_principal(monkeypatch, t
     monkeypatch.setenv("CIDP_CLIENT_SECRET", "s")
     assert resolve(profile="etl").auth == "client_credentials"
     cli.signs_in(resolve(profile="etl"))
+
+    # upstream JWT token exchange (RFC 8693) also passes signs_in; bare CIDP_TOKEN remains refused
+    monkeypatch.setenv("CIDP_CLIENT_ID", "portal-data-upstream-exchange")
+    monkeypatch.setenv("CIDP_UPSTREAM_TOKEN", "ext-jwt")
+    ex = resolve(profile=None, host=None, workspace=None)
+    assert ex.auth == "token_exchange"
+    cli.signs_in(ex)
+
+
+def test_cli_login_exchange_flag(monkeypatch):
+    """cidp login --exchange verifies upstream JWT exchange config and refuses conflicting --device."""
+    r = cidp("login", "--device", "--exchange")
+    assert r.exit_code != 0
+
+    for key in ("CIDP_TOKEN", "CIDP_UPSTREAM_TOKEN", "CIDP_CLIENT_ID", "CIDP_CLIENT_SECRET", "CIDP_PROFILE"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("CIDP_HOST", HOST)
+    monkeypatch.setenv("CIDP_CONFIG_FILE", "/nonexistent")
+
+    def exchange_handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/data/v1/config":
+            return httpx.Response(
+                200,
+                json={
+                    "api_version": "1",
+                    "service_version": "0.2.0",
+                    "issuer": f"{HOST}/idp",
+                    "client_id": "portal-data-cli",
+                    "audience": "portal-data",
+                    "polaris_uri": None,
+                    "polaris_realm": "portal",
+                    "object_store_uri": None,
+                    "object_store_path_style": True,
+                    "capabilities": ["statements"],
+                },
+            )
+        if request.url.path == "/idp/.well-known/openid-configuration":
+            return httpx.Response(200, json={"token_endpoint": f"{HOST}/idp/oauth2/token"})
+        if request.url.path == "/idp/oauth2/token":
+            assert "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange" in request.content.decode()
+            return httpx.Response(200, json={"access_token": ACCESS, "expires_in": 900})
+        if request.url.path == "/api/data/v1/workspaces":
+            assert request.headers["Authorization"] == f"Bearer {ACCESS}"
+            return httpx.Response(200, json={"items": [], "next_cursor": None})
+        raise AssertionError(f"unexpected {request.method} {request.url}")
+
+    transport = httpx.MockTransport(exchange_handler)
+    monkeypatch.setenv("CIDP_CLIENT_ID", "portal-data-upstream-exchange")
+    monkeypatch.setenv("CIDP_CLIENT_SECRET", "ex-secret")
+    monkeypatch.setenv("CIDP_UPSTREAM_TOKEN", "kc-5min-jwt")
+    monkeypatch.setattr(cli, "make_client", lambda _state: CIDPClient(transport=transport))
+    r = cidp("login", "--exchange")
+    assert r.exit_code == 0, r.output
+    assert "Signed in to https://portal.example.org (token_exchange" in r.stderr
+    assert ACCESS not in r.output and "kc-5min-jwt" not in r.output and "ex-secret" not in r.output
