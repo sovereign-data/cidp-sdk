@@ -29,7 +29,7 @@ workspace = "sales"            # auth = "browser" (the default)
 [ci]
 host = "https://portal.example.org"
 auth = "token_env"
-token_env = "CI_TOKEN"         # the variable's name, never the token
+token_env = "CI_TOKEN"         # the variable's name, never the token (SDK only, not the CLI)
 
 [etl]
 host = "https://portal.example.org"
@@ -190,7 +190,10 @@ cidp events --since <id>                 # your changes as they commit, until Ct
   requests, 9 statement or job run failed, 10 outcome unknown (a write may or may not have happened: check before
   you repeat it), 130 interrupted. Exit 2 is also an unconfirmed `DELETE` without a
   terminal.
-- There is no option for a token or secret. Use `CIDP_TOKEN`, `CIDP_CLIENT_SECRET` or `cidp login`.
+- There is no option for a token or secret. The CLI signs in as you (`cidp login`, a browser) or as a service
+  principal (`CIDP_CLIENT_ID` and `CIDP_CLIENT_SECRET`, or a `client_credentials` profile). A bare token
+  (`CIDP_TOKEN`, a `token_env` profile) is refused with exit 3 (`token_not_for_cli`): it cannot be renewed, so a long
+  command would fail when it expires. The SDK still accepts one.
 - Exit code 1: the command ran but what it asked for did not happen (a deploy with errors, an upload not staged or
   not loaded, a question answered no).
 
