@@ -8,6 +8,7 @@ with CIDPClient("prod") as client:
 
 __version__ = "0.3.0"
 
+from cidp_sdk.auth import DeviceLogin, DevicePrompt, UpstreamTokenExchange  # noqa: E402
 from cidp_sdk.client import CIDPClient  # noqa: E402
 from cidp_sdk.errors import (  # noqa: E402
     CIDPError,
@@ -28,10 +29,11 @@ from cidp_sdk.errors import (  # noqa: E402
     raise_for_outcome,
 )
 from cidp_sdk.session import Result, Session  # noqa: E402
+from cidp_sdk.spark import SparkTokenInterceptor  # noqa: E402
 
 __all__ = [
-    "ConfigError", "Conflict", "InvalidParameter", "NotFound", "PermissionDenied", "CIDPClient", "CIDPError",
-    "InternalWarning", "OutcomeUnknown", "PreviewWarning",
-    "Result", "Session", "StatementFailed", "TooManyRequests", "TransportError", "Unauthenticated", "Unavailable",
-    "WaitTimeout", "__version__", "raise_for_outcome",
+    "ConfigError", "Conflict", "DeviceLogin", "DevicePrompt", "InvalidParameter", "NotFound", "PermissionDenied",
+    "CIDPClient", "CIDPError", "InternalWarning", "OutcomeUnknown", "PreviewWarning",
+    "Result", "Session", "SparkTokenInterceptor", "StatementFailed", "TooManyRequests", "TransportError",
+    "Unauthenticated", "Unavailable", "UpstreamTokenExchange", "WaitTimeout", "__version__", "raise_for_outcome",
 ]  # fmt: skip
