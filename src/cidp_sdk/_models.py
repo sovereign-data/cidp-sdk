@@ -4,7 +4,7 @@ Do not edit: `make sdk-models` writes this file (scripts/sdk_models.py). Unknown
 accepts values added within v1, so a newer service does not break this SDK.
 """
 
-# contract sha256: bdad966a79ddc187c28a23c15dfaa91951a5a9e1ec07e21ea3cafc34e04213a7
+# contract sha256: 00ad2323e08bf0fff99ecfe15f4226199081a02f2da3e860daf485430fa13010
 # ruff: noqa: E501
 
 from __future__ import annotations
@@ -14,11 +14,53 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-__all__ = ['AlertOut', 'AlertStatus', 'Alerts', 'AssignedTagOut', 'AuditEvents', 'AuditIngestOut', 'BundleEntryOut', 'BundleGrantIn', 'BundleTargetOut', 'BundleVolumeIn', 'CatalogBindingInfo', 'CatalogBindingList', 'CatalogBindingUpdate', 'CatalogCreate', 'CatalogInfo', 'CatalogList', 'CatalogScope', 'CatalogUpdate', 'ChangeIn', 'CheckOut', 'ClassificationSuggestionOut', 'ClassificationSuggestions', 'ClassificationUpdate', 'ColumnInfo', 'ColumnQualityOut', 'ColumnRef', 'ColumnSchema', 'ColumnStatsOut', 'ConfigInfo', 'ConflictingMaskOut', 'ContractListItem', 'ContractOut', 'ContractPut', 'ContractStatusOut', 'DbtImportOut', 'DeadLetterOut', 'DeadLetters', 'Definition', 'Deliveries', 'DeliveryOut', 'DeploymentIn', 'DeploymentOut', 'DeploymentValidateIn', 'DeploymentValidateOut', 'DestinationOut', 'DestinationWrite', 'DestroyOut', 'DetectionRunOut', 'DigestOut', 'DigestWorkspace', 'DriftOut', 'ErrorInfo', 'EventDetail', 'EventOut', 'ExplainOut', 'ExportCheck', 'FileUsageList', 'FileUsageOut', 'FromDbt', 'GatewayAuditOut', 'GitCredentialOut', 'GitOAuthComplete', 'GitOAuthStartOut', 'GitProviderOut', 'GitProviders', 'GitToken', 'Given', 'GlossaryImport', 'GlossaryTermCreate', 'GlossaryTermHistory', 'GlossaryTermStatus', 'GlossaryTermUpdate', 'GlossaryTerms', 'GovernanceChange', 'GovernanceChanges', 'GrantOut', 'GroupInfo', 'Groups', 'HistoryEntry', 'HistoryEntryList', 'IdentityRemovedOut', 'ImpactItemOut', 'ImpactOut', 'ImportOut', 'InactiveOut', 'InboxItem', 'InboxOut', 'IngestLedgerItem', 'IngestLedgerList', 'IngestLedgerSummary', 'IngestOut', 'ItemChangeOut', 'JobBuilderCheckIn', 'JobBuilderCheckOut', 'JobBuilderExportIn', 'JobBuilderExportOut', 'JobBuilderImportIn', 'JobBuilderImportOut', 'JobBuilderJobOut', 'JobEventPending', 'JobEventTriggerOut', 'JobEventTypeOut', 'JobForEachOut', 'JobGrantIn', 'JobGrantOut', 'JobInfo', 'JobList', 'JobPermissionsIn', 'JobPermissionsOut', 'JobRunEventOut', 'JobRunInfo', 'JobRunList', 'JobRunStatsOut', 'JobTaskOut', 'JobTaskRunInfo', 'JobUpdate', 'JobsConsentComplete', 'JobsConsentStartOut', 'JobsDeployOut', 'JobsIdentityOut', 'JobsProblemOut', 'JobsRevokedOut', 'JobsSummaryOut', 'LastDeliveryOut', 'Limits', 'LimitsOut', 'LineageColumnEdgeOut', 'LineageEdgeOut', 'LineageGraphOut', 'LineageJobOut', 'LineageNodeOut', 'LineageStatusOut', 'LinkOut', 'MaskChangeOut', 'MaskConflictOut', 'MaskOut', 'MeOut', 'MyGitCredentials', 'MySecrets', 'NodeQualityOut', 'NotificationsOut', 'OwnerOut', 'PermissionsChangeItem', 'PermissionsInfo', 'PermissionsOut', 'PermissionsUpdate', 'PreviewOut', 'PrincipalIn', 'PrincipalOut', 'PrivilegeAssignment', 'ProducerCreate', 'ProducerCreatedOut', 'ProducerOut', 'Producers', 'ProfileOut', 'ProfileSummaryOut', 'ProjectActionOut', 'ProjectActionResult', 'ProjectActionRun', 'ProjectActions', 'ProjectBranchCreate', 'ProjectBranchName', 'ProjectBranchOut', 'ProjectCommit', 'ProjectCommitCreate', 'ProjectCommitOut', 'ProjectCreate', 'ProjectCreated', 'ProjectDetail', 'ProjectDiff', 'ProjectDiffOut', 'ProjectDocsTicket', 'ProjectExplainOut', 'ProjectFileCreate', 'ProjectFileOut', 'ProjectFileSave', 'ProjectFiles', 'ProjectGrantIn', 'ProjectGrantOut', 'ProjectHead', 'ProjectHistory', 'ProjectInfo', 'ProjectLastRun', 'ProjectList', 'ProjectParamOut', 'ProjectPermissionsOut', 'ProjectPermissionsSet', 'ProjectPullOut', 'ProjectRunArtifact', 'ProjectRunInfo', 'ProjectRunList', 'ProjectScaffoldOut', 'ProjectTreeEntry', 'PropertyOut', 'QualityRunCreate', 'QualityRuns', 'QualitySummary', 'QueryEngine', 'QueryEngines', 'QueryItemOut', 'QueryOut', 'QueryStatsOut', 'RecentOut', 'RemoteBranch', 'RemoteBranches', 'RemovedOut', 'ResultManifest', 'ResultPage', 'RowFilterOut', 'RuleOut', 'RunCatalogScope', 'RunCatalogScopeInfo', 'RunNow', 'RunOut', 'RunScopeCapIn', 'RunScopeCapOut', 'RunSummaryOut', 'SampleColumn', 'SampleInfo', 'SavedQueryIn', 'SavedQueryList', 'SavedQueryOut', 'SavedQueryUpdate', 'SchemaCreate', 'SchemaInfo', 'SchemaList', 'SearchGroup', 'SearchHit', 'SearchOut', 'SearchResults', 'SearchTable', 'SearchTerm', 'SecretExplainOut', 'SecretGrantIn', 'SecretGrantOut', 'SecretOut', 'SecretPermissionsOut', 'SecretPermissionsUpdate', 'SecretRewrapOut', 'SecretScopeCreate', 'SecretScopeOut', 'SecretScopes', 'SecretUseOut', 'SecretValue', 'Secrets', 'SelectAdminMissing', 'SelectBackfillOut', 'SelectCatalog', 'SelectCoverageOut', 'SelectMissing', 'SessionPip', 'ShortSecretOut', 'ShortSecrets', 'SlaOut', 'SnapshotInfo', 'SnapshotList', 'SourceQualityOut', 'SparkOut', 'SqeOut', 'SqlEndpoint', 'SqlEndpointAuth', 'StatementColumn', 'StatementExecute', 'StatementExplain', 'StatementFailure', 'StatementInfo', 'StatementRows', 'StatementSubmit', 'StatementTranspile', 'StorageLocationGrant', 'StorageLocationGrantInfo', 'StorageLocationIn', 'StorageLocationInfo', 'StorageLocationList', 'StorageLocationPatch', 'StorageLocationPermissions', 'StorageLocationPermissionsUpdate', 'StorageNotificationsOut', 'StrayOut', 'StraysOut', 'StraysRemove', 'SubjectEraseOut', 'SubjectExportOut', 'SuggestionOut', 'SuggestionSourceOut', 'SuggestionsApply', 'SuggestionsOut', 'SystemJobRunOut', 'SystemKernelOut', 'SystemOut', 'SystemRunOut', 'SystemTagOut', 'TableContracts', 'TableInfo', 'TableList', 'TableSummary', 'TableTermOut', 'TableTerms', 'TagOnColumnOut', 'TagOut', 'TagsOut', 'TemplateOut', 'TemplateRepoChange', 'TemplateRepoCreate', 'TemplateRepoOut', 'TemplateRepos', 'TemplateTypeOut', 'TemplatesOut', 'TermOut', 'TermVersionOut', 'TestOut', 'TranspileOut', 'TranspileReason', 'TranspiledStatement', 'Upload', 'UploadFromVolume', 'UploadLoad', 'Uploads', 'UpstreamProblemOut', 'UpstreamProblemsOut', 'VerificationOut', 'VerificationRun', 'VerifyOut', 'ViewInfo', 'ViewList', 'VolumeCreate', 'VolumeExplanation', 'VolumeFile', 'VolumeFiles', 'VolumeGrant', 'VolumeGrantInfo', 'VolumeImportIn', 'VolumeImportOut', 'VolumeImportReport', 'VolumeInfo', 'VolumePermissions', 'VolumePermissionsUpdate', 'Volumes', 'WorkspaceCatalogCreate', 'WorkspaceCatalogInfo', 'WorkspaceCatalogList', 'WorkspaceCreate', 'WorkspaceInfo', 'WorkspaceJobInfo', 'WorkspaceJobList', 'WorkspaceJobRunInfo', 'WorkspaceJobRunList', 'WorkspaceJobStats', 'WorkspaceList', 'WorkspaceStorageOut', 'WorkspaceSummaryOut', 'WorkspaceUpdate']
+__all__ = ['AccountIdp', 'AccountOut', 'AccountSession', 'AccountSessionOut', 'AlertOut', 'AlertStatus', 'Alerts', 'AssignedTagOut', 'AuditEvents', 'AuditIngestOut', 'BundleEntryOut', 'BundleGrantIn', 'BundleTargetOut', 'BundleVolumeIn', 'CatalogBindingInfo', 'CatalogBindingList', 'CatalogBindingUpdate', 'CatalogCreate', 'CatalogInfo', 'CatalogList', 'CatalogScope', 'CatalogUpdate', 'ChangeIn', 'CheckOut', 'ClassificationSuggestionOut', 'ClassificationSuggestions', 'ClassificationUpdate', 'ColumnInfo', 'ColumnQualityOut', 'ColumnRef', 'ColumnSchema', 'ColumnStatsOut', 'ConfigInfo', 'ConflictingMaskOut', 'ContractListItem', 'ContractOut', 'ContractPut', 'ContractStatusOut', 'DbcNotebookOut', 'DbtImportOut', 'DeadLetterOut', 'DeadLetters', 'Definition', 'Deliveries', 'DeliveryOut', 'DeploymentIn', 'DeploymentOut', 'DeploymentValidateIn', 'DeploymentValidateOut', 'DestinationOut', 'DestinationWrite', 'DestroyOut', 'DetectionRunOut', 'DigestOut', 'DigestWorkspace', 'DriftOut', 'ErrorInfo', 'EventDetail', 'EventOut', 'ExplainOut', 'ExportCheck', 'FileUsageList', 'FileUsageOut', 'FromDbt', 'GatewayAuditOut', 'GitCredentialOut', 'GitOAuthComplete', 'GitOAuthStartOut', 'GitProviderOut', 'GitProviders', 'GitToken', 'Given', 'GlossaryImport', 'GlossaryTermCreate', 'GlossaryTermHistory', 'GlossaryTermStatus', 'GlossaryTermUpdate', 'GlossaryTerms', 'GovernanceChange', 'GovernanceChanges', 'GrantJobOut', 'GrantOut', 'GroupInfo', 'Groups', 'HistoryEntry', 'HistoryEntryList', 'IdentityRemovedOut', 'ImpactItemOut', 'ImpactOut', 'ImportOut', 'InactiveOut', 'InboxItem', 'InboxOut', 'IngestLedgerItem', 'IngestLedgerList', 'IngestLedgerSummary', 'IngestOut', 'ItemChangeOut', 'JobBuilderCheckIn', 'JobBuilderCheckOut', 'JobBuilderExportIn', 'JobBuilderExportOut', 'JobBuilderImportIn', 'JobBuilderImportOut', 'JobBuilderJobOut', 'JobEventPending', 'JobEventTriggerOut', 'JobEventTypeOut', 'JobForEachOut', 'JobGrantIn', 'JobGrantOut', 'JobInfo', 'JobList', 'JobPermissionsIn', 'JobPermissionsOut', 'JobRunEventOut', 'JobRunInfo', 'JobRunList', 'JobRunStatsOut', 'JobTaskOut', 'JobTaskRunInfo', 'JobUpdate', 'JobsConsentComplete', 'JobsConsentStartOut', 'JobsDeployOut', 'JobsIdentityOut', 'JobsProblemOut', 'JobsRevokedOut', 'JobsSummaryOut', 'LastDeliveryOut', 'LastRefresh', 'Limits', 'LimitsOut', 'LineageColumnEdgeOut', 'LineageEdgeOut', 'LineageGraphOut', 'LineageJobOut', 'LineageNodeOut', 'LineageStatusOut', 'LinkOut', 'Maintenance', 'MaskChangeOut', 'MaskConflictOut', 'MaskOut', 'MaskedSource', 'MeOut', 'MyGitCredentials', 'MySecrets', 'NodeQualityOut', 'NotificationsOut', 'OwnerOut', 'PermissionsChangeItem', 'PermissionsInfo', 'PermissionsOut', 'PermissionsUpdate', 'PreviewOut', 'PrincipalIn', 'PrincipalOut', 'PrivilegeAssignment', 'ProducerCreate', 'ProducerCreatedOut', 'ProducerOut', 'Producers', 'ProfileOut', 'ProfileSummaryOut', 'ProjectActionOut', 'ProjectActionResult', 'ProjectActionRun', 'ProjectActions', 'ProjectBranchCreate', 'ProjectBranchName', 'ProjectBranchOut', 'ProjectCommit', 'ProjectCommitCreate', 'ProjectCommitOut', 'ProjectCreate', 'ProjectCreated', 'ProjectDbcImportOut', 'ProjectDetail', 'ProjectDiff', 'ProjectDiffOut', 'ProjectDocsTicket', 'ProjectExplainOut', 'ProjectFileCreate', 'ProjectFileOut', 'ProjectFileSave', 'ProjectFiles', 'ProjectGrantIn', 'ProjectGrantOut', 'ProjectHead', 'ProjectHistory', 'ProjectInfo', 'ProjectLastRun', 'ProjectList', 'ProjectParamOut', 'ProjectPermissionsOut', 'ProjectPermissionsSet', 'ProjectPullOut', 'ProjectRunArtifact', 'ProjectRunInfo', 'ProjectRunList', 'ProjectScaffoldOut', 'ProjectTreeEntry', 'PropertyOut', 'QualityRunCreate', 'QualityRuns', 'QualitySummary', 'QueryEngine', 'QueryEngines', 'QueryItemOut', 'QueryOut', 'QueryStatsOut', 'RecentOut', 'RefreshRun', 'RefreshSource', 'RefreshedStatus', 'RefreshedTableIn', 'RefreshedTableInfo', 'RefreshedTableList', 'RemoteBranch', 'RemoteBranches', 'RemovedOut', 'ResultManifest', 'ResultPage', 'RowFilterOut', 'RuleOut', 'RunAsGrantOut', 'RunCatalogScope', 'RunCatalogScopeInfo', 'RunNow', 'RunOut', 'RunScopeCapIn', 'RunScopeCapOut', 'RunSummaryOut', 'SampleColumn', 'SampleInfo', 'SavedQueryIn', 'SavedQueryList', 'SavedQueryOut', 'SavedQueryUpdate', 'SchemaCreate', 'SchemaInfo', 'SchemaList', 'SearchGroup', 'SearchHit', 'SearchOut', 'SearchResults', 'SearchTable', 'SearchTerm', 'SecretExplainOut', 'SecretGrantIn', 'SecretGrantOut', 'SecretOut', 'SecretPermissionsOut', 'SecretPermissionsUpdate', 'SecretRewrapOut', 'SecretScopeCreate', 'SecretScopeOut', 'SecretScopes', 'SecretUseOut', 'SecretValue', 'Secrets', 'SelectAdminMissing', 'SelectBackfillOut', 'SelectCatalog', 'SelectCoverageOut', 'SelectMissing', 'SessionPip', 'ShortSecretOut', 'ShortSecrets', 'SlaOut', 'SnapshotInfo', 'SnapshotList', 'SourceQualityOut', 'SparkOut', 'SqeOut', 'SqlEndpoint', 'SqlEndpointAuth', 'StatementColumn', 'StatementExecute', 'StatementExplain', 'StatementFailure', 'StatementInfo', 'StatementRows', 'StatementSubmit', 'StatementTranspile', 'StorageLocationGrant', 'StorageLocationGrantInfo', 'StorageLocationIn', 'StorageLocationInfo', 'StorageLocationList', 'StorageLocationPatch', 'StorageLocationPermissions', 'StorageLocationPermissionsUpdate', 'StorageNotificationsOut', 'StrayOut', 'StraysOut', 'StraysRemove', 'SubjectEraseOut', 'SubjectExportOut', 'SuggestionOut', 'SuggestionSourceOut', 'SuggestionsApply', 'SuggestionsOut', 'SystemJobRunOut', 'SystemKernelOut', 'SystemOut', 'SystemRunOut', 'SystemTagOut', 'TableContracts', 'TableInfo', 'TableList', 'TableSummary', 'TableTermOut', 'TableTerms', 'TagOnColumnOut', 'TagOut', 'TagsOut', 'TemplateOut', 'TemplateRepoChange', 'TemplateRepoCreate', 'TemplateRepoOut', 'TemplateRepos', 'TemplateTypeOut', 'TemplatesOut', 'TermOut', 'TermVersionOut', 'TestOut', 'TranspileOut', 'TranspileReason', 'TranspiledStatement', 'Upload', 'UploadFromVolume', 'UploadLoad', 'Uploads', 'UpstreamProblemOut', 'UpstreamProblemsOut', 'VerificationOut', 'VerificationRun', 'VerifyOut', 'ViewInfo', 'ViewList', 'VolumeCreate', 'VolumeExplanation', 'VolumeFile', 'VolumeFiles', 'VolumeGrant', 'VolumeGrantInfo', 'VolumeImportIn', 'VolumeImportOut', 'VolumeImportReport', 'VolumeInfo', 'VolumePermissions', 'VolumePermissionsUpdate', 'Volumes', 'WorkspaceCatalogCreate', 'WorkspaceCatalogInfo', 'WorkspaceCatalogList', 'WorkspaceCreate', 'WorkspaceInfo', 'WorkspaceJobInfo', 'WorkspaceJobList', 'WorkspaceJobRunInfo', 'WorkspaceJobRunList', 'WorkspaceJobStats', 'WorkspaceList', 'WorkspaceStorageOut', 'WorkspaceSummaryOut', 'WorkspaceUpdate']
 
 
 class _Model(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+
+class AccountIdp(_Model):
+    alias: str
+    display_name: str | None = None
+
+
+class AccountOut(_Model):
+    "The account page: who the person is (CIDP's ``me``), their live sessions and their run-as grants.\n``client_id`` is the client the password page sends the person back to (``ui_client_id``); the UI adds its own\n``/data/account`` as ``redirect_uri``. ``jobs_client_id`` names the grant whose ``jobs`` this service fills."
+
+    sub: str
+    username: str
+    display_name: str | None = None
+    federated: bool
+    idp: AccountIdp | None = None
+    groups: list[str]
+    password_set: bool
+    totp_enrolled: bool
+    session: AccountSession | None = None
+    password_change_url: str | None = None
+    sessions: list[AccountSessionOut]
+    run_as_grants: list[RunAsGrantOut]
+    client_id: str
+    jobs_client_id: str
+
+
+class AccountSession(_Model):
+    sid: str
+    started_at: datetime
+    expires_at: datetime
+
+
+class AccountSessionOut(_Model):
+    "One live browser session of the person (``/account/v1/sessions``)."
+
+    sid: str
+    current: bool
+    started_at: datetime
+    last_seen_at: datetime
+    expires_at: datetime
+    idp: str | None = None
+    clients: list[str]
 
 
 class AlertOut(_Model):
@@ -29,8 +71,8 @@ class AlertOut(_Model):
     actor: str | None
     summary: dict[str, Any]
     count: int
-    first_seen: datetime
-    last_seen: datetime
+    first_seen_at: datetime
+    last_seen_at: datetime
     status: str
     acked_at: datetime | None
     acked_by: str | None
@@ -328,6 +370,14 @@ class ContractStatusOut(_Model):
     contract_changed: bool
 
 
+class DbcNotebookOut(_Model):
+    source: str = Field(description="The notebook's name in the archive")
+    path: str = Field(description='The project path it is written to')
+    language: Literal['python', 'sql', 'scala', 'r'] | str
+    cells: int
+    state: Literal['written', 'skipped'] | str = Field(description='`skipped`: the project already had a file at that path')
+
+
 class DbtImportOut(_Model):
     "Where an import from dbt came from (data-contracts-gap D5)."
 
@@ -479,8 +529,8 @@ class DetectionRunOut(_Model):
 
 class DigestOut(_Model):
     days: int
-    from_: datetime = Field(alias='from')
-    to: datetime
+    window_start_at: datetime
+    window_end_at: datetime
     workspaces: list[DigestWorkspace]
 
 
@@ -517,7 +567,7 @@ class EventDetail(_Model):
     "One event with the whole shown statement and the engine records it links to (A2, A3.3)."
 
     seq: int
-    time: datetime
+    occurred_at: datetime
     activity: str
     outcome: str
     actor: str | None
@@ -539,7 +589,7 @@ class EventDetail(_Model):
 
 class EventOut(_Model):
     seq: int
-    time: datetime
+    occurred_at: datetime
     activity: str
     outcome: str
     actor: str | None
@@ -708,6 +758,16 @@ class GovernanceChanges(_Model):
     changes: list[GovernanceChange]
 
 
+class GrantJobOut(_Model):
+    "A deployed job that runs as the person (``run_as: owner``); the UI links it."
+
+    workspace: str
+    project: str
+    job: str
+    enabled: bool
+    disabled_reason: str | None = None
+
+
 class GrantOut(_Model):
     namespace: str | None
     table: str | None
@@ -812,7 +872,7 @@ class InboxItem(_Model):
     operator: str
     actual: float | None
     unit: str
-    since: datetime
+    opened_at: datetime
     last_passed_at: datetime | None
     last_run_at: datetime
     contract_changed: bool
@@ -1160,7 +1220,7 @@ class JobsDeployOut(_Model):
 class JobsIdentityOut(_Model):
     configured: bool
     consented: bool
-    since: datetime | None
+    consented_at: datetime | None
     last_used_at: datetime | None
     jobs: int
 
@@ -1188,9 +1248,19 @@ class LastDeliveryOut(_Model):
     "A destination's newest delivery (data-notifications-last-delivery L1): its state and when it last changed."
 
     status: Literal['pending', 'delivered', 'parked', 'refused'] | str
-    at: datetime
+    changed_at: datetime
     attempts: int
     outcome_code: str | None
+
+
+class LastRefresh(_Model):
+    run_id: str
+    number: int
+    status: str
+    finished_at: datetime | None = None
+    error_code: str | None = None
+    error: str | None = Field(default=None, description="The failure's text; None for masked_source (it names sources)")
+    masked_sources: list[MaskedSource] | None = Field(default=None, description='With error_code masked_source: each source the viewer can load, with the kinds found (a source the viewer cannot load is counted in unknown, never named)')
 
 
 class Limits(_Model):
@@ -1250,7 +1320,7 @@ class LineageGraphOut(_Model):
 class LineageJobOut(_Model):
     kind: str
     producer: str
-    last_seen: datetime
+    last_seen_at: datetime
     stale: bool
     complete: bool
     runs: int
@@ -1269,7 +1339,7 @@ class LineageNodeOut(_Model):
     table: str | None = None
     classification: str | None = None
     quality: NodeQualityOut | None = None
-    last_write: datetime | None = None
+    last_written_at: datetime | None = None
     columns: list[str] = Field(default=[])
 
 
@@ -1288,6 +1358,11 @@ class LinkOut(_Model):
     table: str
     column: str
     missing: bool
+
+
+class Maintenance(_Model):
+    enrolled: bool
+    state: str | None = Field(default=None, description='`pending`: compaction is not built yet (data-table-maintenance)')
 
 
 class MaskChangeOut(_Model):
@@ -1312,6 +1387,11 @@ class MaskOut(_Model):
     applies_to_me: bool
 
 
+class MaskedSource(_Model):
+    table: str = Field(description='catalog.namespace.table')
+    kinds: list[str] = Field(description='mask, row_filter, tag_mask or personal')
+
+
 class MeOut(_Model):
     username: str
     email: str
@@ -1331,7 +1411,7 @@ class MySecrets(_Model):
 class NodeQualityOut(_Model):
     status: str
     score: float | None
-    at: datetime
+    run_at: datetime
     sources: list[SourceQualityOut] = Field(default=[])
     columns: list[ColumnQualityOut] = Field(default=[])
 
@@ -1576,6 +1656,12 @@ class ProjectCreated(_Model):
     actions: list[str] | None = Field(default=None, description='What the caller may call on the project next (C18.2); a notebook is one of its files')
     scaffold: ProjectScaffoldOut | None = None
     jobs: JobsDeployOut | None = Field(default=None, description='What a project file imported from git deployed')
+
+
+class ProjectDbcImportOut(_Model):
+    notebooks: list[DbcNotebookOut]
+    written: int
+    skipped: int
 
 
 class ProjectDetail(_Model):
@@ -1875,8 +1961,76 @@ class QueryStatsOut(_Model):
 
 class RecentOut(_Model):
     run_id: str
-    at: datetime
+    run_at: datetime
     outcome: str
+
+
+class RefreshRun(_Model):
+    run_id: str
+    number: int
+    status: str
+    run_as: str | None = Field(default=None, description="The job's identity (the owner), never the caller")
+    identity_kind: str | None = None
+
+
+class RefreshSource(_Model):
+    table: str = Field(description='catalog.namespace.table')
+    snapshot: str | None = Field(default=None, description='Its current snapshot id, as the viewer loads it')
+    recorded: str | None = Field(default=None, description='Its snapshot id at the last successful refresh')
+    stale: bool | None = Field(default=None, description='Changed since the last successful refresh; None when unknown')
+    unknown: bool = Field(default=False, description='The viewer cannot load it')
+
+
+class RefreshedStatus(_Model):
+    id: str = Field(description='The refreshed table (for its refresh and delete)')
+    last_refresh: LastRefresh | None = None
+    last_success_at: datetime | None = None
+    next_fire_at: datetime | None = None
+    deployed: bool = Field(description="The job is deployed (the project's commit after the refreshed table was made)")
+    job: str
+    sources: list[RefreshSource] = Field(description='The sources the viewer can load; one it cannot is counted in unknown, never named')
+    stale: bool = Field(description='A source the viewer can load changed since the last successful refresh')
+    stale_sources: list[str]
+    unknown: int = Field(description='Sources the viewer cannot load (counted, never named)')
+    skipped: int = Field(description='Fires skipped because a refresh was still running')
+    maintenance: Maintenance
+
+
+class RefreshedTableIn(_Model):
+    project: str = Field(description="The project's slug")
+    model: str = Field(description="The dbt model's name or unique_id in the project's latest manifest")
+    schedule: str | None = Field(default=None, description='A cron schedule (five fields); or interval_minutes')
+    timezone: str = Field(default='UTC')
+    interval_minutes: int | None = Field(default=None, description='1 to 5: refresh every few minutes, incremental models only (RT-6); or schedule')
+    run_as: str = Field(default='owner', description="Only `owner`: a refreshed table's job runs as its owner")
+
+
+class RefreshedTableInfo(_Model):
+    id: str
+    workspace: str
+    project: str
+    model: str
+    model_id: str
+    materialized: str
+    table: str = Field(description='catalog.namespace.table, from the manifest')
+    catalog: str
+    namespace: str
+    table_name: str
+    job: str
+    job_file: str
+    schedule: str
+    timezone: str
+    interval_minutes: int | None = None
+    sources: list[str]
+    run_as: str = Field(default='owner')
+    created_by: str
+    created_at: datetime
+    status: RefreshedStatus | None = Field(default=None, description='With status=true, and always on a single one')
+
+
+class RefreshedTableList(_Model):
+    items: list[RefreshedTableInfo]
+    next_cursor: str | None = None
 
 
 class RemoteBranch(_Model):
@@ -1927,6 +2081,19 @@ class RuleOut(_Model):
     dimension: str | None
     severity: str | None
     checked: bool
+
+
+class RunAsGrantOut(_Model):
+    "One active run-as grant (``/account/v1/run-as-grants``). ``jobs`` is set for the grant of this service's jobs\nclient: the person's deployed owner jobs, which all run on it. CIDP does not say which job a grant serves, and this\nservice keeps no grant id, so the link is per client, not per grant. ``null``: another client's grant."
+
+    grant_id: str
+    client_id: str
+    scopes: list[str]
+    audiences: list[str]
+    created_at: datetime
+    expires_at: datetime
+    last_used_at: datetime | None = None
+    jobs: list[GrantJobOut] | None = None
 
 
 class RunCatalogScope(_Model):
@@ -2630,6 +2797,7 @@ class TableInfo(_Model):
     classification_explicit: bool = Field(default=False)
     contract: ContractStatusOut | None = Field(default=None, description='With expand=contract; None: no contract')
     profile: ProfileSummaryOut | None = Field(default=None, description='With expand=profile: your latest profile')
+    refreshed: RefreshedStatus | None = Field(default=None, description='With expand=refreshed: its freshness when a refreshed table keeps it (data-refreshed-tables)')
     expand_errors: list[str] | None = Field(default=None, description='Expanded parts that could not be read now')
     actions: list[str] | None = Field(default=None, description='What the caller may call on the table next (C18.2)')
 
@@ -2858,7 +3026,7 @@ class UpstreamProblemOut(_Model):
     reason: Literal['failing', 'changed'] | str
     status: str
     last_run_at: datetime
-    last_write: datetime | None
+    last_written_at: datetime | None
     source: Literal['contract', 'dbt'] | str = Field(default='contract')
     sources: list[SourceQualityOut] = Field(default=[])
 
@@ -2878,7 +3046,7 @@ class VerificationOut(_Model):
 
 
 class VerificationRun(_Model):
-    at: datetime
+    checked_at: datetime
     ok: bool | None
     checked: int | None
 
@@ -3173,5 +3341,5 @@ class WorkspaceUpdate(_Model):
     default_catalog: str | None = None
 
 
-for _m in (AlertOut, AlertStatus, Alerts, AssignedTagOut, AuditEvents, AuditIngestOut, BundleEntryOut, BundleGrantIn, BundleTargetOut, BundleVolumeIn, CatalogBindingInfo, CatalogBindingList, CatalogBindingUpdate, CatalogCreate, CatalogInfo, CatalogList, CatalogScope, CatalogUpdate, ChangeIn, CheckOut, ClassificationSuggestionOut, ClassificationSuggestions, ClassificationUpdate, ColumnInfo, ColumnQualityOut, ColumnRef, ColumnSchema, ColumnStatsOut, ConfigInfo, ConflictingMaskOut, ContractListItem, ContractOut, ContractPut, ContractStatusOut, DbtImportOut, DeadLetterOut, DeadLetters, Definition, Deliveries, DeliveryOut, DeploymentIn, DeploymentOut, DeploymentValidateIn, DeploymentValidateOut, DestinationOut, DestinationWrite, DestroyOut, DetectionRunOut, DigestOut, DigestWorkspace, DriftOut, ErrorInfo, EventDetail, EventOut, ExplainOut, ExportCheck, FileUsageList, FileUsageOut, FromDbt, GatewayAuditOut, GitCredentialOut, GitOAuthComplete, GitOAuthStartOut, GitProviderOut, GitProviders, GitToken, Given, GlossaryImport, GlossaryTermCreate, GlossaryTermHistory, GlossaryTermStatus, GlossaryTermUpdate, GlossaryTerms, GovernanceChange, GovernanceChanges, GrantOut, GroupInfo, Groups, HistoryEntry, HistoryEntryList, IdentityRemovedOut, ImpactItemOut, ImpactOut, ImportOut, InactiveOut, InboxItem, InboxOut, IngestLedgerItem, IngestLedgerList, IngestLedgerSummary, IngestOut, ItemChangeOut, JobBuilderCheckIn, JobBuilderCheckOut, JobBuilderExportIn, JobBuilderExportOut, JobBuilderImportIn, JobBuilderImportOut, JobBuilderJobOut, JobEventPending, JobEventTriggerOut, JobEventTypeOut, JobForEachOut, JobGrantIn, JobGrantOut, JobInfo, JobList, JobPermissionsIn, JobPermissionsOut, JobRunEventOut, JobRunInfo, JobRunList, JobRunStatsOut, JobTaskOut, JobTaskRunInfo, JobUpdate, JobsConsentComplete, JobsConsentStartOut, JobsDeployOut, JobsIdentityOut, JobsProblemOut, JobsRevokedOut, JobsSummaryOut, LastDeliveryOut, Limits, LimitsOut, LineageColumnEdgeOut, LineageEdgeOut, LineageGraphOut, LineageJobOut, LineageNodeOut, LineageStatusOut, LinkOut, MaskChangeOut, MaskConflictOut, MaskOut, MeOut, MyGitCredentials, MySecrets, NodeQualityOut, NotificationsOut, OwnerOut, PermissionsChangeItem, PermissionsInfo, PermissionsOut, PermissionsUpdate, PreviewOut, PrincipalIn, PrincipalOut, PrivilegeAssignment, ProducerCreate, ProducerCreatedOut, ProducerOut, Producers, ProfileOut, ProfileSummaryOut, ProjectActionOut, ProjectActionResult, ProjectActionRun, ProjectActions, ProjectBranchCreate, ProjectBranchName, ProjectBranchOut, ProjectCommit, ProjectCommitCreate, ProjectCommitOut, ProjectCreate, ProjectCreated, ProjectDetail, ProjectDiff, ProjectDiffOut, ProjectDocsTicket, ProjectExplainOut, ProjectFileCreate, ProjectFileOut, ProjectFileSave, ProjectFiles, ProjectGrantIn, ProjectGrantOut, ProjectHead, ProjectHistory, ProjectInfo, ProjectLastRun, ProjectList, ProjectParamOut, ProjectPermissionsOut, ProjectPermissionsSet, ProjectPullOut, ProjectRunArtifact, ProjectRunInfo, ProjectRunList, ProjectScaffoldOut, ProjectTreeEntry, PropertyOut, QualityRunCreate, QualityRuns, QualitySummary, QueryEngine, QueryEngines, QueryItemOut, QueryOut, QueryStatsOut, RecentOut, RemoteBranch, RemoteBranches, RemovedOut, ResultManifest, ResultPage, RowFilterOut, RuleOut, RunCatalogScope, RunCatalogScopeInfo, RunNow, RunOut, RunScopeCapIn, RunScopeCapOut, RunSummaryOut, SampleColumn, SampleInfo, SavedQueryIn, SavedQueryList, SavedQueryOut, SavedQueryUpdate, SchemaCreate, SchemaInfo, SchemaList, SearchGroup, SearchHit, SearchOut, SearchResults, SearchTable, SearchTerm, SecretExplainOut, SecretGrantIn, SecretGrantOut, SecretOut, SecretPermissionsOut, SecretPermissionsUpdate, SecretRewrapOut, SecretScopeCreate, SecretScopeOut, SecretScopes, SecretUseOut, SecretValue, Secrets, SelectAdminMissing, SelectBackfillOut, SelectCatalog, SelectCoverageOut, SelectMissing, SessionPip, ShortSecretOut, ShortSecrets, SlaOut, SnapshotInfo, SnapshotList, SourceQualityOut, SparkOut, SqeOut, SqlEndpoint, SqlEndpointAuth, StatementColumn, StatementExecute, StatementExplain, StatementFailure, StatementInfo, StatementRows, StatementSubmit, StatementTranspile, StorageLocationGrant, StorageLocationGrantInfo, StorageLocationIn, StorageLocationInfo, StorageLocationList, StorageLocationPatch, StorageLocationPermissions, StorageLocationPermissionsUpdate, StorageNotificationsOut, StrayOut, StraysOut, StraysRemove, SubjectEraseOut, SubjectExportOut, SuggestionOut, SuggestionSourceOut, SuggestionsApply, SuggestionsOut, SystemJobRunOut, SystemKernelOut, SystemOut, SystemRunOut, SystemTagOut, TableContracts, TableInfo, TableList, TableSummary, TableTermOut, TableTerms, TagOnColumnOut, TagOut, TagsOut, TemplateOut, TemplateRepoChange, TemplateRepoCreate, TemplateRepoOut, TemplateRepos, TemplateTypeOut, TemplatesOut, TermOut, TermVersionOut, TestOut, TranspileOut, TranspileReason, TranspiledStatement, Upload, UploadFromVolume, UploadLoad, Uploads, UpstreamProblemOut, UpstreamProblemsOut, VerificationOut, VerificationRun, VerifyOut, ViewInfo, ViewList, VolumeCreate, VolumeExplanation, VolumeFile, VolumeFiles, VolumeGrant, VolumeGrantInfo, VolumeImportIn, VolumeImportOut, VolumeImportReport, VolumeInfo, VolumePermissions, VolumePermissionsUpdate, Volumes, WorkspaceCatalogCreate, WorkspaceCatalogInfo, WorkspaceCatalogList, WorkspaceCreate, WorkspaceInfo, WorkspaceJobInfo, WorkspaceJobList, WorkspaceJobRunInfo, WorkspaceJobRunList, WorkspaceJobStats, WorkspaceList, WorkspaceStorageOut, WorkspaceSummaryOut, WorkspaceUpdate):
+for _m in (AccountIdp, AccountOut, AccountSession, AccountSessionOut, AlertOut, AlertStatus, Alerts, AssignedTagOut, AuditEvents, AuditIngestOut, BundleEntryOut, BundleGrantIn, BundleTargetOut, BundleVolumeIn, CatalogBindingInfo, CatalogBindingList, CatalogBindingUpdate, CatalogCreate, CatalogInfo, CatalogList, CatalogScope, CatalogUpdate, ChangeIn, CheckOut, ClassificationSuggestionOut, ClassificationSuggestions, ClassificationUpdate, ColumnInfo, ColumnQualityOut, ColumnRef, ColumnSchema, ColumnStatsOut, ConfigInfo, ConflictingMaskOut, ContractListItem, ContractOut, ContractPut, ContractStatusOut, DbcNotebookOut, DbtImportOut, DeadLetterOut, DeadLetters, Definition, Deliveries, DeliveryOut, DeploymentIn, DeploymentOut, DeploymentValidateIn, DeploymentValidateOut, DestinationOut, DestinationWrite, DestroyOut, DetectionRunOut, DigestOut, DigestWorkspace, DriftOut, ErrorInfo, EventDetail, EventOut, ExplainOut, ExportCheck, FileUsageList, FileUsageOut, FromDbt, GatewayAuditOut, GitCredentialOut, GitOAuthComplete, GitOAuthStartOut, GitProviderOut, GitProviders, GitToken, Given, GlossaryImport, GlossaryTermCreate, GlossaryTermHistory, GlossaryTermStatus, GlossaryTermUpdate, GlossaryTerms, GovernanceChange, GovernanceChanges, GrantJobOut, GrantOut, GroupInfo, Groups, HistoryEntry, HistoryEntryList, IdentityRemovedOut, ImpactItemOut, ImpactOut, ImportOut, InactiveOut, InboxItem, InboxOut, IngestLedgerItem, IngestLedgerList, IngestLedgerSummary, IngestOut, ItemChangeOut, JobBuilderCheckIn, JobBuilderCheckOut, JobBuilderExportIn, JobBuilderExportOut, JobBuilderImportIn, JobBuilderImportOut, JobBuilderJobOut, JobEventPending, JobEventTriggerOut, JobEventTypeOut, JobForEachOut, JobGrantIn, JobGrantOut, JobInfo, JobList, JobPermissionsIn, JobPermissionsOut, JobRunEventOut, JobRunInfo, JobRunList, JobRunStatsOut, JobTaskOut, JobTaskRunInfo, JobUpdate, JobsConsentComplete, JobsConsentStartOut, JobsDeployOut, JobsIdentityOut, JobsProblemOut, JobsRevokedOut, JobsSummaryOut, LastDeliveryOut, LastRefresh, Limits, LimitsOut, LineageColumnEdgeOut, LineageEdgeOut, LineageGraphOut, LineageJobOut, LineageNodeOut, LineageStatusOut, LinkOut, Maintenance, MaskChangeOut, MaskConflictOut, MaskOut, MaskedSource, MeOut, MyGitCredentials, MySecrets, NodeQualityOut, NotificationsOut, OwnerOut, PermissionsChangeItem, PermissionsInfo, PermissionsOut, PermissionsUpdate, PreviewOut, PrincipalIn, PrincipalOut, PrivilegeAssignment, ProducerCreate, ProducerCreatedOut, ProducerOut, Producers, ProfileOut, ProfileSummaryOut, ProjectActionOut, ProjectActionResult, ProjectActionRun, ProjectActions, ProjectBranchCreate, ProjectBranchName, ProjectBranchOut, ProjectCommit, ProjectCommitCreate, ProjectCommitOut, ProjectCreate, ProjectCreated, ProjectDbcImportOut, ProjectDetail, ProjectDiff, ProjectDiffOut, ProjectDocsTicket, ProjectExplainOut, ProjectFileCreate, ProjectFileOut, ProjectFileSave, ProjectFiles, ProjectGrantIn, ProjectGrantOut, ProjectHead, ProjectHistory, ProjectInfo, ProjectLastRun, ProjectList, ProjectParamOut, ProjectPermissionsOut, ProjectPermissionsSet, ProjectPullOut, ProjectRunArtifact, ProjectRunInfo, ProjectRunList, ProjectScaffoldOut, ProjectTreeEntry, PropertyOut, QualityRunCreate, QualityRuns, QualitySummary, QueryEngine, QueryEngines, QueryItemOut, QueryOut, QueryStatsOut, RecentOut, RefreshRun, RefreshSource, RefreshedStatus, RefreshedTableIn, RefreshedTableInfo, RefreshedTableList, RemoteBranch, RemoteBranches, RemovedOut, ResultManifest, ResultPage, RowFilterOut, RuleOut, RunAsGrantOut, RunCatalogScope, RunCatalogScopeInfo, RunNow, RunOut, RunScopeCapIn, RunScopeCapOut, RunSummaryOut, SampleColumn, SampleInfo, SavedQueryIn, SavedQueryList, SavedQueryOut, SavedQueryUpdate, SchemaCreate, SchemaInfo, SchemaList, SearchGroup, SearchHit, SearchOut, SearchResults, SearchTable, SearchTerm, SecretExplainOut, SecretGrantIn, SecretGrantOut, SecretOut, SecretPermissionsOut, SecretPermissionsUpdate, SecretRewrapOut, SecretScopeCreate, SecretScopeOut, SecretScopes, SecretUseOut, SecretValue, Secrets, SelectAdminMissing, SelectBackfillOut, SelectCatalog, SelectCoverageOut, SelectMissing, SessionPip, ShortSecretOut, ShortSecrets, SlaOut, SnapshotInfo, SnapshotList, SourceQualityOut, SparkOut, SqeOut, SqlEndpoint, SqlEndpointAuth, StatementColumn, StatementExecute, StatementExplain, StatementFailure, StatementInfo, StatementRows, StatementSubmit, StatementTranspile, StorageLocationGrant, StorageLocationGrantInfo, StorageLocationIn, StorageLocationInfo, StorageLocationList, StorageLocationPatch, StorageLocationPermissions, StorageLocationPermissionsUpdate, StorageNotificationsOut, StrayOut, StraysOut, StraysRemove, SubjectEraseOut, SubjectExportOut, SuggestionOut, SuggestionSourceOut, SuggestionsApply, SuggestionsOut, SystemJobRunOut, SystemKernelOut, SystemOut, SystemRunOut, SystemTagOut, TableContracts, TableInfo, TableList, TableSummary, TableTermOut, TableTerms, TagOnColumnOut, TagOut, TagsOut, TemplateOut, TemplateRepoChange, TemplateRepoCreate, TemplateRepoOut, TemplateRepos, TemplateTypeOut, TemplatesOut, TermOut, TermVersionOut, TestOut, TranspileOut, TranspileReason, TranspiledStatement, Upload, UploadFromVolume, UploadLoad, Uploads, UpstreamProblemOut, UpstreamProblemsOut, VerificationOut, VerificationRun, VerifyOut, ViewInfo, ViewList, VolumeCreate, VolumeExplanation, VolumeFile, VolumeFiles, VolumeGrant, VolumeGrantInfo, VolumeImportIn, VolumeImportOut, VolumeImportReport, VolumeInfo, VolumePermissions, VolumePermissionsUpdate, Volumes, WorkspaceCatalogCreate, WorkspaceCatalogInfo, WorkspaceCatalogList, WorkspaceCreate, WorkspaceInfo, WorkspaceJobInfo, WorkspaceJobList, WorkspaceJobRunInfo, WorkspaceJobRunList, WorkspaceJobStats, WorkspaceList, WorkspaceStorageOut, WorkspaceSummaryOut, WorkspaceUpdate):
     _m.model_rebuild()

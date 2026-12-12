@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Breaking: contract refreshed from ai-portal-data b501b0b9 (the data service on chameleon-test, 12 Dec 2026), with
+  the C11 `_at` renames (VPFDATA-1223, ai-portal-data #1072): for example `LineageJobOut.last_seen` is now
+  `last_seen_at`, `first_seen` is `first_seen_at` and `NodeQualityOut.at` is `run_at`; the models no longer
+  validated the service's answers. New operations without an SDK method yet, listed in `NOT_IN_SDK`:
+  `me_account_get`, `projects_import_dbc` (a raw body for `cidp api`) and `refreshed_tables_*`.
 - The `cidp` CLI signs in only as a person (`cidp login`, a browser with PKCE) or as a service principal (client
   credentials). A bare token (`CIDP_TOKEN`, a `token_env` profile) is refused before any call: exit 3,
   `token_not_for_cli`. Such a token cannot be renewed (people's tokens live 5 minutes on CIDP), so a long command
