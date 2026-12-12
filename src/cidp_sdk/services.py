@@ -49,6 +49,13 @@ NOT_IN_SDK: dict[str, str] = {
     "spark_audit_ingest": "the Spark gateway posts it with its own key, not a person",
     "lineage_events_ingest": "engines post OpenLineage events with a producer key, not a person",
     "quality_runs_run_all": "a server-sent stream for the quality page; Quality.run() runs a table's checks",
+    "me_account_get": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
+    "projects_import_dbc": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
+    "refreshed_tables_create": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
+    "refreshed_tables_delete": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
+    "refreshed_tables_get": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
+    "refreshed_tables_list": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
+    "refreshed_tables_refresh": "preview, not wrapped yet (came in with a contract refresh); a method is a follow-up",
 }
 
 _warned: set[str] = set()

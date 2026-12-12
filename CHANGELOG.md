@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Contract refreshed from ai-portal-data main: audit 1.6, catalog 1.16, governance 1.29, jobs 1.13, me 1.10,
+  notifications 1.3, projects 1.11. The models follow the service's timestamp names (`*_at`): `LineageJobOut.last_seen`
+  is `last_seen_at`, `AlertOut` `first_seen`/`last_seen` are `first_seen_at`/`last_seen_at`, `EventOut` and
+  `EventDetail` `time` is `occurred_at`, `DigestOut` `from`/`to` are `window_start_at`/`window_end_at`,
+  `InboxItem.since` is `opened_at`, and the other `at`, `since` and `last_write` fields likewise. Code that reads the
+  old names must move to the new ones. The refresh brings seven preview operations not wrapped yet (`me_account_get`,
+  `projects_import_dbc`, `refreshed_tables_*`; named in `NOT_IN_SDK`); `cidp api call projects_import_dbc` sends a raw
+  `.dbc` body.
 - The `cidp` CLI signs in only as a person (`cidp login`, a browser with PKCE) or as a service principal (client
   credentials). A bare token (`CIDP_TOKEN`, a `token_env` profile) is refused before any call: exit 3,
   `token_not_for_cli`. Such a token cannot be renewed (people's tokens live 5 minutes on CIDP), so a long command

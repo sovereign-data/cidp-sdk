@@ -657,7 +657,7 @@ STREAMS: dict[str, str] = {
     "quality_runs_run_all": "use the data UI or the SDK's Quality.run() per table",
 }
 # Operations whose request body is a raw file, not JSON (sent as --body @file, streamed).
-RAW_BODIES = frozenset({"ingest_uploads_create", "volumes_files_upload"})
+RAW_BODIES = frozenset({"ingest_uploads_create", "projects_import_dbc", "volumes_files_upload"})
 _PARAM = re.compile(r"{(\w+)}")
 
 

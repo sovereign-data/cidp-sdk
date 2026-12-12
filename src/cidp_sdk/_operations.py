@@ -7,7 +7,7 @@ first use (``PreviewWarning``). ``internal`` operations, the data UI's own, are 
 without notice.
 """
 
-# contract sha256: bdad966a79ddc187c28a23c15dfaa91951a5a9e1ec07e21ea3cafc34e04213a7
+# contract sha256: 00ad2323e08bf0fff99ecfe15f4226199081a02f2da3e860daf485430fa13010
 # ruff: noqa: E501
 
 OPERATIONS: dict[str, tuple[str, str, str, str]] = {
@@ -97,6 +97,7 @@ OPERATIONS: dict[str, tuple[str, str, str, str]] = {
     'lineage_producers_revoke': ('POST', '/lineage/producers/{producer_id}/revoke', 'preview', 'governance'),
     'lineage_status_get': ('GET', '/lineage/status', 'preview', 'governance'),
     'lineage_upstream_problems': ('GET', '/workspaces/{workspace}/catalogs/{catalog}/schemas/{schema}/tables/{table}/lineage/upstream-problems', 'preview', 'governance'),
+    'me_account_get': ('GET', '/me/account', 'preview', 'me'),
     'me_events': ('GET', '/me/events', 'stable', 'me'),
     'me_get': ('GET', '/me', 'preview', 'me'),
     'me_git_credentials_delete': ('DELETE', '/me/git-credentials/{host}', 'preview', 'me'),
@@ -137,6 +138,7 @@ OPERATIONS: dict[str, tuple[str, str, str, str]] = {
     'projects_files_list': ('GET', '/workspaces/{workspace}/projects/{project}/files', 'stable', 'projects'),
     'projects_get': ('GET', '/workspaces/{workspace}/projects/{project}', 'stable', 'projects'),
     'projects_history_list': ('GET', '/workspaces/{workspace}/projects/{project}/history', 'stable', 'projects'),
+    'projects_import_dbc': ('POST', '/workspaces/{workspace}/projects/{project}/import/dbc', 'preview', 'projects'),
     'projects_list': ('GET', '/workspaces/{workspace}/projects', 'stable', 'projects'),
     'projects_permissions_explain': ('GET', '/workspaces/{workspace}/projects/{project}/permissions/explain', 'stable', 'projects'),
     'projects_permissions_get': ('GET', '/workspaces/{workspace}/projects/{project}/permissions', 'stable', 'projects'),
@@ -159,6 +161,11 @@ OPERATIONS: dict[str, tuple[str, str, str, str]] = {
     'query_history_clear': ('DELETE', '/workspaces/{workspace}/query-history', 'stable', 'sql'),
     'query_history_delete': ('DELETE', '/workspaces/{workspace}/query-history/{history_id}', 'stable', 'sql'),
     'query_history_list': ('GET', '/workspaces/{workspace}/query-history', 'stable', 'sql'),
+    'refreshed_tables_create': ('POST', '/workspaces/{workspace}/refreshed-tables', 'preview', 'jobs'),
+    'refreshed_tables_delete': ('DELETE', '/workspaces/{workspace}/refreshed-tables/{refreshed_table_id}', 'preview', 'jobs'),
+    'refreshed_tables_get': ('GET', '/workspaces/{workspace}/refreshed-tables/{refreshed_table_id}', 'preview', 'jobs'),
+    'refreshed_tables_list': ('GET', '/workspaces/{workspace}/refreshed-tables', 'preview', 'jobs'),
+    'refreshed_tables_refresh': ('POST', '/workspaces/{workspace}/refreshed-tables/{refreshed_table_id}/refresh', 'preview', 'jobs'),
     'saved_queries_create': ('POST', '/workspaces/{workspace}/saved-queries', 'stable', 'sql'),
     'saved_queries_delete': ('DELETE', '/workspaces/{workspace}/saved-queries/{saved_query_id}', 'stable', 'sql'),
     'saved_queries_get': ('GET', '/workspaces/{workspace}/saved-queries/{saved_query_id}', 'stable', 'sql'),
