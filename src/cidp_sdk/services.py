@@ -42,6 +42,13 @@ WAIT_INTERVAL = 10.0  # seconds between reads of a run, whatever the change stre
 
 # Public operations the SDK leaves out on purpose, with the reason (the SDK tests hold this list to the contract).
 NOT_IN_SDK: dict[str, str] = {
+    "me_account_get": "the UI's account page (sessions, run-as grants); no SDK method yet (contract b501b0b9)",
+    "projects_import_dbc": "a .dbc archive upload; no SDK method yet (contract b501b0b9): cidp api sends it",
+    "refreshed_tables_create": "refreshed tables (P6): no SDK method yet (contract ai-portal-data b501b0b9)",
+    "refreshed_tables_delete": "refreshed tables (P6): no SDK method yet (contract ai-portal-data b501b0b9)",
+    "refreshed_tables_get": "refreshed tables (P6): no SDK method yet (contract ai-portal-data b501b0b9)",
+    "refreshed_tables_list": "refreshed tables (P6): no SDK method yet (contract ai-portal-data b501b0b9)",
+    "refreshed_tables_refresh": "refreshed tables (P6): no SDK method yet (contract ai-portal-data b501b0b9)",
     "audit_ingest": "a deployment's audit shipper posts it with its own key, not a person",
     "audit_ingest_storage": "the object store's access log shipper posts it with the storage ingest key, not a person",
     "projects_runs_docs_view": "a browser frame opens the ticket's url (no token); Projects.docs_ticket() gets one",
