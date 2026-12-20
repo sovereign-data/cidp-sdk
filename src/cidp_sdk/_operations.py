@@ -7,7 +7,7 @@ first use (``PreviewWarning``). ``internal`` operations, the data UI's own, are 
 without notice.
 """
 
-# contract sha256: 00ad2323e08bf0fff99ecfe15f4226199081a02f2da3e860daf485430fa13010
+# contract sha256: 9c7cc3fc04a48d76251018c812967c3070a9fd797d5250d5b39afd71e122d093
 # ruff: noqa: E501
 
 OPERATIONS: dict[str, tuple[str, str, str, str]] = {
@@ -30,6 +30,9 @@ OPERATIONS: dict[str, tuple[str, str, str, str]] = {
     'catalogs_get': ('GET', '/catalogs/{catalog}', 'stable', 'catalog'),
     'catalogs_list': ('GET', '/catalogs', 'stable', 'catalog'),
     'catalogs_update': ('PATCH', '/catalogs/{catalog}', 'stable', 'catalog'),
+    'compute_profiles_list': ('GET', '/compute-profiles', 'preview', 'sql'),
+    'compute_profiles_start': ('POST', '/compute-profiles/{compute_profile}/start', 'preview', 'sql'),
+    'compute_profiles_stop': ('POST', '/compute-profiles/{compute_profile}/stop', 'preview', 'sql'),
     'config_get': ('GET', '/config', 'stable', 'system'),
     'contracts_delete': ('DELETE', '/workspaces/{workspace}/catalogs/{catalog}/schemas/{schema}/tables/{table}/contract', 'preview', 'governance'),
     'contracts_drift': ('GET', '/workspaces/{workspace}/catalogs/{catalog}/schemas/{schema}/tables/{table}/contract/drift', 'preview', 'governance'),
@@ -241,6 +244,8 @@ OPERATIONS: dict[str, tuple[str, str, str, str]] = {
     'workspace_jobs_list': ('GET', '/workspaces/{workspace}/jobs', 'stable', 'jobs'),
     'workspaces_catalogs_create': ('POST', '/workspaces/{workspace}/catalogs', 'stable', 'catalog'),
     'workspaces_catalogs_list': ('GET', '/workspaces/{workspace}/catalogs', 'stable', 'catalog'),
+    'workspaces_compute_profiles_get': ('GET', '/workspaces/{workspace}/compute-profiles', 'preview', 'sql'),
+    'workspaces_compute_profiles_update': ('PUT', '/workspaces/{workspace}/compute-profiles', 'preview', 'sql'),
     'workspaces_create': ('POST', '/workspaces', 'stable', 'catalog'),
     'workspaces_delete': ('DELETE', '/workspaces/{workspace}', 'stable', 'catalog'),
     'workspaces_get': ('GET', '/workspaces/{workspace}', 'stable', 'catalog'),

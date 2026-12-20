@@ -42,6 +42,11 @@ WAIT_INTERVAL = 10.0  # seconds between reads of a run, whatever the change stre
 
 # Public operations the SDK leaves out on purpose, with the reason (the SDK tests hold this list to the contract).
 NOT_IN_SDK: dict[str, str] = {
+    "compute_profiles_list": "compute profiles admin list (P16): no SDK method yet (contract 409d25ed)",
+    "compute_profiles_start": "compute profiles admin start (P16): no SDK method yet (contract 409d25ed)",
+    "compute_profiles_stop": "compute profiles admin stop (P16): no SDK method yet (contract 409d25ed)",
+    "workspaces_compute_profiles_get": "workspace compute profiles (P16): no SDK method yet (contract 409d25ed)",
+    "workspaces_compute_profiles_update": "workspace compute profiles (P16): no SDK method yet (contract 409d25ed)",
     "me_account_get": "the UI's account page (sessions, run-as grants); no SDK method yet (contract b501b0b9)",
     "projects_import_dbc": "a .dbc archive upload; no SDK method yet (contract b501b0b9): cidp api sends it",
     "refreshed_tables_create": "refreshed tables (P6): no SDK method yet (contract ai-portal-data b501b0b9)",

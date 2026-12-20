@@ -6,17 +6,17 @@
     "x-service-versions": {
       "admin": "1.3",
       "audit": "1.6",
-      "catalog": "1.16",
+      "catalog": "1.17",
       "governance": "1.29",
       "iceberg": "1.0",
       "ingest": "1.5",
-      "jobs": "1.13",
+      "jobs": "1.14",
       "me": "1.10",
       "notifications": "1.3",
-      "projects": "1.11",
+      "projects": "1.12",
       "secrets": "1.3",
-      "sql": "1.8",
-      "system": "1.6"
+      "sql": "1.9",
+      "system": "1.8"
     }
   },
   "paths": {
@@ -56,6 +56,7 @@
                   "run_catalog_scope": {
                     "state": "off"
                   },
+                  "outputs_origin": "https://outputs.example.org",
                   "sql_endpoints": [
                     {
                       "protocol": "flight_sql",
@@ -70,6 +71,23 @@
                           "authorization_code"
                         ]
                       }
+                    }
+                  ],
+                  "compute_profiles": [
+                    {
+                      "name": "small",
+                      "label": "Small",
+                      "size": "small",
+                      "flight_sql": {
+                        "public_host": "small.sqe.example.org",
+                        "port": 443
+                      }
+                    },
+                    {
+                      "name": "large",
+                      "label": "Large",
+                      "size": "large",
+                      "flight_sql": null
                     }
                   ]
                 }
@@ -177,7 +195,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.6",
+        "x-service-version": "1.8",
         "x-stability": "stable",
         "x-permission": "public or key",
         "x-rate-class": "read",
@@ -324,7 +342,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.6",
+        "x-service-version": "1.8",
         "x-stability": "internal",
         "x-permission": "public or key",
         "x-rate-class": "read",
@@ -564,7 +582,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view",
         "x-rate-class": "read",
@@ -723,7 +741,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -910,7 +928,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; a workspace the caller can see (in the handler)",
         "x-rate-class": "read",
@@ -1076,7 +1094,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; operate on the workspace",
         "x-rate-class": "write",
@@ -1204,7 +1222,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -1338,7 +1356,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "preview",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -1456,7 +1474,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "internal",
         "x-permission": "data.admin",
         "x-rate-class": "admin"
@@ -1573,7 +1591,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "internal",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -1773,7 +1791,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -1927,7 +1945,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; data.admin or the workspace's admin group (in the handler)",
         "x-rate-class": "write",
@@ -2138,7 +2156,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2286,7 +2304,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2418,7 +2436,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -2590,7 +2608,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -2754,7 +2772,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -2938,7 +2956,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -3080,7 +3098,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -3198,7 +3216,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; data.admin or MANAGE on the catalog",
         "x-rate-class": "write",
@@ -3368,7 +3386,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "search"
@@ -3532,7 +3550,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin; data.view; view on the workspace",
         "x-rate-class": "search"
@@ -3705,7 +3723,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin"
@@ -3849,7 +3867,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -3985,7 +4003,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -4096,7 +4114,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -4262,7 +4280,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin"
@@ -4417,11 +4435,798 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
         "x-audit-action": "data.storage.locations.grant"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/compute-profiles": {
+      "get": {
+        "tags": [
+          "compute-profiles"
+        ],
+        "summary": "Workspaces Compute Profiles Get",
+        "description": "The profiles the workspace may use, its default first, with each one's state (CP1-2).\n\nStability: preview. Permission: data.view; view on the workspace; a workspace the caller can see (in the handler).",
+        "operationId": "workspaces_compute_profiles_get",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated fields to return: of each item of a list, or of the object. An unknown field is 400 invalid_parameter (data-api-consistency C19)."
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A tag from an earlier read: 304 with no body while the resource still has it (weak comparison; data-api-consistency C18.4)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceComputeProfiles"
+                },
+                "example": {
+                  "workspace": "workspace1",
+                  "profiles": [
+                    {
+                      "name": "small",
+                      "label": "Small",
+                      "size": "small",
+                      "state": "running",
+                      "default": true
+                    },
+                    {
+                      "name": "large",
+                      "label": "Large",
+                      "size": "large",
+                      "state": "stopped",
+                      "default": false
+                    }
+                  ],
+                  "missing": [],
+                  "warnings": []
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The resource's tag (weak with fields)."
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "304": {
+            "description": "Not Modified: the resource still has the tag asked about",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The resource's tag (weak with fields)."
+              }
+            }
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.9",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; a workspace the caller can see (in the handler)",
+        "x-rate-class": "read"
+      },
+      "put": {
+        "tags": [
+          "compute-profiles"
+        ],
+        "summary": "Workspaces Compute Profiles Update",
+        "description": "``data.admin`` only (question 3): bind declared profiles to the workspace and choose its default. A default is\nnever stopped for idleness; the answer warns when the new default has an idle time.\n\nStability: preview. Permission: data.admin.",
+        "operationId": "workspaces_compute_profiles_update",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The tag the caller read: the write is refused with 412 precondition_failed when the resource has another one now (strong comparison; optional, without it the write is unconditional; data-api-consistency C18.4)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComputeProfilesBind"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceComputeProfiles"
+                },
+                "example": {
+                  "workspace": "workspace1",
+                  "profiles": [
+                    {
+                      "name": "large",
+                      "label": "Large",
+                      "size": "large",
+                      "state": "stopped",
+                      "default": true
+                    },
+                    {
+                      "name": "small",
+                      "label": "Small",
+                      "size": "small",
+                      "state": "running",
+                      "default": false
+                    }
+                  ],
+                  "missing": [],
+                  "warnings": [
+                    "large is a default now, so it is no longer stopped for idleness"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "412": {
+            "description": "Precondition Failed: the resource changed since the tag was read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.9",
+        "x-stability": "preview",
+        "x-permission": "data.admin",
+        "x-rate-class": "admin",
+        "x-audit-action": "data.workspaces.compute_profiles"
+      }
+    },
+    "/api/data/v1/compute-profiles": {
+      "get": {
+        "tags": [
+          "compute-profiles"
+        ],
+        "summary": "Compute Profiles List",
+        "description": "Every declared profile with its state and bound workspaces (``data.admin``; the system page).\n\nStability: preview. Permission: data.admin.",
+        "operationId": "compute_profiles_list",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComputeProfilesOut"
+                },
+                "example": {
+                  "profiles": [
+                    {
+                      "name": "small",
+                      "label": "Small",
+                      "size": "small",
+                      "state": "running",
+                      "controlled": false,
+                      "idle_minutes": 0,
+                      "max_running": 4,
+                      "workspaces": [
+                        "workspace1"
+                      ],
+                      "default_of": [
+                        "workspace1"
+                      ]
+                    },
+                    {
+                      "name": "large",
+                      "label": "Large",
+                      "size": "large",
+                      "state": "stopped",
+                      "controlled": true,
+                      "idle_minutes": 30,
+                      "max_running": 8,
+                      "workspaces": [
+                        "workspace1"
+                      ],
+                      "default_of": []
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The resource's tag (weak with fields)."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not Modified: the resource still has the tag asked about",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The resource's tag (weak with fields)."
+              }
+            }
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.9",
+        "x-stability": "preview",
+        "x-permission": "data.admin",
+        "x-rate-class": "admin",
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated fields to return: of each item of a list, or of the object. An unknown field is 400 invalid_parameter (data-api-consistency C19)."
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A tag from an earlier read: 304 with no body while the resource still has it (weak comparison; data-api-consistency C18.4)."
+          }
+        ]
+      }
+    },
+    "/api/data/v1/compute-profiles/{compute_profile}/start": {
+      "post": {
+        "tags": [
+          "compute-profiles"
+        ],
+        "summary": "Compute Profiles Start",
+        "description": "Start a stopped profile (``data.admin``; audited ``data.compute_profile.start``, reason ``admin``). It is\n``starting`` until its SQE answers readyz; a statement or the idle check marks it running then.\n\nStability: preview. Permission: data.admin.",
+        "operationId": "compute_profiles_start",
+        "parameters": [
+          {
+            "name": "compute_profile",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Compute Profile"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComputeProfileAdmin"
+                },
+                "example": {
+                  "name": "large",
+                  "label": "Large",
+                  "size": "large",
+                  "state": "starting",
+                  "controlled": true,
+                  "idle_minutes": 30,
+                  "max_running": 8,
+                  "workspaces": [
+                    "workspace1"
+                  ],
+                  "default_of": []
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.9",
+        "x-stability": "preview",
+        "x-permission": "data.admin",
+        "x-rate-class": "admin",
+        "x-audit-action": "data.compute_profile.start"
+      }
+    },
+    "/api/data/v1/compute-profiles/{compute_profile}/stop": {
+      "post": {
+        "tags": [
+          "compute-profiles"
+        ],
+        "summary": "Compute Profiles Stop",
+        "description": "Stop a profile (``data.admin``; audited ``data.compute_profile.stop``, reason ``admin``). The service stops\nrouting to it first; the next statement that names it starts it again.\n\nStability: preview. Permission: data.admin.",
+        "operationId": "compute_profiles_stop",
+        "parameters": [
+          {
+            "name": "compute_profile",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Compute Profile"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComputeProfileAdmin"
+                },
+                "example": {
+                  "name": "large",
+                  "label": "Large",
+                  "size": "large",
+                  "state": "stopping",
+                  "controlled": true,
+                  "idle_minutes": 30,
+                  "max_running": 8,
+                  "workspaces": [
+                    "workspace1"
+                  ],
+                  "default_of": []
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.9",
+        "x-stability": "preview",
+        "x-permission": "data.admin",
+        "x-rate-class": "admin",
+        "x-audit-action": "data.compute_profile.stop"
       }
     },
     "/api/data/v1/workspaces/{workspace}/catalogs/{catalog}/schemas": {
@@ -4609,7 +5414,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -4772,7 +5577,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -4955,7 +5760,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -5120,7 +5925,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -5322,7 +6127,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -5629,7 +6434,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -5891,7 +6696,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; operate on the workspace",
         "x-rate-class": "write",
@@ -6215,7 +7020,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -6455,7 +7260,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query"
@@ -6674,7 +7479,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -6903,7 +7708,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -7103,7 +7908,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -7214,7 +8019,16 @@
                   "reads": [
                     "workspace1.default.customers"
                   ],
-                  "reads_known": true
+                  "reads_known": true,
+                  "representations": [
+                    {
+                      "dialect": "sqe",
+                      "sql": "SELECT country, count(*) AS n FROM customers GROUP BY country"
+                    }
+                  ],
+                  "readable_by": [
+                    "sqe"
+                  ]
                 }
               }
             },
@@ -7320,7 +8134,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -7483,7 +8297,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -7706,7 +8520,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -7847,7 +8661,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -8062,7 +8876,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -8200,7 +9014,7 @@
         },
         "x-paged": false,
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view",
         "x-rate-class": "read",
@@ -8342,7 +9156,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -8501,7 +9315,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -8650,7 +9464,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -8816,7 +9630,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -9022,7 +9836,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -9131,7 +9945,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query"
@@ -9251,7 +10065,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -9354,6 +10168,7 @@
                           "default": "NL"
                         }
                       ],
+                      "compute_profile": "large",
                       "actions": null
                     }
                   ],
@@ -9454,7 +10269,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -9520,6 +10335,7 @@
                       "default": "NL"
                     }
                   ],
+                  "compute_profile": "large",
                   "actions": null
                 }
               }
@@ -9607,7 +10423,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; sharing needs operate (in the handler)",
         "x-rate-class": "query",
@@ -9695,6 +10511,7 @@
                       "default": "NL"
                     }
                   ],
+                  "compute_profile": "large",
                   "actions": [
                     "delete",
                     "update"
@@ -9804,7 +10621,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -9898,6 +10715,7 @@
                       "default": "NL"
                     }
                   ],
+                  "compute_profile": "large",
                   "actions": null
                 }
               }
@@ -10005,7 +10823,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin; sharing needs operate (in the handler)",
         "x-rate-class": "query",
@@ -10144,7 +10962,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.8",
+        "x-service-version": "1.9",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin (in the handler)",
         "x-rate-class": "query",
@@ -18233,7 +19051,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -18441,7 +19259,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; the owner group is one of the workspace's groups the caller is in (in the handler)",
         "x-rate-class": "write",
@@ -18615,7 +19433,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -18841,7 +19659,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -18990,7 +19808,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -19196,7 +20014,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -19346,7 +20164,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write",
@@ -19530,7 +20348,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write",
@@ -19734,7 +20552,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -19884,7 +20702,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write"
@@ -20045,7 +20863,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write"
@@ -20213,7 +21031,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -20521,7 +21339,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -20703,7 +21521,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; the action's privilege on the project (in the handler)",
         "x-rate-class": "query",
@@ -21006,7 +21824,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -21219,7 +22037,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW, or CAN VIEW on a job whose task ran it (in the handler)",
         "x-rate-class": "read"
@@ -21417,7 +22235,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; as the run (in the handler)",
         "x-rate-class": "read"
@@ -21558,7 +22376,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; as the run (in the handler)",
         "x-rate-class": "write",
@@ -21723,7 +22541,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; who started it, or CAN MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -21883,7 +22701,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; as the run (in the handler)",
         "x-rate-class": "read"
@@ -22040,7 +22858,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -22183,7 +23001,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write",
@@ -22343,7 +23161,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write",
@@ -22485,7 +23303,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write",
@@ -22661,7 +23479,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -22843,7 +23661,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -23021,7 +23839,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -23205,7 +24023,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query"
@@ -23342,7 +24160,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN RUN (in the handler)",
         "x-rate-class": "write",
@@ -23488,7 +24306,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN VIEW; the caller's own (in the handler)",
         "x-rate-class": "read"
@@ -23635,7 +24453,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN RUN; the kernel's owner (in the handler)",
         "x-rate-class": "write",
@@ -23773,7 +24591,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN RUN; the kernel's owner (in the handler)",
         "x-rate-class": "write"
@@ -23903,7 +24721,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; the kernel's owner (in the handler)",
         "x-rate-class": "write"
@@ -24057,7 +24875,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN RUN; the kernel's owner (in the handler)",
         "x-rate-class": "write",
@@ -24188,7 +25006,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; the kernel's owner (in the handler)",
         "x-rate-class": "write",
@@ -24361,7 +25179,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read",
@@ -24499,7 +25317,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN VIEW; document updates CAN EDIT (in the handler)",
         "x-rate-class": "write"
@@ -24708,7 +25526,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -24921,7 +25739,8 @@
                       "task_graph": null,
                       "stats": null,
                       "definition_yaml": null,
-                      "latest_run": null
+                      "latest_run": null,
+                      "managed_by": null
                     },
                     {
                       "name": "load_partner_files",
@@ -24962,7 +25781,8 @@
                       "task_graph": null,
                       "stats": null,
                       "definition_yaml": null,
-                      "latest_run": null
+                      "latest_run": null,
+                      "managed_by": null
                     }
                   ],
                   "next_cursor": null
@@ -25062,7 +25882,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -25539,7 +26359,8 @@
                       "CAN MANAGE"
                     ],
                     "actions": []
-                  }
+                  },
+                  "managed_by": null
                 }
               }
             },
@@ -25645,7 +26466,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -25852,7 +26673,8 @@
                   "task_graph": null,
                   "stats": null,
                   "definition_yaml": null,
-                  "latest_run": null
+                  "latest_run": null,
+                  "managed_by": null
                 }
               }
             }
@@ -25949,7 +26771,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE on the job (in the handler)",
         "x-rate-class": "write"
@@ -26159,7 +26981,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -26364,7 +27186,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -26563,7 +27385,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE on the job (in the handler)",
         "x-rate-class": "write",
@@ -26817,7 +27639,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -27151,7 +27973,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -27399,7 +28221,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -27604,7 +28426,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE RUN (in the handler)",
         "x-rate-class": "write",
@@ -27857,7 +28679,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; CAN VIEW on the job; paths: READ VOLUME (in the handler)",
         "x-rate-class": "read",
@@ -28053,7 +28875,7 @@
         },
         "x-paged": false,
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; CAN VIEW on the job (in the handler)",
         "x-rate-class": "search"
@@ -28222,7 +29044,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; CAN MANAGE RUN (in the handler)",
         "x-rate-class": "write",
@@ -28417,7 +29239,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -28591,7 +29413,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE on the project (in the handler)",
         "x-rate-class": "write",
@@ -28744,7 +29566,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE on the project (in the handler)",
         "x-rate-class": "write",
@@ -28947,7 +29769,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write"
@@ -29129,7 +29951,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -29302,7 +30124,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.admin; data.view; view on the workspace",
         "x-rate-class": "write"
@@ -29449,7 +30271,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.admin; data.view; view on the workspace",
         "x-rate-class": "write"
@@ -29691,7 +30513,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write"
@@ -29856,7 +30678,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT on the project (in the handler)",
         "x-rate-class": "write",
@@ -30000,7 +30822,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -30211,6 +31033,7 @@
                       "stats": null,
                       "definition_yaml": null,
                       "latest_run": null,
+                      "managed_by": null,
                       "project": "ledger",
                       "project_name": "Ledger",
                       "mine": true,
@@ -30316,7 +31139,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -30574,7 +31397,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -30751,7 +31574,7 @@
         },
         "x-paged": false,
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -31001,7 +31824,7 @@
         },
         "x-stability": "preview",
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-permission": "data.view; view on the workspace; CAN VIEW on the project, or the table (in the handler)",
         "x-rate-class": "read"
       },
@@ -31151,7 +31974,7 @@
         },
         "x-stability": "preview",
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-permission": "data.view; view on the workspace; CAN EDIT on the project (in the handler)",
         "x-rate-class": "write",
         "x-audit-action": "data.refreshed_tables.create"
@@ -31375,7 +32198,7 @@
         },
         "x-stability": "preview",
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-permission": "data.view; view on the workspace; CAN VIEW on the project, or the table (in the handler)",
         "x-rate-class": "read"
       },
@@ -31513,7 +32336,7 @@
         },
         "x-stability": "preview",
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-permission": "data.view; view on the workspace; CAN EDIT on the project (in the handler)",
         "x-rate-class": "write",
         "x-audit-action": "data.refreshed_tables.delete"
@@ -31649,7 +32472,7 @@
         },
         "x-stability": "preview",
         "x-service": "jobs",
-        "x-service-version": "1.13",
+        "x-service-version": "1.14",
         "x-permission": "data.view; view on the workspace; CAN MANAGE RUN on the job (in the handler)",
         "x-rate-class": "write",
         "x-audit-action": "data.jobs.run"
@@ -31897,7 +32720,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view",
         "x-rate-class": "search"
@@ -32097,7 +32920,7 @@
         },
         "x-paged": false,
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a privilege on the volume (in the handler)",
         "x-rate-class": "read"
@@ -32262,7 +33085,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a workspace operator (in the handler)",
         "x-rate-class": "write",
@@ -32470,7 +33293,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a privilege on the volume (in the handler)",
         "x-rate-class": "read",
@@ -32638,7 +33461,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -32798,7 +33621,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; a workspace operator; MANAGE on a volume that was already there for its grants (in the handler)",
         "x-rate-class": "write",
@@ -32995,7 +33818,7 @@
         },
         "x-paged": false,
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; READ VOLUME (in the handler)",
         "x-rate-class": "read",
@@ -33178,7 +34001,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; WRITE VOLUME; scanned before it is stored (in the handler)",
         "x-rate-class": "ingest",
@@ -33326,7 +34149,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; WRITE VOLUME (in the handler)",
         "x-rate-class": "write",
@@ -33493,7 +34316,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; READ VOLUME (in the handler)",
         "x-rate-class": "read",
@@ -33693,7 +34516,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; a privilege on the volume (in the handler)",
         "x-rate-class": "read"
@@ -33888,7 +34711,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -34091,7 +34914,7 @@
           }
         },
         "x-service": "catalog",
-        "x-service-version": "1.16",
+        "x-service-version": "1.17",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -40855,7 +41678,23 @@
                     "workers": 3,
                     "healthy_workers": 3
                   },
-                  "statements": 2
+                  "statements": 2,
+                  "compute_profiles": [
+                    {
+                      "name": "small",
+                      "label": "Small",
+                      "size": "small",
+                      "state": "running",
+                      "default": true
+                    },
+                    {
+                      "name": "large",
+                      "label": "Large",
+                      "size": "large",
+                      "state": "stopped",
+                      "default": false
+                    }
+                  ]
                 }
               }
             },
@@ -40961,7 +41800,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.6",
+        "x-service-version": "1.8",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; everyone's for operators (in the handler)",
         "x-rate-class": "read"
@@ -41082,7 +41921,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.6",
+        "x-service-version": "1.8",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; anyone's for operators (in the handler)",
         "x-rate-class": "write",
@@ -41224,7 +42063,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.6",
+        "x-service-version": "1.8",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; the workspace's operate action (in the handler)",
         "x-rate-class": "write",
@@ -41366,7 +42205,7 @@
           }
         },
         "x-service": "system",
-        "x-service-version": "1.6",
+        "x-service-version": "1.8",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; the workspace's operate action (in the handler)",
         "x-rate-class": "write",
@@ -41606,7 +42445,7 @@
         },
         "x-paged": false,
         "x-service": "system",
-        "x-service-version": "1.6",
+        "x-service-version": "1.8",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; everyone's for operators (in the handler)",
         "x-rate-class": "read"
@@ -44689,7 +45528,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "preview",
         "x-permission": "data.view",
         "x-rate-class": "read",
@@ -47333,7 +48172,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.11",
+        "x-service-version": "1.12",
         "x-stability": "preview",
         "x-permission": "public or key; a docs ticket: one run, one use, a minute (in the handler)",
         "x-rate-class": "read"
@@ -49924,6 +50763,202 @@
         "title": "ColumnTagsOut",
         "description": "A column's governed tags after a change, by their bare names (data-tag-access TA-9, TA-13)."
       },
+      "ComputeProfileAdmin": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "small",
+              "large"
+            ],
+            "title": "Size"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "stopping",
+              "stopped",
+              "starting",
+              "failed"
+            ],
+            "title": "State"
+          },
+          "controlled": {
+            "type": "boolean",
+            "title": "Controlled"
+          },
+          "idle_minutes": {
+            "type": "integer",
+            "title": "Idle Minutes"
+          },
+          "max_running": {
+            "type": "integer",
+            "title": "Max Running"
+          },
+          "workspaces": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Workspaces"
+          },
+          "default_of": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Default Of"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "size",
+          "state",
+          "controlled",
+          "idle_minutes",
+          "max_running",
+          "workspaces",
+          "default_of"
+        ],
+        "title": "ComputeProfileAdmin",
+        "description": "A declared profile on the system page: its state, how it stops and the workspaces bound to it."
+      },
+      "ComputeProfileInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "small",
+              "large"
+            ],
+            "title": "Size"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "stopping",
+              "stopped",
+              "starting",
+              "failed"
+            ],
+            "title": "State"
+          },
+          "default": {
+            "type": "boolean",
+            "title": "Default"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "size",
+          "state",
+          "default"
+        ],
+        "title": "ComputeProfileInfo",
+        "description": "A profile a workspace may use. Never its address or how it is stopped."
+      },
+      "ComputeProfilesBind": {
+        "properties": {
+          "profiles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Profiles"
+          },
+          "default": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,30}$",
+            "title": "Default"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "profiles",
+          "default"
+        ],
+        "title": "ComputeProfilesBind",
+        "description": "The workspace's profiles; ``default`` is one of them and goes where nothing names a profile."
+      },
+      "ComputeProfilesOut": {
+        "properties": {
+          "profiles": {
+            "items": {
+              "$ref": "#/components/schemas/ComputeProfileAdmin"
+            },
+            "type": "array",
+            "title": "Profiles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "profiles"
+        ],
+        "title": "ComputeProfilesOut"
+      },
+      "ConfigComputeProfile": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "small",
+              "large"
+            ],
+            "title": "Size"
+          },
+          "flight_sql": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlightSqlHost"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "size"
+        ],
+        "title": "ConfigComputeProfile",
+        "description": "A SQL warehouse the caller may use: a compute profile bound to a workspace they can see."
+      },
       "ConfigInfo": {
         "properties": {
           "api_version": {
@@ -50000,6 +51035,25 @@
             },
             "type": "array",
             "title": "Sql Endpoints",
+            "default": []
+          },
+          "outputs_origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outputs Origin"
+          },
+          "compute_profiles": {
+            "items": {
+              "$ref": "#/components/schemas/ConfigComputeProfile"
+            },
+            "type": "array",
+            "title": "Compute Profiles",
             "default": []
           }
         },
@@ -52218,6 +53272,25 @@
           "fix"
         ],
         "title": "FindingOut"
+      },
+      "FlightSqlHost": {
+        "properties": {
+          "public_host": {
+            "type": "string",
+            "title": "Public Host"
+          },
+          "port": {
+            "type": "integer",
+            "title": "Port"
+          }
+        },
+        "type": "object",
+        "required": [
+          "public_host",
+          "port"
+        ],
+        "title": "FlightSqlHost",
+        "description": "Where an outside client reaches a profile's Flight SQL (CP5-1): the published host, never an internal one."
       },
       "FromDbt": {
         "properties": {
@@ -54786,6 +55859,18 @@
             "title": "Recent Runs",
             "description": "Its last runs, newest first, each with its tasks' status: in lists, and with expand=runs (`runs` of them)"
           },
+          "managed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Managed By",
+            "description": "`maintenance`: an entry the portal wrote and keeps (managed table maintenance, its tag managed_by); None for a job people wrote"
+          },
           "privileges": {
             "items": {
               "type": "string"
@@ -56858,7 +57943,7 @@
               }
             ],
             "title": "State",
-            "description": "`pending`: compaction is not built yet (data-table-maintenance)"
+            "description": "`daily` or `hourly` (a short-interval table) while enrolled; None when switched off"
           }
         },
         "type": "object",
@@ -58286,6 +59371,18 @@
               }
             ],
             "title": "Run As"
+          },
+          "compute_profile": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,30}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compute Profile"
           }
         },
         "additionalProperties": false,
@@ -60815,6 +61912,12 @@
             "title": "Run As",
             "description": "Only `owner`: a refreshed table's job runs as its owner",
             "default": "owner"
+          },
+          "maintenance": {
+            "type": "boolean",
+            "title": "Maintenance",
+            "description": "Enrol the table in managed maintenance (data-table-maintenance-service TS-1): a `maintain-<table>` job in the same job file, daily (hourly with interval_minutes), as the owner; false switches it off for this table (recorded in the audit)",
+            "default": true
           }
         },
         "type": "object",
@@ -61878,6 +62981,18 @@
               }
             ],
             "title": "Parameters"
+          },
+          "compute_profile": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,30}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compute Profile"
           }
         },
         "additionalProperties": false,
@@ -61977,6 +63092,17 @@
               }
             ],
             "title": "Parameters"
+          },
+          "compute_profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compute Profile"
           },
           "actions": {
             "anyOf": [
@@ -62086,6 +63212,18 @@
               }
             ],
             "title": "Parameters"
+          },
+          "compute_profile": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([a-z][a-z0-9-]{0,30})?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compute Profile"
           }
         },
         "additionalProperties": false,
@@ -63696,6 +64834,18 @@
             ],
             "title": "Parameters"
           },
+          "compute_profile": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,30}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compute Profile"
+          },
           "row_limit": {
             "anyOf": [
               {
@@ -63772,6 +64922,18 @@
               }
             ],
             "title": "Parameters"
+          },
+          "compute_profile": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,30}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compute Profile"
           }
         },
         "additionalProperties": false,
@@ -63815,7 +64977,7 @@
           "message"
         ],
         "title": "StatementFailure",
-        "description": "Why a statement failed: the code the synchronous route answers a 403 or 422 with (a refusal:\n``policy_conflict``, ``privilege_refused``, ``service_account``, ``catalog_*``; the engine failed it:\n``statement_failed``, its message the engine's), ``failed`` (a failure with no code of its own), ``timeout``,\n``token_expired``, ``unauthenticated``, ``unavailable`` (the engine could not be reached), ``too_many_requests``\n(the engine was busy; submit it again in a few seconds), ``replica_lost``, ``outcome_unknown`` or ``internal``.\n\n``outcome_unknown`` (sql 1.7): a write was sent and its answer was lost, it ran out of time, or the service stopped\nwhile it ran. It may or may not have changed the table: check the table before you run it again, never retry it\nblindly. ``cause`` says why. ``timeout`` and ``replica_lost`` are then a read's only."
+        "description": "Why a statement failed: the code the synchronous route answers a 403 or 422 with (a refusal:\n``policy_conflict``, ``privilege_refused``, ``service_account``, ``catalog_*``; the engine failed it:\n``statement_failed``, its message the engine's), ``failed`` (a failure with no code of its own), ``timeout``,\n``token_expired``, ``unauthenticated``, ``unavailable`` (the engine could not be reached), ``too_many_requests``\n(the engine was busy; submit it again in a few seconds), ``compute_profile_*`` (the profile is unknown, not\nbound, full or still starting), ``replica_lost``, ``outcome_unknown`` or ``internal``.\n\n``outcome_unknown`` (sql 1.7): a write was sent and its answer was lost, it ran out of time, or the service stopped\nwhile it ran. It may or may not have changed the table: check the table before you run it again, never retry it\nblindly. ``cause`` says why. ``timeout`` and ``replica_lost`` are then a read's only."
       },
       "StatementInfo": {
         "properties": {
@@ -64094,6 +65256,18 @@
               }
             ],
             "title": "Query Tag"
+          },
+          "compute_profile": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,30}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compute Profile"
           }
         },
         "type": "object",
@@ -64687,6 +65861,40 @@
         ],
         "title": "SuggestionsOut"
       },
+      "SystemComputeProfileOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "size": {
+            "type": "string",
+            "title": "Size"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "default": {
+            "type": "boolean",
+            "title": "Default"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "size",
+          "state",
+          "default"
+        ],
+        "title": "SystemComputeProfileOut",
+        "description": "A compute profile the workspace may use (data-compute-profiles CP3-1): its state, never its address."
+      },
       "SystemJobRunOut": {
         "properties": {
           "id": {
@@ -64912,6 +66120,14 @@
             "type": "integer",
             "title": "Statements",
             "default": 0
+          },
+          "compute_profiles": {
+            "items": {
+              "$ref": "#/components/schemas/SystemComputeProfileOut"
+            },
+            "type": "array",
+            "title": "Compute Profiles",
+            "default": []
           }
         },
         "type": "object",
@@ -67125,6 +68341,22 @@
             "type": "boolean",
             "title": "Reads Known",
             "default": false
+          },
+          "representations": {
+            "items": {
+              "$ref": "#/components/schemas/ViewRepresentation"
+            },
+            "type": "array",
+            "title": "Representations",
+            "description": "The SQL text of each dialect the current version holds, in the order the catalog stores them; view_definition is the sqe text, else trino, else spark"
+          },
+          "readable_by": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Readable By",
+            "description": "The engines that can read the view: sqe (a sqe, trino or spark text) and spark (a spark text)"
           }
         },
         "type": "object",
@@ -67166,6 +68398,25 @@
           "items"
         ],
         "title": "ViewList"
+      },
+      "ViewRepresentation": {
+        "properties": {
+          "dialect": {
+            "type": "string",
+            "title": "Dialect",
+            "description": "The SQL dialect the text is written in: sqe, trino or spark ('' when not said)"
+          },
+          "sql": {
+            "type": "string",
+            "title": "Sql"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dialect",
+          "sql"
+        ],
+        "title": "ViewRepresentation"
       },
       "VolumeCreate": {
         "properties": {
@@ -67916,6 +69167,44 @@
         ],
         "title": "WorkspaceCatalogList"
       },
+      "WorkspaceComputeProfiles": {
+        "properties": {
+          "workspace": {
+            "type": "string",
+            "title": "Workspace"
+          },
+          "profiles": {
+            "items": {
+              "$ref": "#/components/schemas/ComputeProfileInfo"
+            },
+            "type": "array",
+            "title": "Profiles"
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing",
+            "description": "Bound profiles the deployment no longer declares; statements that name one are refused and the rest go to the default",
+            "default": []
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "workspace",
+          "profiles"
+        ],
+        "title": "WorkspaceComputeProfiles"
+      },
       "WorkspaceCreate": {
         "properties": {
           "slug": {
@@ -68237,6 +69526,18 @@
             "type": "array",
             "title": "Recent Runs",
             "description": "Its last runs, newest first, each with its tasks' status: in lists, and with expand=runs (`runs` of them)"
+          },
+          "managed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Managed By",
+            "description": "`maintenance`: an entry the portal wrote and keeps (managed table maintenance, its tag managed_by); None for a job people wrote"
           },
           "privileges": {
             "items": {
