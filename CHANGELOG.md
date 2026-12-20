@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Contract refreshed from ai-portal-data 409d25ed (20 Dec 2026): adds views interop fields (`representations`,
+  `readable_by`, VPFDATA-804), table maintenance & refreshed-table fields (P19, VPFDATA-778), and compute profiles
+  (P16, VPFDATA-814; the five `compute_profiles_*` / `workspaces_compute_profiles_*` operations are listed in
+  `NOT_IN_SDK` until dedicated SDK methods are added).
 - Breaking: contract refreshed from ai-portal-data b501b0b9 (the data service on chameleon-test, 12 Dec 2026), with
   the C11 `_at` renames (VPFDATA-1223, ai-portal-data #1072): for example `LineageJobOut.last_seen` is now
   `last_seen_at`, `first_seen` is `first_seen_at` and `NodeQualityOut.at` is `run_at`; the models no longer
