@@ -20,6 +20,7 @@ from __future__ import annotations
 import csv
 import itertools
 import json
+import logging
 import queue
 import re
 import sys
@@ -40,7 +41,7 @@ except ImportError as e:  # pragma: no cover - the extra is missing
 
 from cidp_sdk import __version__, auth, config, services
 from cidp_sdk._events import Follower
-from cidp_sdk._http import raw_body
+from cidp_sdk._http import _Redact, raw_body
 from cidp_sdk._operations import OPERATIONS
 from cidp_sdk.client import CIDPClient
 from cidp_sdk.errors import (
@@ -68,6 +69,7 @@ KEY_WIDTH = 48  # the widest first column a table keeps on one line; longer name
 
 class Output(StrEnum):
     table = "table"
+    text = "text"
     json = "json"
     jsonl = "jsonl"
     csv = "csv"
@@ -80,6 +82,7 @@ class State:
     workspace: str | None = None
     output: Output = Output.table
     device: bool = False
+    debug: bool = False
 
 
 out = Console(highlight=False, soft_wrap=True)
@@ -140,7 +143,7 @@ catalogs_app = typer.Typer(help="Catalogs bound to a workspace.", no_args_is_hel
 schemas_app = typer.Typer(help="Schemas in a catalog.", no_args_is_help=True)
 tables_app = typer.Typer(help="Tables in a schema.", no_args_is_help=True)
 views_app = typer.Typer(help="Views in a schema.", no_args_is_help=True)
-jobs_app = typer.Typer(help="Jobs of a project: list, run, runs, retry, deploy.", no_args_is_help=True)
+jobs_app = typer.Typer(help="Jobs of a project: list, get, update, run, runs, retry, deploy.", no_args_is_help=True)
 api_app = typer.Typer(help="Any operation of API v1 by its operationId (as `databricks api`).", no_args_is_help=True)
 projects_app = typer.Typer(help="Projects of a workspace.", no_args_is_help=True)
 runs_app = typer.Typer(help="Runs of a project's actions (dbt, Python): start, list, get, cancel, logs.",
@@ -149,7 +152,7 @@ grants_app = typer.Typer(help="Grants on a catalog, schema, table or view.", no_
 volumes_app = typer.Typer(help="Volumes and their files.", no_args_is_help=True)
 statements_app = typer.Typer(help="Asynchronous statements, step by step (`cidp sql` does it in one).",
                              no_args_is_help=True)  # fmt: skip
-bundle_app = typer.Typer(help="A project's bundle (as `databricks bundle`): validate, deploy, destroy.",
+bundle_app = typer.Typer(help="A project's bundle (as `databricks bundle`): validate, deploy, run, destroy.",
                          no_args_is_help=True)  # fmt: skip
 for sub, name in ((workspaces_app, "workspaces"), (catalogs_app, "catalogs"), (schemas_app, "schemas"),
                   (tables_app, "tables"), (views_app, "views"), (jobs_app, "jobs"), (api_app, "api"),
@@ -171,11 +174,12 @@ def main(
     host: Annotated[str | None, typer.Option("--host", help="The platform's address (over CIDP_HOST)")] = None,
     workspace: Annotated[str | None, typer.Option("--workspace", "-w", help="Over CIDP_WORKSPACE")] = None,
     output: Annotated[Output, typer.Option("--output", "-o", help="How results are printed")] = Output.table,
+    debug: Annotated[bool, typer.Option("--debug", help="Log HTTP requests to stderr (tokens redacted)")] = False,
     version: Annotated[bool, typer.Option("--version", callback=_version, is_eager=True, help="The version")] = False,
 ) -> None:  # fmt: skip
     """Connect as the SDK does: options, then CIDP_* variables, then a profile. Sign in with `cidp login` (a browser;
     the refresh token stays in the OS keyring) or as a service principal (CIDP_CLIENT_SECRET), never with an option."""
-    ctx.obj = State(profile=profile, host=host, workspace=workspace, output=output)
+    ctx.obj = State(profile=profile, host=host, workspace=workspace, output=output, debug=debug)
 
 
 def _fail(e: CIDPError) -> NoReturn:
@@ -189,11 +193,24 @@ def _fail(e: CIDPError) -> NoReturn:
 def _run(ctx: typer.Context, work: Callable[[CIDPClient, State], None]) -> None:
     """Open a client, do the work, close it; errors become ``code: message`` and their exit code."""
     state: State = ctx.obj
+    logger = logging.getLogger("cidp_sdk")
+    handler: logging.Handler | None = None
+    prev_level = logger.level
+    if state.debug:
+        handler = logging.StreamHandler(sys.stderr)
+        handler.setFormatter(logging.Formatter("debug: %(message)s"))
+        handler.addFilter(_Redact())
+        logger.addHandler(handler)
+        logger.setLevel(logging.DEBUG)
     try:
         with make_client(state) as client:
             work(client, state)
     except CIDPError as e:
         _fail(e)
+    finally:
+        if handler is not None:
+            logger.removeHandler(handler)
+            logger.setLevel(prev_level)
 
 
 def _plain(value: Any) -> Any:
@@ -251,7 +268,7 @@ def emit(state: State, rows: Iterable[Mapping[str, Any]], columns: Sequence[str]
 
 def emit_one(state: State, record: Mapping[str, Any]) -> None:
     """One record: fields and values on the terminal, the record itself otherwise."""
-    if state.output is Output.table:
+    if state.output in (Output.table, Output.text):
         emit(state, ({"field": k, "value": v} for k, v in record.items()), ["field", "value"])
     else:
         emit(state, [record], list(record))
@@ -416,7 +433,7 @@ def tables_get(ctx: typer.Context, name: Annotated[str, typer.Argument(help="sch
     def work(client: CIDPClient, state: State) -> None:
         slug, cat = _catalog(client, catalog)
         info = client.tables.get(slug, cat, schema, table)
-        if state.output is Output.table:
+        if state.output in (Output.table, Output.text):
             emit(state, _models(info.columns), ["name", "type_text", "nullable", "classification", "comment"])
         else:
             emit_one(state, _plain(info))
@@ -1004,7 +1021,7 @@ def grants_list(ctx: typer.Context, securable_type: SecurableArg, full_name: Ful
 
     def work(client: CIDPClient, state: State) -> None:
         info = client.permissions.get(client.workspace().slug, securable_type, full_name)
-        if state.output is Output.table:
+        if state.output in (Output.table, Output.text):
             emit(state, _grant_rows(info), ["principal", "privileges", "inherited_from"])
         else:
             emit_one(state, _plain(info))
@@ -1164,7 +1181,8 @@ STATEMENT_FIELDS = ("id", "state", "engine", "catalog", "schema", "submitted_at"
 
 def _statement(state: State, info: Any) -> None:
     record = _plain(info)
-    emit_one(state, {k: record.get(k) for k in STATEMENT_FIELDS} if state.output is Output.table else record)
+    shown = {k: record.get(k) for k in STATEMENT_FIELDS} if state.output in (Output.table, Output.text) else record
+    emit_one(state, shown)
 
 
 @statements_app.command("submit")
@@ -1259,3 +1277,8 @@ def events(
             stream.stop()
 
     _run(ctx, work)
+
+
+from cidp_sdk._cli_groups import register as _register_groups  # noqa: E402
+
+_register_groups(sys.modules[__name__])
