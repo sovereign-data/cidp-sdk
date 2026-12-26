@@ -167,14 +167,27 @@ missing parameter exits 3, and so does a stream operation (`cidp api describe` n
 Curated commands for daily work:
 
 ```sh
+cidp auth profiles|env|describe          # connection profiles, non-secret env vars, active user
+cidp fs ls dbfs:/Volumes/sales/landing/raw
+cidp fs cp local.csv dbfs:/Volumes/sales/landing/raw/in/local.csv --overwrite
+cidp fs rm dbfs:/Volumes/sales/landing/raw/in/local.csv --yes
+cidp fs mkdir dbfs:/Volumes/sales/landing/raw/archive
 cidp projects list|get|create|delete
+cidp workspace ls etl                    # also import, export, delete, mkdirs on project files
 cidp runs start etl dbt.build --path dbt_project.yml --wait   # also list, get, cancel
 cidp runs logs etl <run-id> --follow     # stdout lines to stdout, stderr lines to stderr
-cidp jobs deploy etl                     # exits 1 when the deploy has errors
-cidp jobs retry etl nightly <run-id> --wait
+cidp jobs list|get|update|deploy|run|runs|retry
 cidp bundle validate etl --target dev    # as `databricks bundle validate`; exits 1 on errors, nothing changes
 cidp bundle deploy etl --target dev      # deploy the default branch's bundle; exits 1 on errors
+cidp bundle run etl nightly --wait       # run a deployed bundle job
 cidp bundle destroy etl --yes            # undeploy every job; history stays
+cidp secrets scopes list|create|delete
+cidp secrets list [scope]                # metadata only; values are never printed
+cidp secrets put API_KEY --scope app --from-file -   # stdin, file or hidden prompt; never a CLI arg
+cidp warehouses list|get|start|stop|bind|engines     # alias: `cidp compute`
+cidp catalogs list|get|create|update|delete
+cidp schemas list|get|create|delete
+cidp tables list|get|create|update|delete
 cidp grants list catalog sales
 cidp grants add schema sales.tpch SG-Analysts SELECT "USE SCHEMA"   # or remove
 cidp volumes ls raw.docs                 # also list, put, get (get streams: never whole in memory)
@@ -184,8 +197,9 @@ cidp statements submit|get|cancel|result
 cidp events --since <id>                 # your changes as they commit, until Ctrl-C
 ```
 
-- `--output` (`-o`): `table` (default, at most 1,000 rows), `json`, `jsonl` or `csv`. Results go to stdout; notes
-  and errors go to stderr.
+- `--output` (`-o`): `table` (default, at most 1,000 rows), `text` (Databricks alias for readable text), `json`, `jsonl`
+  or `csv`. Results go to stdout; notes and errors go to stderr.
+- `--debug`: logs HTTP method, path, status and request id to stderr with tokens and secrets redacted.
 - Exit codes: 2 usage, 3 configuration, 4 not signed in, 5 permission denied, 6 not found, 7 conflict, 8 too many
   requests, 9 statement or job run failed, 10 outcome unknown (a write may or may not have happened: check before
   you repeat it), 130 interrupted. Exit 2 is also an unconfirmed `DELETE` without a
@@ -196,6 +210,30 @@ cidp events --since <id>                 # your changes as they commit, until Ct
   command would fail when it expires. The SDK still accepts one.
 - Exit code 1: the command ran but what it asked for did not happen (a deploy with errors, an upload not staged or
   not loaded, a question answered no).
+
+### Databricks CLI mapping
+
+| Databricks CLI | `cidp` CLI | Notes / gaps |
+|---|---|---|
+| `--profile NAME`, `-o json\|text`, `--debug` | `--profile NAME`, `-o json\|text`, `--debug` | Also supports `-o table\|jsonl\|csv`; `--debug` always redacts tokens and secrets. |
+| `databricks api <method> <path>` | `cidp api list\|describe\|call <operationId>` | Addressed by OpenAPI `operationId` rather than raw URL path. |
+| `databricks auth profiles` | `cidp auth profiles` | Reads `~/.cidp/connections.toml` (`CIDP_CONFIG_FILE`). |
+| `databricks auth env` | `cidp auth env` | Emits non-secret `CIDP_*` variables only; never emits tokens or client secrets. |
+| `databricks auth describe` | `cidp auth describe` | Shows resolved connection and `GET /v1/me` identity. |
+| `databricks auth login` | `cidp auth login` / `cidp login` | Browser PKCE, `--device` (RFC 8628), or `--exchange` (RFC 8693). |
+| `databricks auth token` | `cidp auth token` *(refused, exit 3)* | **Deliberate gap (CLI-2):** `cidp` never prints raw bearer tokens to stdout; use `cidp api` or `CIDPClient`. |
+| `databricks fs ls\|cp\|rm\|mkdir` | `cidp fs ls\|cp\|rm\|mkdir` | Supports `dbfs:/Volumes/...` and `/Volumes/...`. **Gap:** no legacy `dbfs:/` root outside `/Volumes`; `mkdir` checks `WRITE VOLUME` (folders are virtual in object storage). |
+| `databricks bundle validate\|deploy\|run\|destroy` | `cidp bundle validate\|deploy\|run\|destroy <project>` | Scoped to a Git-backed project slug; no local `bundle init` or unpushed local-dir sync yet. |
+| `databricks secrets list-scopes\|create-scope\|delete-scope` | `cidp secrets scopes list\|create\|delete` | Workspace-scoped secret scopes. |
+| `databricks secrets list-secrets\|put-secret\|delete-secret` | `cidp secrets list\|put\|delete` | `put` reads from stdin, `--from-file`, or a hidden prompt (never a CLI arg); values are never printed. |
+| `databricks warehouses` / `clusters` | `cidp warehouses` / `cidp compute` (`list\|get\|start\|stop\|bind\|engines`) | Maps to CIDP compute profiles and SQL query engines (`GET /v1/query-engines`). **Gap:** no ad-hoc cluster creation or autoscaling resize via CLI. |
+| `databricks workspace ls\|import\|export\|delete\|mkdirs` | `cidp workspace ls\|import\|export\|delete\|mkdirs <project> ...` | Maps to Git-backed project branches; `import --commit` commits and pushes; `mkdirs` writes `.gitkeep`. **Gap:** no binary `.dbc` import in `workspace` (use `cidp api call projects_import_dbc`). |
+| `databricks catalogs list\|get\|create\|update\|delete` | `cidp catalogs list\|get\|create\|update\|delete` | Supports metastore catalogs (`--owner-group`) and workspace-isolated catalogs (`--in-workspace`). |
+| `databricks schemas list\|get\|create\|delete` | `cidp schemas list\|get\|create\|delete` | `delete --force` sends `confirm=<schema>` for non-empty schemas. |
+| `databricks tables list\|get\|delete` | `cidp tables list\|get\|create\|update\|delete` | `create` and `delete` run SQL (`CREATE TABLE` / `DROP TABLE`) as you; `update` updates classifications. |
+| `databricks jobs list\|get\|update\|run-now\|list-runs` | `cidp jobs list\|get\|update\|run\|runs\|retry\|deploy` | **Gap:** jobs are declarative in Git (`databricks.yml`/`project.yml`), so job creation and removal use `cidp bundle deploy` / `cidp bundle destroy` rather than imperative `jobs create`/`jobs delete`. |
+| `databricks grants get\|update` | `cidp grants list\|add\|remove` | Grants on `catalog`, `schema`, `table`, or `view`. |
+| `databricks sql` | `cidp sql` / `cidp statements submit\|get\|cancel\|result` | Async statement execution as you; Ctrl-C cancels. |
 
 ## Develop
 

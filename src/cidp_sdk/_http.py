@@ -177,6 +177,7 @@ class Http:
         except httpx.HTTPError as e:
             raise TransportError(f"{method} {API}{path}: the service did not answer ({type(e).__name__})",
                                  code="transport", request_id=rid) from None  # fmt: skip
+        log.debug("<- %s %s%s %s request_id=%s", method, API, path, r.status_code, rid)
         if r.status_code >= 400:
             raise _error(method, path, r, rid)
         return r

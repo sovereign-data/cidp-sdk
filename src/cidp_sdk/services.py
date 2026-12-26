@@ -42,11 +42,6 @@ WAIT_INTERVAL = 10.0  # seconds between reads of a run, whatever the change stre
 
 # Public operations the SDK leaves out on purpose, with the reason (the SDK tests hold this list to the contract).
 NOT_IN_SDK: dict[str, str] = {
-    "compute_profiles_list": "compute profiles admin list (P16): no SDK method yet (contract 409d25ed)",
-    "compute_profiles_start": "compute profiles admin start (P16): no SDK method yet (contract 409d25ed)",
-    "compute_profiles_stop": "compute profiles admin stop (P16): no SDK method yet (contract 409d25ed)",
-    "workspaces_compute_profiles_get": "workspace compute profiles (P16): no SDK method yet (contract 409d25ed)",
-    "workspaces_compute_profiles_update": "workspace compute profiles (P16): no SDK method yet (contract 409d25ed)",
     "me_account_get": "the UI's account page (sessions, run-as grants); no SDK method yet (contract b501b0b9)",
     "projects_import_dbc": "a .dbc archive upload; no SDK method yet (contract b501b0b9): cidp api sends it",
     "refreshed_tables_create": "refreshed tables (P6): no SDK method yet (contract ai-portal-data b501b0b9)",
@@ -658,6 +653,38 @@ class QueryEngines(_Service):
     def list(self) -> m.QueryEngines:
         """The engines a statement may name, the default and the row limits."""
         return self._http.get("/query-engines", m.QueryEngines)
+
+
+class ComputeProfiles(_Service):
+    @op("compute_profiles_list")
+    def list(self) -> m.ComputeProfilesOut:
+        """All compute profiles configured on the deployment (``data.admin``)."""
+        return self._http.get("/compute-profiles", m.ComputeProfilesOut)
+
+    @op("compute_profiles_start")
+    def start(self, name: str) -> m.ComputeProfileAdmin:
+        """Start a stopped compute profile."""
+        return self._http.send("POST", _p("compute-profiles", name, "start"), m.ComputeProfileAdmin)
+
+    @op("compute_profiles_stop")
+    def stop(self, name: str) -> m.ComputeProfileAdmin:
+        """Stop a running compute profile."""
+        return self._http.send("POST", _p("compute-profiles", name, "stop"), m.ComputeProfileAdmin)
+
+    @op("workspaces_compute_profiles_get")
+    def workspace(self, slug: str) -> m.WorkspaceComputeProfiles:
+        """Compute profiles bound to a workspace."""
+        return self._http.get(_p("workspaces", slug, "compute-profiles"), m.WorkspaceComputeProfiles)
+
+    @op("workspaces_compute_profiles_update")
+    def bind(self, slug: str, profiles: Sequence[str], default: str) -> m.WorkspaceComputeProfiles:
+        """Bind compute profiles to a workspace and choose its default."""
+        return self._http.send(
+            "PUT",
+            _p("workspaces", slug, "compute-profiles"),
+            m.WorkspaceComputeProfiles,
+            _body(m.ComputeProfilesBind, profiles=list(profiles), default=default),
+        )
 
 
 class QueryHistory(_Service):

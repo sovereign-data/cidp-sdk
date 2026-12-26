@@ -70,6 +70,7 @@ class CIDPClient:
         # sql
         self.statements = services.Statements(h)
         self.query_engines = services.QueryEngines(h)
+        self.compute_profiles = services.ComputeProfiles(h)
         self.query_history = services.QueryHistory(h)
         self.saved_queries = services.SavedQueries(h)
         # governance
