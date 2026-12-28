@@ -21,7 +21,7 @@ from collections.abc import Callable, Iterator, Mapping, Sequence
 from datetime import date, datetime
 from decimal import Decimal
 from typing import IO, Any, TypeVar
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 import pyarrow as pa
 from pydantic import BaseModel
@@ -42,6 +42,21 @@ WAIT_INTERVAL = 10.0  # seconds between reads of a run, whatever the change stre
 
 # Public operations the SDK leaves out on purpose, with the reason (the SDK tests hold this list to the contract).
 NOT_IN_SDK: dict[str, str] = {
+    "databricks_coverage_list": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "dbt_packages_approve": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "dbt_packages_list": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "governance_column_tag_history": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "governance_explain": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "governance_external_policy_move": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "governance_external_policy_preview": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "governance_grants_list": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "ingest_uploads_from_project": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "jobs_one_off_run": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "lineage_job_sql": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "projects_actions_estimate": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "projects_runs_dbt_graph_get": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "tables_summary": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
+    "volumes_credentials_create": "no dedicated SDK method yet (contract 3d594738), available through cidp api",
     "me_account_get": "the UI's account page (sessions, run-as grants); no SDK method yet (contract b501b0b9)",
     "projects_import_dbc": "a .dbc archive upload; no SDK method yet (contract b501b0b9): cidp api sends it",
     "refreshed_tables_create": "refreshed tables (P6): no SDK method yet (contract ai-portal-data b501b0b9)",
@@ -703,6 +718,169 @@ class QueryHistory(_Service):
         self._http.call("DELETE", _p("workspaces", slug, "query-history", history_id))
 
 
+def _version(version: int) -> dict[str, str]:
+    """The parent resource owns the version, including changes to its children."""
+    return {"If-Match": f'"{version}"'}
+
+
+class Spaces(_Service):
+    """Data agent spaces and their trusted saved queries."""
+
+    @op("spaces_list")
+    def list(self, slug: str, *, limit: int | None = None) -> Iterator[m.SpaceSummary]:
+        return self._http.pages(_p("workspaces", slug, "spaces"), m.SpaceSummary.model_validate, limit=limit)
+
+    @op("spaces_get")
+    def get(self, slug: str, space_id: str) -> m.SpaceOut:
+        return self._http.get(_p("workspaces", slug, "spaces", space_id), m.SpaceOut)
+
+    @op("spaces_create")
+    def create(self, slug: str, space: Mapping[str, Any] | m.SpaceIn) -> m.SpaceOut:
+        return self._http.send("POST", _p("workspaces", slug, "spaces"), m.SpaceOut, _body(m.SpaceIn, space))
+
+    @op("spaces_import")
+    def import_space(self, slug: str, space: Mapping[str, Any] | m.SpaceImport) -> m.SpaceImported:
+        return self._http.send(
+            "POST", _p("workspaces", slug, "spaces", "import"), m.SpaceImported, _body(m.SpaceImport, space)
+        )
+
+    @op("spaces_update")
+    def update(self, slug: str, space_id: str, changes: Mapping[str, Any] | m.SpaceUpdate, *, version: int) -> m.SpaceOut:
+        """Replace only the supplied fields. Hidden items stay unless remove_hidden is set."""
+        path = _p("workspaces", slug, "spaces", space_id)
+        return self._http.send("PATCH", path, m.SpaceOut, _body(m.SpaceUpdate, changes), headers=_version(version))
+
+    @op("spaces_delete")
+    def delete(self, slug: str, space_id: str, *, version: int) -> None:
+        self._http.call("DELETE", _p("workspaces", slug, "spaces", space_id), headers=_version(version))
+
+    @op("spaces_run_trusted")
+    def run_trusted(
+        self, slug: str, space_id: str, saved_query_id: str, *, values: Mapping[str, Any] | None = None
+    ) -> m.TrustedResult:
+        """Run a trusted query as the caller, using its defaults for omitted values."""
+        path = _p("workspaces", slug, "spaces", space_id, "queries", saved_query_id, "run")
+        return self._http.send("POST", path, m.TrustedResult, _body(m.TrustedRun, values=values))
+
+
+class Charts(_Service):
+    """Charts belong to a saved query. Pass the query's version for every edit."""
+
+    @op("saved_query_charts_list")
+    def list(self, slug: str, saved_query_id: str, *, limit: int | None = None) -> Iterator[m.SavedChartOut]:
+        path = _p("workspaces", slug, "saved-queries", saved_query_id, "charts")
+        return self._http.pages(path, m.SavedChartOut.model_validate, limit=limit)
+
+    @op("saved_query_charts_create")
+    def create(
+        self, slug: str, saved_query_id: str, name: str, spec: Mapping[str, Any] | m.ChartSpec, *, version: int
+    ) -> m.SavedChartOut:
+        path = _p("workspaces", slug, "saved-queries", saved_query_id, "charts")
+        body = _body(m.SavedChartIn, name=name, spec=spec)
+        return self._http.send("POST", path, m.SavedChartOut, body, headers=_version(version))
+
+    @op("saved_query_charts_update")
+    def update(
+        self,
+        slug: str,
+        saved_query_id: str,
+        chart_id: str,
+        *,
+        version: int,
+        name: str | None = None,
+        spec: Mapping[str, Any] | m.ChartSpec | None = None,
+        position: int | None = None,
+    ) -> m.SavedChartOut:
+        path = _p("workspaces", slug, "saved-queries", saved_query_id, "charts", chart_id)
+        body = _body(m.SavedChartUpdate, name=name, spec=spec, position=position)
+        return self._http.send("PATCH", path, m.SavedChartOut, body, headers=_version(version))
+
+    @op("saved_query_charts_delete")
+    def delete(self, slug: str, saved_query_id: str, chart_id: str, *, version: int) -> None:
+        path = _p("workspaces", slug, "saved-queries", saved_query_id, "charts", chart_id)
+        self._http.call("DELETE", path, headers=_version(version))
+
+
+class Dashboards(_Service):
+    """A dashboard's version covers its pages, filters and widgets."""
+
+    @op("dashboards_list")
+    def list(self, slug: str, *, limit: int | None = None) -> Iterator[m.DashboardOut]:
+        return self._http.pages(_p("workspaces", slug, "dashboards"), m.DashboardOut.model_validate, limit=limit)
+
+    @op("dashboards_get")
+    def get(self, slug: str, dashboard_id: str) -> m.DashboardOut:
+        return self._http.get(_p("workspaces", slug, "dashboards", dashboard_id), m.DashboardOut)
+
+    @op("dashboards_create")
+    def create(
+        self,
+        slug: str,
+        name: str,
+        *,
+        description: str = "",
+        shared: bool = False,
+        pages: Sequence[Mapping[str, Any] | m.PageIn] | None = None,
+        filters: Sequence[Mapping[str, Any] | m.Definition] | None = None,
+    ) -> m.DashboardOut:
+        body = _body(m.DashboardIn, name=name, description=description, shared=shared, pages=pages, filters=filters)
+        return self._http.send("POST", _p("workspaces", slug, "dashboards"), m.DashboardOut, body)
+
+    @op("dashboards_import")
+    def import_dashboard(self, slug: str, dashboard: Mapping[str, Any] | m.DashboardImport) -> m.DashboardImported:
+        return self._http.send(
+            "POST",
+            _p("workspaces", slug, "dashboards", "import"),
+            m.DashboardImported,
+            _body(m.DashboardImport, dashboard),
+        )
+
+    @op("dashboards_update")
+    def update(
+        self, slug: str, dashboard_id: str, changes: Mapping[str, Any] | m.DashboardUpdate, *, version: int
+    ) -> m.DashboardOut:
+        path = _p("workspaces", slug, "dashboards", dashboard_id)
+        return self._http.send(
+            "PATCH", path, m.DashboardOut, _body(m.DashboardUpdate, changes), headers=_version(version)
+        )
+
+    @op("dashboards_delete")
+    def delete(self, slug: str, dashboard_id: str, *, version: int) -> None:
+        self._http.call("DELETE", _p("workspaces", slug, "dashboards", dashboard_id), headers=_version(version))
+
+    @op("dashboard_widgets_list")
+    def list_widgets(self, slug: str, dashboard_id: str, *, limit: int | None = None) -> Iterator[m.WidgetOut]:
+        path = _p("workspaces", slug, "dashboards", dashboard_id, "widgets")
+        return self._http.pages(path, m.WidgetOut.model_validate, limit=limit)
+
+    @op("dashboard_widgets_create")
+    def create_widget(
+        self, slug: str, dashboard_id: str, widget: Mapping[str, Any] | m.WidgetIn, *, version: int
+    ) -> m.WidgetOut:
+        path = _p("workspaces", slug, "dashboards", dashboard_id, "widgets")
+        return self._http.send("POST", path, m.WidgetOut, _body(m.WidgetIn, widget), headers=_version(version))
+
+    @op("dashboard_widgets_update")
+    def update_widget(
+        self, slug: str, dashboard_id: str, widget_id: str, changes: Mapping[str, Any] | m.WidgetUpdate, *, version: int
+    ) -> m.WidgetOut:
+        path = _p("workspaces", slug, "dashboards", dashboard_id, "widgets", widget_id)
+        return self._http.send("PATCH", path, m.WidgetOut, _body(m.WidgetUpdate, changes), headers=_version(version))
+
+    @op("dashboard_widgets_delete")
+    def delete_widget(self, slug: str, dashboard_id: str, widget_id: str, *, version: int) -> None:
+        path = _p("workspaces", slug, "dashboards", dashboard_id, "widgets", widget_id)
+        self._http.call("DELETE", path, headers=_version(version))
+
+    @op("dashboard_widget_run")
+    def run_widget(
+        self, slug: str, dashboard_id: str, widget_id: str, *, values: Mapping[str, Any] | None = None
+    ) -> m.DashboardWidgetResult:
+        """Run as the caller with filter values for this request only."""
+        path = _p("workspaces", slug, "dashboards", dashboard_id, "widgets", widget_id, "run")
+        return self._http.send("POST", path, m.DashboardWidgetResult, _body(m.WidgetRun, values=values))
+
+
 class SavedQueries(_Service):
     @op("saved_queries_list")
     def list(self, slug: str, *, limit: int | None = None) -> Iterator[m.SavedQueryOut]:
@@ -1003,6 +1181,31 @@ class Projects(_Service):
     @op("projects_get")
     def get(self, slug: str, project: str) -> m.ProjectDetail:
         return self._http.get(self._path(slug, project), m.ProjectDetail)
+
+    @op("projects_update")
+    def update(
+        self,
+        slug: str,
+        project: str,
+        *,
+        name: str | None = None,
+        description: str | None = None,
+        git_url: str | None = None,
+        default_branch: str | None = None,
+    ) -> m.ProjectUpdated:
+        """Edit only the supplied settings. An empty git_url disconnects the remote, keeping local commits.
+        Changing default_branch deploys jobs from that branch.
+        """
+        if git_url:
+            # The service treats whitespace as a removal. Require an explicit empty string for that.
+            try:
+                remote = urlsplit(git_url.strip())
+            except ValueError:
+                raise _bad("Invalid Git remote URL") from None
+            if remote.scheme not in {"https", "http"} or not remote.hostname or remote.username is not None:
+                raise _bad("Give a Git remote URL without credentials or an empty string to disconnect")
+        body = _body(m.ProjectUpdate, name=name, description=description, git_url=git_url, default_branch=default_branch)
+        return self._http.send("PATCH", self._path(slug, project), m.ProjectUpdated, body)
 
     @op("projects_delete")
     def delete(self, slug: str, project: str, *, confirm: str) -> None:

@@ -36,6 +36,10 @@ ALL = {**OPERATIONS, **INTERNAL_OPERATIONS}
 
 # Arguments a stand-in string cannot fill: bodies passed whole, and lists of grants or changes.
 WHOLE = {
+    "spec": {"kind": "bar", "x": "day", "series": ["count"]},
+    "space": {"name": "Daily"},
+    "dashboard": {"name": "Daily", "pages": [{"name": "Overview"}]},
+    "widget": {"kind": "text", "page_id": "p", "text": "Daily"},
     "term": {"name": "t", "version": 1},
     "destination": {"name": "d", "kind": "webhook", "url": "https://hooks.example.org/x"},
     "changes": [{"principal": "SG-A", "add": ["SELECT"]}],
@@ -55,6 +59,8 @@ def methods() -> Iterator[tuple[str, str, Callable[..., Any]]]:
 
 
 def stand_in(name: str, annotation: str) -> Any:
+    if name == "changes" and "Update" in annotation:
+        return {"title": "Daily"} if "WidgetUpdate" in annotation else {"name": "Daily"}
     if name == "ids" and "int" in annotation:
         return [1]
     if name == "changes" and "GovernanceChange" in annotation:
@@ -441,3 +447,12 @@ def test_ai6_jobs_ledger_summary_and_retry() -> None:
     assert sent[1].method == "POST"
     assert sent[1].url.path.endswith(f"/jobs/nightly/tasks/load/ledger/{LEDGER_ITEM['id']}/retry")
     assert retried.state == "pending" and retried.attempts == 0
+
+
+@pytest.mark.parametrize("url", ["   ", "https://[", "https://user:example@git.example.org/team/project.git"])
+def test_project_update_rejects_bad_remotes_before_sending(url):
+    sent, service = _sent_through()
+    with pytest.raises(InvalidParameter) as err:
+        service("Projects").update("sales", "etl", git_url=url)
+    assert url not in str(err.value)
+    assert not sent

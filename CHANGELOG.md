@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Updated the contract from ai-portal-data `3d594738` on 28 Dec 2026. Added `client.charts` (VPFDATA-808),
+  `client.dashboards` (VPFDATA-810) and `client.spaces` (VPFDATA-632). Edits take the parent version.
+  HTTP 412 now raises `PreconditionFailed`, a subclass of `CIDPError`.
+- `client.projects.update` and `cidp projects update` change a project's name, description, Git remote and
+  default branch (VPFDATA-1373). Use `git_url=""` in Python or `--remove-remote` on the command line to
+  disconnect the remote and keep local commits.
+
 - Contract refreshed from ai-portal-data 409d25ed (20 Dec 2026): adds views interop fields (`representations`,
   `readable_by`, VPFDATA-804), table maintenance & refreshed-table fields (P19, VPFDATA-778), and compute profiles
   (P16, VPFDATA-814; the five `compute_profiles_*` / `workspaces_compute_profiles_*` operations are listed in

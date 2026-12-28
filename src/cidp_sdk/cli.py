@@ -900,6 +900,36 @@ def projects_create(
     _run(ctx, work)
 
 
+@projects_app.command("update")
+def projects_update(
+    ctx: typer.Context,
+    project: str,
+    name: Annotated[str | None, typer.Option()] = None,
+    description: Annotated[str | None, typer.Option()] = None,
+    git_url: Annotated[str | None, typer.Option(help="HTTPS remote without credentials")] = None,
+    remove_remote: Annotated[bool, typer.Option("--remove-remote", help="Disconnect Git and keep local commits")] = False,
+    default_branch: Annotated[str | None, typer.Option(help="Deploy jobs from this branch")] = None,
+) -> None:
+    """Change only the supplied project settings."""
+    if git_url is not None and (remove_remote or not git_url.strip()):
+        raise typer.BadParameter("Choose a non-empty --git-url or --remove-remote")
+    if not remove_remote and all(v is None for v in (name, description, git_url, default_branch)):
+        raise typer.BadParameter("Give at least one setting to change")
+
+    def work(client: CIDPClient, state: State) -> None:
+        updated = client.projects.update(
+            client.workspace().slug,
+            project,
+            name=name,
+            description=description,
+            git_url="" if remove_remote else git_url,
+            default_branch=default_branch,
+        )
+        emit_one(state, _plain(updated))
+
+    _run(ctx, work)
+
+
 @projects_app.command("delete")
 def projects_delete(ctx: typer.Context, project: str, yes: YesOpt = False) -> None:
     """Delete a project and its files (asks first, or --yes)."""
