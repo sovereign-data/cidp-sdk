@@ -66,6 +66,10 @@ class Conflict(CIDPError):
     """409: it exists already, or its state does not allow this."""
 
 
+class PreconditionFailed(CIDPError):
+    """412: the resource has changed since the version supplied by the caller."""
+
+
 class TooManyRequests(CIDPError):
     """429: a limit was reached; ``retry_after`` is the service's hint in seconds, when it gave one."""
 
@@ -122,6 +126,7 @@ BY_STATUS: dict[int, type[CIDPError]] = {
     403: PermissionDenied,
     404: NotFound,
     409: Conflict,
+    412: PreconditionFailed,
     422: InvalidParameter,
     429: TooManyRequests,
     503: Unavailable,

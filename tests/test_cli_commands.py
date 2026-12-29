@@ -98,6 +98,8 @@ class Deployment:
                 return httpx.Response(201, json=PROJECT)
             case ("GET", p) if p == P:
                 return httpx.Response(200, json=PROJECT)
+            case ("PATCH", p) if p == P:
+                return httpx.Response(200, json={**PROJECT, **json.loads(request.content)})
             case ("DELETE", p) if p == P:
                 return httpx.Response(204)
             case ("POST", p) if p == f"{P}/actions/dbt.build":
@@ -179,6 +181,22 @@ def deployment(monkeypatch) -> Deployment:
 
 def cidp(*args: str, input: str | None = None):  # noqa: A002 - click's name
     return CliRunner().invoke(cli.app, list(args), input=input)
+
+
+def test_update_project_settings(deployment):
+    result = cidp("-o", "json", "projects", "update", "etl", "--default-branch", "release", "--description", "")
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout)[0]["default_branch"] == "release"
+    assert json.loads(deployment.bodies[-1]) == {"default_branch": "release", "description": ""}
+    result = cidp("projects", "update", "etl", "--remove-remote")
+    assert result.exit_code == 0, result.output
+    assert json.loads(deployment.bodies[-1]) == {"git_url": ""}
+
+
+@pytest.mark.parametrize("args", [[], ["--git-url", ""], ["--git-url", "https://git.example.org/a", "--remove-remote"]])
+def test_invalid_project_update_never_writes(deployment, args):
+    assert cidp("projects", "update", "etl", *args).exit_code == 2
+    assert not deployment.made("PATCH", P)
 
 
 def test_cc3_projects(deployment):

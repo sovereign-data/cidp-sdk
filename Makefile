@@ -31,3 +31,8 @@ sdk-models-check: ## Fail when _models.py or _operations.py is stale
 
 build: ## Build the sdist and wheel into dist/
 	$(UV) build
+
+.PHONY: service-workflows
+service-workflows: ## Run the SDK against the data service's v1 application and test fixtures
+	cd "$(SERVICE_REPO)" && env -u PORTAL_DATA_TEST_DATABASE_URL -u PORTAL_TEST_DATABASE_URL PYTHONPATH="$(CURDIR)/src:." PORTAL_DATA_TEST_REQUIRE_DB=1 \
+	    .venv/bin/python -m pytest -q -p tests.conftest "$(CURDIR)/scripts/service_workflows.py"

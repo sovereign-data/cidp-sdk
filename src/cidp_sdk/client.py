@@ -73,6 +73,11 @@ class CIDPClient:
         self.compute_profiles = services.ComputeProfiles(h)
         self.query_history = services.QueryHistory(h)
         self.saved_queries = services.SavedQueries(h)
+        self.spaces = services.Spaces(h)
+        self.charts = services.Charts(h)
+        self.alerts = services.Alerts(h)
+        self.environments = services.ProjectEnvironments(h)
+        self.dashboards = services.Dashboards(h)
         # governance
         self.permissions = services.Permissions(h)
         self.governance = services.Governance(h)  # internal: masks, row filters, governed tags

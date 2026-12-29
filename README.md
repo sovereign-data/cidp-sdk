@@ -88,6 +88,56 @@ with CIDPClient("dev") as client:
   `NotFound`, `Conflict`, `TooManyRequests` (with `retry_after`), `Unavailable`, `StatementFailed` and `WaitTimeout`,
   all subclasses of `CIDPError`.
 
+### Saved charts, dashboards and Data agent spaces
+
+Use a saved query that returns `day` and `orders`. This example creates a private dashboard and runs its widget
+as the signed-in person. Sharing a dashboard does not grant access to its queries.
+
+```python
+query = client.saved_queries.get("sales", query_id)
+chart = client.charts.create(
+    "sales", query.id, "Orders", {"kind": "bar", "x": "day", "series": ["orders"]}, version=query.version
+)
+board = client.dashboards.create("sales", "Daily orders")
+widget = client.dashboards.create_widget(
+    "sales", board.id,
+    {"page_id": board.pages[0].id, "kind": "chart", "saved_query_id": query.id, "chart_id": chart.id},
+    version=board.version,
+)
+result = client.dashboards.run_widget("sales", board.id, widget.id)
+```
+
+Chart edits change the saved query's version. Widget edits change the dashboard's version. Read the parent
+again before the next edit. If another person has changed it, `PreconditionFailed` (HTTP 412) lets you review
+their changes before trying again. Space edits use the same rule with the space's own version.
+
+Use `client.dashboards.import_dashboard("sales", payload)` for the portal import format. Inspect `unmapped` for
+widgets rendered as tables. Use `client.spaces.list("sales")` to discover spaces and
+`client.spaces.run_trusted("sales", space_id, query_id, values={"region": "eu"})` to run a trusted query as yourself.
+
+### SQL alerts and project packages
+
+An alert runs a saved query on a schedule as its owner and compares one value with a threshold.
+
+```python
+alert = client.alerts.create("sales", {
+    "name": "Late orders", "saved_query_id": query.id, "column": "orders", "op": ">", "threshold": 10,
+    "schedule": {"cron": "0 7 * * *", "timezone": "Europe/Amsterdam"}, "destinations": ["owner"],
+})
+print(client.alerts.evaluate("sales", alert.id).state)
+```
+
+`client.environments` works on a project's Python packages (preview). It saves what a notebook session installed
+with `%pip install`, then locks and builds:
+
+```python
+for session in client.environments.list("sales", "etl", "main").sessions or []:
+    client.environments.save_session("sales", "etl", "main", session.kernel_id)
+env = client.environments.list("sales", "etl", "main").items[0]
+client.environments.lock("sales", "etl", "main", base_sha=env.lock_sha)
+client.environments.build("sales", "etl", "main")
+```
+
 ## Governance
 
 Column masks, row filters, governed tags and their policies, and grants and owners in one batch with a dry run. These
@@ -172,7 +222,11 @@ cidp fs ls dbfs:/Volumes/sales/landing/raw
 cidp fs cp local.csv dbfs:/Volumes/sales/landing/raw/in/local.csv --overwrite
 cidp fs rm dbfs:/Volumes/sales/landing/raw/in/local.csv --yes
 cidp fs mkdir dbfs:/Volumes/sales/landing/raw/archive
-cidp projects list|get|create|delete
+cidp projects list|get|create|update|delete
+cidp projects update etl --name "Daily orders" --description "Orders by day"
+cidp projects update etl --default-branch release  # deploy jobs from this branch
+cidp projects update etl --git-url https://git.example.org/team/etl.git  # use a personal Git credential
+cidp projects update etl --remove-remote           # keep commits in the service
 cidp workspace ls etl                    # also import, export, delete, mkdirs on project files
 cidp runs start etl dbt.build --path dbt_project.yml --wait   # also list, get, cancel
 cidp runs logs etl <run-id> --follow     # stdout lines to stdout, stderr lines to stderr
@@ -240,6 +294,7 @@ cidp events --since <id>                 # your changes as they commit, until Ct
 ```sh
 make install          # uv sync --all-extras: a .venv with every extra, pytest and ruff
 make test             # pytest
+make service-workflows  # optional, requires Docker and the data service dev environment
 make lint             # ruff check + ruff format --check
 make build            # sdist and wheel in dist/
 ```
@@ -253,6 +308,9 @@ make build            # sdist and wheel in dist/
   they are stale.
 - `tests/test_services.py` fails when a public operation has no method and is not in `NOT_IN_SDK`, when a method
   sends another method or path than its operation, or when `_operations.py` is stale.
+- `make service-workflows SERVICE_REPO=../ai-portal-data` runs this SDK against the v1 application with a
+  temporary PostgreSQL database, local Git repositories and a simulated query engine. It checks project history,
+  dashboard access and trusted queries. Use a checkout matching the contract.
 - The contract test that runs the SDK against the real v1 app (`tests/test_sdk_dbx_migrator_contract.py`, dbx-migrator's
   team) needs the
   data service and its Postgres fixtures, so it stays in ai-portal-data.

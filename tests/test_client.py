@@ -18,7 +18,15 @@ import httpx
 import pyarrow as pa
 import pytest
 
-from cidp_sdk import CIDPClient, Conflict, NotFound, PermissionDenied, StatementFailed, TooManyRequests
+from cidp_sdk import (
+    CIDPClient,
+    Conflict,
+    NotFound,
+    PermissionDenied,
+    PreconditionFailed,
+    StatementFailed,
+    TooManyRequests,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = json.loads((ROOT / "contract" / "openapi-v1.json").read_text())
@@ -216,3 +224,152 @@ def test_ac5_catalogs_are_created_and_dropped_as_in_a_metastore():
         ("catalogs_delete", {}),
     ]  # fmt: skip
     client.close()
+
+
+NOW = "2026-12-28T08:00:00Z"
+SPEC = {"kind": "bar", "x": "day", "series": ["orders"]}
+SUMMARY = dict(
+    id="d", name="Daily", description="", owner="sam", shared=False, mine=True, version=7, created_at=NOW, updated_at=NOW
+)
+RESULT = dict(
+    columns=[{"name": "orders", "type": "integer"}],
+    rows=[[3]],
+    row_count=1,
+    truncated=False,
+    row_cap=500,
+    elapsed_ms=12,
+    engine="sqe",
+)
+
+
+def sql_client(handler):
+    def dispatch(request):
+        if request.url.path.endswith("/config"):
+            return V1()(request)
+        return handler(request)
+
+    return CIDPClient(host=HOST, token=TOKEN, env={}, transport=httpx.MockTransport(dispatch))
+
+
+def test_chart_belongs_to_version_of_saved_query():
+    def handle(request):
+        assert request.headers["if-match"] == '"6"'
+        assert request.url.path.endswith("/saved-queries/q/charts")
+        body = json.loads(request.content)
+        assert body == {"name": "Orders", "spec": SPEC}
+        return httpx.Response(201, json=dict(body, id="c", position=0, created_at=NOW, updated_at=NOW))
+
+    with sql_client(handle) as api:
+        chart = api.charts.create("sales", "q", "Orders", SPEC, version=6)
+        assert chart.spec.series == ["orders"]
+
+
+def test_stale_widget_edit_is_never_replayed():
+    requests = []
+
+    def handle(request):
+        requests.append(request)
+        return httpx.Response(412, json={"code": "stale_version", "details": {"current": 8}})
+
+    with sql_client(handle) as api, pytest.raises(PreconditionFailed) as err:
+        api.dashboards.update_widget("sales", "d", "w", {"x": 0}, version=7)
+    assert err.value.details == {"current": 8}
+    assert len(requests) == 1
+    assert requests[0].headers["if-match"] == '"7"'
+    assert json.loads(requests[0].content) == {"x": 0}
+
+
+def test_dashboard_import_keeps_mapping_and_unmapped_widgets():
+    def handle(request):
+        assert json.loads(request.content)["pages"] == [{"name": "Orders"}]
+        dashboard = dict(SUMMARY, pages=[{"id": "p", "name": "Orders"}], filters=[])
+        return httpx.Response(
+            201,
+            json=dict(
+                dashboard=dashboard,
+                saved_query_ids=["q"],
+                unmapped=[dict(widget_id="w", title="Map", kind="map", reason="unknown_kind")],
+            ),
+        )
+
+    with sql_client(handle) as api:
+        imported = api.dashboards.import_dashboard("sales", {"name": "Daily", "pages": [{"name": "Orders"}]})
+        assert imported.dashboard.pages[0].id == "p"
+        assert imported.saved_query_ids == ["q"]
+        assert imported.unmapped[0].reason == "unknown_kind"
+
+
+def test_runs_use_caller_and_do_not_reuse_previous_filters_or_rows():
+    calls = []
+
+    def handle(request):
+        assert request.headers["authorization"] == f"Bearer {TOKEN}"
+        calls.append(json.loads(request.content))
+        if "/spaces/" in request.url.path:
+            query = dict(id="q", name="Orders", description="", sql="select 3 as orders", shared=True)
+            return httpx.Response(200, json=dict(RESULT, query=query, query_version=4))
+        return httpx.Response(200, json=dict(RESULT, chart=SPEC, rows=[[len(calls)]]))
+
+    with sql_client(handle) as api:
+        assert api.dashboards.run_widget("sales", "d", "w", values={"region": ["eu"]}).rows == [[1]]
+        assert api.dashboards.run_widget("sales", "d", "w").rows == [[2]]
+        trusted = api.spaces.run_trusted("sales", "s", "q", values={"active": False})
+        assert trusted.query.id == "q" and trusted.query_version == 4
+    assert calls == [{"values": {"region": ["eu"]}}, {}, {"values": {"active": False}}]
+
+
+def test_space_update_preserves_hidden_items_by_default():
+    def handle(request):
+        assert request.headers["if-match"] == '"7"'
+        assert json.loads(request.content) == {"trusted_queries": [], "remove_hidden": False}
+        return httpx.Response(
+            200,
+            json=dict(
+                SUMMARY,
+                instructions="",
+                tables=[],
+                hidden_tables=0,
+                glossary_terms=[],
+                hidden_terms=0,
+                sample_questions=[],
+                trusted_queries=[],
+                hidden_queries=1,
+            ),
+        )
+
+    with sql_client(handle) as api:
+        assert api.spaces.update("sales", "d", {"trusted_queries": []}, version=7).hidden_queries == 1
+
+
+def test_alert_pause_sends_only_the_pause_and_the_version_read():
+    requests = []
+
+    def handle(request):
+        requests.append(request)
+        return httpx.Response(412, json={"code": "stale_version", "details": {"current": 4}})
+
+    with sql_client(handle) as api, pytest.raises(PreconditionFailed):
+        api.alerts.update("sales", "a", {"paused": True}, version=3)
+    assert [r.headers["if-match"] for r in requests] == ['"3"']
+    assert json.loads(requests[0].content) == {"paused": True}
+
+
+def test_session_packages_are_saved_to_requirements():
+    def handle(request):
+        if request.method == "GET":
+            assert request.url.params["branch"] == "main"
+            session = dict(kernel_id="k", notebook="a.ipynb", packages=["humanize"])
+            return httpx.Response(200, json=dict(items=[], sessions=[session], lock_enabled=True, build_enabled=True))
+        assert request.url.path.endswith("/projects/etl/environments/requirements")
+        assert json.loads(request.content) == {"branch": "main", "kernel_id": "k"}
+        return httpx.Response(
+            200,
+            json=dict(
+                path="requirements.txt", branch="main", sha="s", state="saved", binary=False, large=False,
+                content="humanize\n", kinds=[], editor="text", updated_by="sam", updated_at=NOW,
+            ),
+        )  # fmt: skip
+
+    with sql_client(handle) as api:
+        session = api.environments.list("sales", "etl", "main").sessions[0]
+        assert api.environments.save_session("sales", "etl", "main", session.kernel_id).content == "humanize\n"

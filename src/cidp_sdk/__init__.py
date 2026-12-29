@@ -19,6 +19,7 @@ from cidp_sdk.errors import (  # noqa: E402
     NotFound,
     OutcomeUnknown,
     PermissionDenied,
+    PreconditionFailed,
     PreviewWarning,
     StatementFailed,
     TooManyRequests,
@@ -33,7 +34,7 @@ from cidp_sdk.spark import SparkTokenInterceptor  # noqa: E402
 
 __all__ = [
     "ConfigError", "Conflict", "DeviceLogin", "DevicePrompt", "InvalidParameter", "NotFound", "PermissionDenied",
-    "CIDPClient", "CIDPError", "InternalWarning", "OutcomeUnknown", "PreviewWarning",
+    "CIDPClient", "CIDPError", "InternalWarning", "OutcomeUnknown", "PreconditionFailed", "PreviewWarning",
     "Result", "Session", "SparkTokenInterceptor", "StatementFailed", "TooManyRequests", "TransportError",
     "Unauthenticated", "Unavailable", "UpstreamTokenExchange", "WaitTimeout", "__version__", "raise_for_outcome",
 ]  # fmt: skip
