@@ -7,10 +7,17 @@ first use (``PreviewWarning``). ``internal`` operations, the data UI's own, are 
 without notice.
 """
 
-# contract sha256: dc6dc71e320965a7a6767908d6a1da82aea0276e4628e639ecad82bf889b0de5
+# contract sha256: 80d4cb2ad7c4d814bd5f8412881db8ff486945ce95647bc0eee4fccbbd9dbcf1
 # ruff: noqa: E501
 
 OPERATIONS: dict[str, tuple[str, str, str, str]] = {
+    'alert_evaluations_create': ('POST', '/workspaces/{workspace}/alerts/{alert_id}/evaluations', 'stable', 'sql'),
+    'alert_evaluations_list': ('GET', '/workspaces/{workspace}/alerts/{alert_id}/evaluations', 'stable', 'sql'),
+    'alerts_create': ('POST', '/workspaces/{workspace}/alerts', 'stable', 'sql'),
+    'alerts_delete': ('DELETE', '/workspaces/{workspace}/alerts/{alert_id}', 'stable', 'sql'),
+    'alerts_get': ('GET', '/workspaces/{workspace}/alerts/{alert_id}', 'stable', 'sql'),
+    'alerts_list': ('GET', '/workspaces/{workspace}/alerts', 'stable', 'sql'),
+    'alerts_update': ('PATCH', '/workspaces/{workspace}/alerts/{alert_id}', 'stable', 'sql'),
     'audit_alerts_list': ('GET', '/audit/alerts', 'preview', 'audit'),
     'audit_alerts_status_update': ('PUT', '/audit/alerts/{alert_id}/status', 'preview', 'audit'),
     'audit_chain_get': ('GET', '/audit/chain', 'preview', 'audit'),
@@ -157,6 +164,15 @@ OPERATIONS: dict[str, tuple[str, str, str, str]] = {
     'projects_create': ('POST', '/workspaces/{workspace}/projects', 'stable', 'projects'),
     'projects_delete': ('DELETE', '/workspaces/{workspace}/projects/{project}', 'stable', 'projects'),
     'projects_diff_get': ('GET', '/workspaces/{workspace}/projects/{project}/diff', 'stable', 'projects'),
+    'projects_environment_build': ('POST', '/workspaces/{workspace}/projects/{project}/environments/build', 'preview', 'projects'),
+    'projects_environment_exceptions_create': ('POST', '/workspaces/{workspace}/projects/{project}/environments/exceptions', 'preview', 'projects'),
+    'projects_environment_exceptions_delete': ('DELETE', '/workspaces/{workspace}/projects/{project}/environments/exceptions/{exception_id}', 'preview', 'projects'),
+    'projects_environment_exceptions_list': ('GET', '/workspaces/{workspace}/projects/{project}/environments/exceptions', 'preview', 'projects'),
+    'projects_environment_findings_list': ('GET', '/workspaces/{workspace}/projects/{project}/environments/findings', 'preview', 'projects'),
+    'projects_environment_lock': ('POST', '/workspaces/{workspace}/projects/{project}/environments/lock', 'preview', 'projects'),
+    'projects_environment_requirements_save': ('POST', '/workspaces/{workspace}/projects/{project}/environments/requirements', 'preview', 'projects'),
+    'projects_environments_list': ('GET', '/workspaces/{workspace}/projects/{project}/environments', 'preview', 'projects'),
+    'projects_environments_log_get': ('GET', '/workspaces/{workspace}/projects/{project}/environments/log', 'preview', 'projects'),
     'projects_file_delete': ('DELETE', '/workspaces/{workspace}/projects/{project}/file', 'stable', 'projects'),
     'projects_file_get': ('GET', '/workspaces/{workspace}/projects/{project}/file', 'stable', 'projects'),
     'projects_file_put': ('PUT', '/workspaces/{workspace}/projects/{project}/file', 'stable', 'projects'),

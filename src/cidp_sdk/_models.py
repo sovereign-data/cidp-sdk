@@ -4,7 +4,7 @@ Do not edit: `make sdk-models` writes this file (scripts/sdk_models.py). Unknown
 accepts values added within v1, so a newer service does not break this SDK.
 """
 
-# contract sha256: dc6dc71e320965a7a6767908d6a1da82aea0276e4628e639ecad82bf889b0de5
+# contract sha256: 80d4cb2ad7c4d814bd5f8412881db8ff486945ce95647bc0eee4fccbbd9dbcf1
 # ruff: noqa: E501
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-__all__ = ['AccessExplainOut', 'AccountIdp', 'AccountOut', 'AccountSession', 'AccountSessionOut', 'AlertOut', 'AlertStatus', 'Alerts', 'AssignedTagOut', 'AuditEvents', 'AuditIngestOut', 'BundleEntryOut', 'BundleGrantIn', 'BundleTargetOut', 'BundleVolumeIn', 'CatalogBindingInfo', 'CatalogBindingList', 'CatalogBindingUpdate', 'CatalogCreate', 'CatalogGrantsOut', 'CatalogInfo', 'CatalogList', 'CatalogScope', 'CatalogUpdate', 'ChangeIn', 'ChartSpec', 'CheckOut', 'ClassificationSuggestionOut', 'ClassificationSuggestions', 'ClassificationUpdate', 'ColumnInfo', 'ColumnQualityOut', 'ColumnRef', 'ColumnSchema', 'ColumnStatsOut', 'ColumnTagEvent', 'ColumnTagHistory', 'ComputeProfileAdmin', 'ComputeProfileInfo', 'ComputeProfilesBind', 'ComputeProfilesOut', 'ConfigComputeProfile', 'ConfigInfo', 'ConflictingMaskOut', 'ContractListItem', 'ContractOut', 'ContractPut', 'ContractStatusOut', 'CoverageEntry', 'DashboardImport', 'DashboardImported', 'DashboardIn', 'DashboardList', 'DashboardOut', 'DashboardUpdate', 'DashboardWidgetList', 'DashboardWidgetResult', 'DatabricksCoverage', 'DbcNotebookOut', 'DbtImportOut', 'DbtPackageVersionOut', 'DbtPackageVersions', 'DeadLetterOut', 'DeadLetters', 'Definition', 'Deliveries', 'DeliveryOut', 'DeploymentIn', 'DeploymentOut', 'DeploymentValidateIn', 'DeploymentValidateOut', 'DestinationOut', 'DestinationWrite', 'DestroyOut', 'DetectionRunOut', 'DigestOut', 'DigestWorkspace', 'DriftOut', 'ErrorInfo', 'EventDetail', 'EventOut', 'ExplainMaskOut', 'ExplainOut', 'ExplainRowFilterOut', 'ExportCheck', 'ExternalPolicyMove', 'ExternalPolicyMoveIn', 'FileUsageList', 'FileUsageOut', 'FlightSqlHost', 'FromDbt', 'GatewayAuditOut', 'GitCredentialOut', 'GitOAuthComplete', 'GitOAuthStartOut', 'GitProviderOut', 'GitProviders', 'GitToken', 'Given', 'GlossaryImport', 'GlossaryTermCreate', 'GlossaryTermHistory', 'GlossaryTermStatus', 'GlossaryTermUpdate', 'GlossaryTerms', 'GovernanceChange', 'GovernanceChanges', 'GrantJobOut', 'GrantOut', 'GroupInfo', 'Groups', 'HistoryEntry', 'HistoryEntryList', 'IdentityRemovedOut', 'ImpactItemOut', 'ImpactOut', 'ImportDataset', 'ImportOut', 'ImportPage', 'ImportSql', 'ImportWidget', 'InactiveOut', 'InboxItem', 'InboxOut', 'IngestLedgerItem', 'IngestLedgerList', 'IngestLedgerSummary', 'IngestOut', 'ItemChangeOut', 'JobBuilderCheckIn', 'JobBuilderCheckOut', 'JobBuilderExportIn', 'JobBuilderExportOut', 'JobBuilderImportIn', 'JobBuilderImportOut', 'JobBuilderJobOut', 'JobEventPending', 'JobEventTriggerOut', 'JobEventTypeOut', 'JobForEachOut', 'JobGrantIn', 'JobGrantOut', 'JobInfo', 'JobList', 'JobPermissionsIn', 'JobPermissionsOut', 'JobRunEventOut', 'JobRunInfo', 'JobRunList', 'JobRunStatsOut', 'JobTaskOut', 'JobTaskRunInfo', 'JobUpdate', 'JobsConsentComplete', 'JobsConsentStartOut', 'JobsDeployOut', 'JobsIdentityOut', 'JobsProblemOut', 'JobsRevokedOut', 'JobsSummaryOut', 'LastDeliveryOut', 'LastReadOut', 'LastRefresh', 'Limits', 'LimitsOut', 'LineageColumnChangeOut', 'LineageColumnEdgeOut', 'LineageEdgeOut', 'LineageGraphOut', 'LineageJobOut', 'LineageJobSqlOut', 'LineageNodeOut', 'LineageStatusOut', 'LineageTableColumnOut', 'LineageTableOut', 'LinkOut', 'Maintenance', 'MaskChangeOut', 'MaskConflictOut', 'MaskOut', 'MaskedSource', 'MeOut', 'MoveReason', 'MovedGrant', 'MyGitCredentials', 'MySecrets', 'NodeQualityOut', 'NotificationsOut', 'OneOffJobRunCreate', 'OneOffJobRunInfo', 'OwnerOut', 'PageIn', 'PageOut', 'PermissionsChangeItem', 'PermissionsInfo', 'PermissionsOut', 'PermissionsUpdate', 'PreviewOut', 'PrincipalIn', 'PrincipalOut', 'PrivilegeAssignment', 'PrivilegeExplainOut', 'ProducerCreate', 'ProducerCreatedOut', 'ProducerOut', 'Producers', 'ProfileOut', 'ProfileSummaryOut', 'ProjectActionEstimateOut', 'ProjectActionOut', 'ProjectActionResult', 'ProjectActionRun', 'ProjectActions', 'ProjectBranchCreate', 'ProjectBranchGitOut', 'ProjectBranchName', 'ProjectBranchOut', 'ProjectCommit', 'ProjectCommitCreate', 'ProjectCommitOut', 'ProjectCreate', 'ProjectCreated', 'ProjectDbcImportOut', 'ProjectDbtEdge', 'ProjectDbtGraph', 'ProjectDbtNode', 'ProjectDetail', 'ProjectDiff', 'ProjectDiffOut', 'ProjectDocsTicket', 'ProjectExplainOut', 'ProjectFileCreate', 'ProjectFileOut', 'ProjectFileSave', 'ProjectFiles', 'ProjectGrantIn', 'ProjectGrantOut', 'ProjectHead', 'ProjectHistory', 'ProjectInfo', 'ProjectLastRun', 'ProjectList', 'ProjectParamOut', 'ProjectPermissionsOut', 'ProjectPermissionsSet', 'ProjectPullOut', 'ProjectRunArtifact', 'ProjectRunInfo', 'ProjectRunList', 'ProjectScaffoldOut', 'ProjectTreeEntry', 'ProjectUpdate', 'ProjectUpdated', 'PropertyOut', 'QualityRunCreate', 'QualityRuns', 'QualitySummary', 'QueryEngine', 'QueryEngines', 'QueryItemOut', 'QueryOut', 'QueryStatsOut', 'ReasonOut', 'RecentOut', 'RefreshRun', 'RefreshSource', 'RefreshedStatus', 'RefreshedTableIn', 'RefreshedTableInfo', 'RefreshedTableList', 'RemoteBranch', 'RemoteBranches', 'RemovedOut', 'ResultManifest', 'ResultPage', 'RowFilterOut', 'RuleOut', 'RunAsGrantOut', 'RunCatalogScope', 'RunCatalogScopeInfo', 'RunNow', 'RunOut', 'RunScopeCapIn', 'RunScopeCapOut', 'RunSummaryOut', 'SampleColumn', 'SampleInfo', 'SampleQuestion', 'SavedChartIn', 'SavedChartList', 'SavedChartOut', 'SavedChartUpdate', 'SavedQueryIn', 'SavedQueryList', 'SavedQueryOut', 'SavedQueryUpdate', 'SchemaCreate', 'SchemaInfo', 'SchemaList', 'SearchGroup', 'SearchHit', 'SearchOut', 'SearchResults', 'SearchTable', 'SearchTerm', 'SecretExplainOut', 'SecretGrantIn', 'SecretGrantOut', 'SecretOut', 'SecretPermissionsOut', 'SecretPermissionsUpdate', 'SecretRewrapOut', 'SecretScopeCreate', 'SecretScopeOut', 'SecretScopes', 'SecretUseOut', 'SecretValue', 'Secrets', 'SelectAdminMissing', 'SelectBackfillOut', 'SelectCatalog', 'SelectCoverageOut', 'SelectMissing', 'SessionPip', 'ShortSecretOut', 'ShortSecrets', 'SlaOut', 'SnapshotInfo', 'SnapshotList', 'SourceQualityOut', 'SpaceColumn', 'SpaceImport', 'SpaceImported', 'SpaceIn', 'SpaceList', 'SpaceOut', 'SpaceSummary', 'SpaceTable', 'SpaceTerm', 'SpaceUpdate', 'SparkOut', 'SqeOut', 'SqlEndpoint', 'SqlEndpointAuth', 'StatementColumn', 'StatementExecute', 'StatementExplain', 'StatementFailure', 'StatementInfo', 'StatementRows', 'StatementSubmit', 'StatementTranspile', 'StorageLocationGrant', 'StorageLocationGrantInfo', 'StorageLocationIn', 'StorageLocationInfo', 'StorageLocationList', 'StorageLocationPatch', 'StorageLocationPermissions', 'StorageLocationPermissionsUpdate', 'StorageNotificationsOut', 'StrayOut', 'StraysOut', 'StraysRemove', 'SubjectEraseOut', 'SubjectExportOut', 'SuggestionOut', 'SuggestionSourceOut', 'SuggestionsApply', 'SuggestionsOut', 'SystemComputeProfileOut', 'SystemJobRunOut', 'SystemKernelOut', 'SystemOut', 'SystemRunOut', 'SystemTagOut', 'TableAbout', 'TableAccess', 'TableContracts', 'TableInfo', 'TableLineageCounts', 'TableList', 'TableOverview', 'TableSummary', 'TableTermOut', 'TableTerms', 'TableWriter', 'TagOnColumnOut', 'TagOut', 'TagsOut', 'TemplateOut', 'TemplateRepoChange', 'TemplateRepoCreate', 'TemplateRepoOut', 'TemplateRepos', 'TemplateTypeOut', 'TemplatesOut', 'TermOut', 'TermVersionOut', 'TestOut', 'TranspileOut', 'TranspileReason', 'TranspiledStatement', 'TrustedQuery', 'TrustedResult', 'TrustedRun', 'Unmapped', 'Upload', 'UploadFromProject', 'UploadFromVolume', 'UploadLoad', 'Uploads', 'UpstreamProblemOut', 'UpstreamProblemsOut', 'VerificationOut', 'VerificationRun', 'VerifyOut', 'VerifyStartedOut', 'ViewInfo', 'ViewList', 'ViewRepresentation', 'VolumeCreate', 'VolumeCredentialsRequest', 'VolumeCredentialsResponse', 'VolumeExplanation', 'VolumeFile', 'VolumeFiles', 'VolumeGrant', 'VolumeGrantInfo', 'VolumeImportIn', 'VolumeImportOut', 'VolumeImportReport', 'VolumeInfo', 'VolumePermissions', 'VolumePermissionsUpdate', 'Volumes', 'WidgetIn', 'WidgetOut', 'WidgetPlace', 'WidgetRun', 'WidgetUpdate', 'WorkspaceCatalogCreate', 'WorkspaceCatalogInfo', 'WorkspaceCatalogList', 'WorkspaceComputeProfiles', 'WorkspaceCreate', 'WorkspaceInfo', 'WorkspaceJobInfo', 'WorkspaceJobList', 'WorkspaceJobRunInfo', 'WorkspaceJobRunList', 'WorkspaceJobStats', 'WorkspaceList', 'WorkspaceStorageOut', 'WorkspaceSummaryOut', 'WorkspaceUpdate']
+__all__ = ['AccessExplainOut', 'AccountIdp', 'AccountOut', 'AccountSession', 'AccountSessionOut', 'AlertOut', 'AlertStatus', 'Alerts', 'AssignedTagOut', 'AuditEvents', 'AuditIngestOut', 'BundleEntryOut', 'BundleGrantIn', 'BundleTargetOut', 'BundleVolumeIn', 'CatalogBindingInfo', 'CatalogBindingList', 'CatalogBindingUpdate', 'CatalogCreate', 'CatalogGrantsOut', 'CatalogInfo', 'CatalogList', 'CatalogScope', 'CatalogUpdate', 'ChangeIn', 'ChartSpec', 'CheckOut', 'ClassificationSuggestionOut', 'ClassificationSuggestions', 'ClassificationUpdate', 'ColumnInfo', 'ColumnQualityOut', 'ColumnRef', 'ColumnSchema', 'ColumnStatsOut', 'ColumnTagEvent', 'ColumnTagHistory', 'ComputeProfileAdmin', 'ComputeProfileInfo', 'ComputeProfilesBind', 'ComputeProfilesOut', 'ConfigComputeProfile', 'ConfigInfo', 'ConflictingMaskOut', 'ContractListItem', 'ContractOut', 'ContractPut', 'ContractStatusOut', 'CoverageEntry', 'DashboardImport', 'DashboardImported', 'DashboardIn', 'DashboardList', 'DashboardOut', 'DashboardUpdate', 'DashboardWidgetList', 'DashboardWidgetResult', 'DatabricksCoverage', 'DbcNotebookOut', 'DbtImportOut', 'DbtPackageVersionOut', 'DbtPackageVersions', 'DeadLetterOut', 'DeadLetters', 'Definition', 'Deliveries', 'DeliveryOut', 'DependencyFindingOut', 'DependencyFindingsOut', 'DependencyNoteOut', 'DeploymentIn', 'DeploymentOut', 'DeploymentValidateIn', 'DeploymentValidateOut', 'DestinationOut', 'DestinationWrite', 'DestroyOut', 'DetectionRunOut', 'DigestOut', 'DigestWorkspace', 'DriftOut', 'EmailTarget', 'EnvironmentExceptions', 'EnvironmentFindings', 'EnvironmentInfo', 'EnvironmentLock', 'EnvironmentLog', 'EnvironmentRef', 'EnvironmentSave', 'ErrorInfo', 'EventDetail', 'EventOut', 'ExceptionIn', 'ExceptionInfo', 'ExecutedRows', 'ExplainMaskOut', 'ExplainOut', 'ExplainRowFilterOut', 'ExportCheck', 'ExternalPolicyMove', 'ExternalPolicyMoveIn', 'FileUsageList', 'FileUsageOut', 'FlightSqlHost', 'FromDbt', 'GatewayAuditOut', 'GitCredentialOut', 'GitOAuthComplete', 'GitOAuthStartOut', 'GitProviderOut', 'GitProviders', 'GitToken', 'Given', 'GlossaryImport', 'GlossaryTermCreate', 'GlossaryTermHistory', 'GlossaryTermStatus', 'GlossaryTermUpdate', 'GlossaryTerms', 'GovernanceChange', 'GovernanceChanges', 'GrantJobOut', 'GrantOut', 'GroupInfo', 'Groups', 'HistoryEntry', 'HistoryEntryList', 'IdentityRemovedOut', 'ImpactItemOut', 'ImpactOut', 'ImportDataset', 'ImportOut', 'ImportPage', 'ImportSql', 'ImportWidget', 'InactiveOut', 'InboxItem', 'InboxOut', 'IngestLedgerItem', 'IngestLedgerList', 'IngestLedgerSummary', 'IngestOut', 'ItemChangeOut', 'JobBuilderCheckIn', 'JobBuilderCheckOut', 'JobBuilderExportIn', 'JobBuilderExportOut', 'JobBuilderImportIn', 'JobBuilderImportOut', 'JobBuilderJobOut', 'JobEventPending', 'JobEventTriggerOut', 'JobEventTypeOut', 'JobForEachOut', 'JobGrantIn', 'JobGrantOut', 'JobInfo', 'JobList', 'JobPermissionsIn', 'JobPermissionsOut', 'JobRunEventOut', 'JobRunInfo', 'JobRunList', 'JobRunStatsOut', 'JobTaskOut', 'JobTaskRunInfo', 'JobUpdate', 'JobsConsentComplete', 'JobsConsentStartOut', 'JobsDeployOut', 'JobsIdentityOut', 'JobsProblemOut', 'JobsRevokedOut', 'JobsSummaryOut', 'LastDeliveryOut', 'LastReadOut', 'LastRefresh', 'Limits', 'LimitsOut', 'LineageColumnChangeOut', 'LineageColumnEdgeOut', 'LineageEdgeOut', 'LineageGraphOut', 'LineageJobOut', 'LineageJobSqlOut', 'LineageNodeOut', 'LineageStatusOut', 'LineageTableColumnOut', 'LineageTableOut', 'LinkOut', 'Maintenance', 'MaskChangeOut', 'MaskConflictOut', 'MaskOut', 'MaskedSource', 'MeOut', 'MoveReason', 'MovedGrant', 'MyGitCredentials', 'MySecrets', 'NodeQualityOut', 'NotificationsOut', 'OneOffJobRunCreate', 'OneOffJobRunInfo', 'OperatorMetric', 'OwnerOut', 'PageIn', 'PageOut', 'PermissionsChangeItem', 'PermissionsInfo', 'PermissionsOut', 'PermissionsUpdate', 'PreviewOut', 'PrincipalIn', 'PrincipalOut', 'PrivilegeAssignment', 'PrivilegeExplainOut', 'ProducerCreate', 'ProducerCreatedOut', 'ProducerOut', 'Producers', 'ProfileOut', 'ProfileSummaryOut', 'ProjectActionEstimateOut', 'ProjectActionOut', 'ProjectActionResult', 'ProjectActionRun', 'ProjectActions', 'ProjectBranchCreate', 'ProjectBranchGitOut', 'ProjectBranchName', 'ProjectBranchOut', 'ProjectCommit', 'ProjectCommitCreate', 'ProjectCommitOut', 'ProjectCreate', 'ProjectCreated', 'ProjectDbcImportOut', 'ProjectDbtEdge', 'ProjectDbtGraph', 'ProjectDbtNode', 'ProjectDetail', 'ProjectDiff', 'ProjectDiffOut', 'ProjectDocsTicket', 'ProjectEnvironments', 'ProjectExplainOut', 'ProjectFileCreate', 'ProjectFileOut', 'ProjectFileSave', 'ProjectFiles', 'ProjectGrantIn', 'ProjectGrantOut', 'ProjectHead', 'ProjectHistory', 'ProjectInfo', 'ProjectLastRun', 'ProjectList', 'ProjectParamOut', 'ProjectPermissionsOut', 'ProjectPermissionsSet', 'ProjectPullOut', 'ProjectRunArtifact', 'ProjectRunInfo', 'ProjectRunList', 'ProjectScaffoldOut', 'ProjectTreeEntry', 'ProjectUpdate', 'ProjectUpdated', 'PropertyOut', 'QualityRunCreate', 'QualityRuns', 'QualitySummary', 'QueryEngine', 'QueryEngines', 'QueryItemOut', 'QueryOut', 'QueryStatsOut', 'ReasonOut', 'RecentOut', 'RefreshRun', 'RefreshSource', 'RefreshedStatus', 'RefreshedTableIn', 'RefreshedTableInfo', 'RefreshedTableList', 'RemoteBranch', 'RemoteBranches', 'RemovedOut', 'ResultManifest', 'ResultPage', 'RowFilterOut', 'RuleOut', 'RunAsGrantOut', 'RunCatalogScope', 'RunCatalogScopeInfo', 'RunNow', 'RunOut', 'RunScopeCapIn', 'RunScopeCapOut', 'RunSummaryOut', 'SampleColumn', 'SampleInfo', 'SampleQuestion', 'SavedChartIn', 'SavedChartList', 'SavedChartOut', 'SavedChartUpdate', 'SavedQueryIn', 'SavedQueryList', 'SavedQueryOut', 'SavedQueryUpdate', 'Schedule', 'SchemaCreate', 'SchemaInfo', 'SchemaList', 'SearchGroup', 'SearchHit', 'SearchOut', 'SearchResults', 'SearchTable', 'SearchTerm', 'SecretExplainOut', 'SecretGrantIn', 'SecretGrantOut', 'SecretOut', 'SecretPermissionsOut', 'SecretPermissionsUpdate', 'SecretRewrapOut', 'SecretScopeCreate', 'SecretScopeOut', 'SecretScopes', 'SecretUseOut', 'SecretValue', 'Secrets', 'SelectAdminMissing', 'SelectBackfillOut', 'SelectCatalog', 'SelectCoverageOut', 'SelectMissing', 'SessionPackages', 'SessionPip', 'ShortSecretOut', 'ShortSecrets', 'SlaOut', 'SnapshotInfo', 'SnapshotList', 'SourceQualityOut', 'SpaceColumn', 'SpaceImport', 'SpaceImported', 'SpaceIn', 'SpaceList', 'SpaceOut', 'SpaceSummary', 'SpaceTable', 'SpaceTerm', 'SpaceUpdate', 'SparkOut', 'SqeOut', 'SqlAlertEvaluationList', 'SqlAlertEvaluationOut', 'SqlAlertIn', 'SqlAlertList', 'SqlAlertOut', 'SqlAlertUpdate', 'SqlEndpoint', 'SqlEndpointAuth', 'StatementColumn', 'StatementExecute', 'StatementExplain', 'StatementFailure', 'StatementInfo', 'StatementSubmit', 'StatementTranspile', 'StorageLocationGrant', 'StorageLocationGrantInfo', 'StorageLocationIn', 'StorageLocationInfo', 'StorageLocationList', 'StorageLocationPatch', 'StorageLocationPermissions', 'StorageLocationPermissionsUpdate', 'StorageNotificationsOut', 'StrayOut', 'StraysOut', 'StraysRemove', 'SubjectEraseOut', 'SubjectExportOut', 'SuggestionOut', 'SuggestionSourceOut', 'SuggestionsApply', 'SuggestionsOut', 'SystemComputeProfileOut', 'SystemJobRunOut', 'SystemKernelOut', 'SystemOut', 'SystemRunOut', 'SystemTagOut', 'TableAbout', 'TableAccess', 'TableContracts', 'TableInfo', 'TableLineageCounts', 'TableList', 'TableOverview', 'TableSummary', 'TableTermOut', 'TableTerms', 'TableWriter', 'TagOnColumnOut', 'TagOut', 'TagsOut', 'TemplateOut', 'TemplateRepoChange', 'TemplateRepoCreate', 'TemplateRepoOut', 'TemplateRepos', 'TemplateTypeOut', 'TemplatesOut', 'TermOut', 'TermVersionOut', 'TestOut', 'TranspileOut', 'TranspileReason', 'TranspiledStatement', 'TrustedQuery', 'TrustedResult', 'TrustedRun', 'Unmapped', 'Upload', 'UploadFromProject', 'UploadFromVolume', 'UploadLoad', 'Uploads', 'UpstreamProblemOut', 'UpstreamProblemsOut', 'VerificationOut', 'VerificationRun', 'VerifyOut', 'VerifyStartedOut', 'ViewInfo', 'ViewList', 'ViewRepresentation', 'VolumeCreate', 'VolumeCredentialsRequest', 'VolumeCredentialsResponse', 'VolumeExplanation', 'VolumeFile', 'VolumeFiles', 'VolumeGrant', 'VolumeGrantInfo', 'VolumeImportIn', 'VolumeImportOut', 'VolumeImportReport', 'VolumeInfo', 'VolumePermissions', 'VolumePermissionsUpdate', 'Volumes', 'WidgetIn', 'WidgetOut', 'WidgetPlace', 'WidgetRun', 'WidgetUpdate', 'WorkspaceCatalogCreate', 'WorkspaceCatalogInfo', 'WorkspaceCatalogList', 'WorkspaceComputeProfiles', 'WorkspaceCreate', 'WorkspaceInfo', 'WorkspaceJobInfo', 'WorkspaceJobList', 'WorkspaceJobRunInfo', 'WorkspaceJobRunList', 'WorkspaceJobStats', 'WorkspaceList', 'WorkspaceStorageOut', 'WorkspaceSummaryOut', 'WorkspaceUpdate']
 
 
 class _Model(BaseModel):
@@ -649,7 +649,37 @@ class DeliveryOut(_Model):
     delivered_at: datetime | None
 
 
+class DependencyFindingOut(_Model):
+    "A known vulnerability in a package a dependency file names (data-environments E9)."
+
+    file: str
+    line: int
+    package: str
+    version: str = Field(description='The pinned or locked version, else the range')
+    advisory: str
+    aliases: list[str] = Field(default=[])
+    severity: Literal['low', 'medium', 'high', 'critical'] | str
+    summary: str = Field(default='')
+    fixed: list[str] = Field(default=[], description='The versions that fix it')
+    certain: bool = Field(description='False: only some versions the range allows have it')
+    excepted: bool = Field(default=False, description='An exception of the project accepts it for now')
+    blocking: bool = Field(description='A lock, a deploy or a build with it is refused')
+
+
+class DependencyFindingsOut(_Model):
+    items: list[DependencyFindingOut] = Field(default=[])
+    notes: list[DependencyNoteOut] = Field(default=[])
+    unavailable: str | None = None
+
+
+class DependencyNoteOut(_Model):
+    file: str
+    line: int
+    message: str
+
+
 class DeploymentIn(_Model):
+    branch: str | None = Field(default=None, description='Development target source branch')
     target: str | None = None
     plan_digest: str | None = None
 
@@ -765,6 +795,56 @@ class DriftOut(_Model):
     added: list[dict[str, Any]]
 
 
+class EmailTarget(_Model):
+    email: str
+
+
+class EnvironmentExceptions(_Model):
+    items: list[ExceptionInfo]
+
+
+class EnvironmentFindings(_Model):
+    items: list[DependencyFindingOut]
+    notes: list[DependencyNoteOut] = Field(description='What was not checked, and why')
+    unavailable: str | None = Field(default=None, description='Why nothing could be checked')
+    advisories_refreshed_at: datetime | None = None
+
+
+class EnvironmentInfo(_Model):
+    environment_key: str | None = Field(description="Its name in project.yml; null for the project's own")
+    requirements: str = Field(description='The path of its requirements.txt')
+    lock: str = Field(description='The path of its lock')
+    lock_sha: str | None = Field(default=None, description="The lock file's sha: `base_sha` of the next lock")
+    lock_hash: str | None = Field(default=None, description="Of the lock's packages; a run records it")
+    state: Literal['unlocked', 'invalid', 'locked', 'queued', 'building', 'ready', 'failed', 'evicted'] | str = Field(description='`locked`: no image was asked for yet, or this deployment builds none')
+    stale: bool = Field(default=False, description='requirements.txt asks for something the lock does not have')
+    packages: int | None = None
+    size_bytes: int | None = Field(default=None, description='What the packages add to the runner image')
+    error: str | None = None
+    updated_at: datetime | None = None
+
+
+class EnvironmentLock(_Model):
+    branch: str
+    environment_key: str | None = None
+    base_sha: str | None = Field(default=None, description='Current requirements.lock SHA, null for a new file')
+
+
+class EnvironmentLog(_Model):
+    state: Literal['unlocked', 'invalid', 'locked', 'queued', 'building', 'ready', 'failed', 'evicted'] | str
+    log: str
+
+
+class EnvironmentRef(_Model):
+    branch: str
+    environment_key: str | None = None
+
+
+class EnvironmentSave(_Model):
+    branch: str
+    kernel_id: str = Field(description='Your kernel, as `sessions` names it')
+
+
 class ErrorInfo(_Model):
     "Every error: a stable code, a message for people, details where the code has them, and the request id."
 
@@ -813,6 +893,40 @@ class EventOut(_Model):
     tables: list[str] | None = None
     statement: str | None = None
     statement_cut: bool = Field(default=False)
+
+
+class ExceptionIn(_Model):
+    package: str
+    advisory: str
+    reason: str
+    days: int
+
+
+class ExceptionInfo(_Model):
+    exception_id: str
+    package: str
+    advisory: str
+    reason: str
+    expires_at: datetime
+    expired: bool
+    created_by: str
+    created_at: datetime
+
+
+class ExecutedRows(_Model):
+    "The rows of a statement its caller just ran, with the engine's counters per operator (SQE only; null when the\nengine sent none, as where a row filter applies). Dashboards and trusted queries do not carry them."
+
+    state: Literal['SUCCEEDED'] | str = Field(default='SUCCEEDED')
+    columns: list[StatementColumn]
+    rows: list[list[Any]]
+    row_count: int
+    truncated: bool
+    row_cap: int
+    elapsed_ms: int
+    engine: str
+    ran_as: str | None = None
+    bytes_scanned: int | None = None
+    operators: list[OperatorMetric] | None = None
 
 
 class ExplainMaskOut(_Model):
@@ -1804,6 +1918,15 @@ class OneOffJobRunInfo(_Model):
     job: str = Field(description='The one-off job created for this run')
 
 
+class OperatorMetric(_Model):
+    id: int
+    parent: int | None = None
+    name: str
+    compute_ms: float | None = None
+    rows: int | None = None
+    bytes_scanned: int | None = None
+
+
 class OwnerOut(_Model):
     group: str
     namespace: str | None
@@ -2038,6 +2161,7 @@ class ProjectCommitCreate(_Model):
 class ProjectCommitOut(_Model):
     sha: str
     jobs: JobsDeployOut | None = None
+    dependencies: DependencyFindingsOut | None = Field(default=None, description="Known vulnerabilities in the branch's dependency files; none when there is nothing to say")
 
 
 class ProjectCreate(_Model):
@@ -2139,6 +2263,13 @@ class ProjectDiffOut(_Model):
 class ProjectDocsTicket(_Model):
     url: str = Field(description="Serves the run's docs site once, to a frame of this service or the portal, no token")
     expires_at: datetime
+
+
+class ProjectEnvironments(_Model):
+    items: list[EnvironmentInfo]
+    sessions: list[SessionPackages] | None = Field(default=None, description='Your own kernels on the branch with packages installed for the session')
+    lock_enabled: bool
+    build_enabled: bool
 
 
 class ProjectExplainOut(_Model):
@@ -2291,6 +2422,7 @@ class ProjectRunInfo(_Model):
     identity_label: str | None = Field(default=None, description="With run_as: the username the identity's token named")
     changed: list[str] | None = Field(default=None, description='In a single run: files changed since the last successful run of the action and branch')
     artifacts: list[str] | None = Field(default=None, description='In a single run: the names of its artifacts')
+    lock_hash: str | None = Field(default=None, description='The locked environment it ran in; null: the runner image')
 
 
 class ProjectRunList(_Model):
@@ -2739,6 +2871,12 @@ class SavedQueryUpdate(_Model):
     compute_profile: str | None = None
 
 
+class Schedule(_Model):
+    cron: str
+    timezone: str = Field(default='UTC')
+    paused: bool = Field(default=False)
+
+
 class SchemaCreate(_Model):
     name: str
     location_name: str | None = None
@@ -2937,6 +3075,12 @@ class SelectMissing(_Model):
     principals: list[str]
 
 
+class SessionPackages(_Model):
+    kernel_id: str
+    notebook: str = Field(description="The path of the kernel's notebook")
+    packages: list[str] = Field(description='What was asked for with `%pip install`; gone when the kernel restarts')
+
+
 class SessionPip(_Model):
     "Whether ``%pip install`` works in this workspace's kernels."
 
@@ -3122,6 +3266,87 @@ class SqeOut(_Model):
     healthy_workers: int | None = None
 
 
+class SqlAlertEvaluationList(_Model):
+    items: list[SqlAlertEvaluationOut]
+    next_cursor: str | None = None
+
+
+class SqlAlertEvaluationOut(_Model):
+    "One evaluation. It never holds the value."
+
+    id: str
+    evaluated_at: datetime
+    state: Literal['ok', 'triggered', 'error', 'unknown'] | str
+    outcome_code: str | None = None
+    query_version: int | None = None
+    duration_ms: int
+    value_withheld: str | None = None
+
+
+class SqlAlertIn(_Model):
+    name: str
+    saved_query_id: str = Field(description="Your own saved query or a shared one; its parameters' defaults apply")
+    column: str = Field(description='The result column it looks at')
+    reducer: Literal['first', 'min', 'max', 'count', 'sum', 'avg'] | str = Field(default='first', description="How the column's rows become one value")
+    op: Literal['>', '>=', '<', '<=', '=', '!=', 'is_null'] | str
+    threshold: bool | int | float | str | None = Field(default=None, description='What the value is compared with; none with is_null')
+    schedule: Schedule
+    destinations: list[str | EmailTarget] | None = Field(default=None, description="Names of the workspace's notification destinations, 'owner', or {email}")
+    renotify: Literal['once', 'each', 'interval'] | str = Field(default='once', description='While it stays triggered: once, at each evaluation, or every renotify_minutes')
+    renotify_minutes: int | None = None
+    include_value: bool = Field(default=False, description='Put the value in the message; it is withheld when a source is masked, filtered, tagged, personal or unknown')
+
+
+class SqlAlertList(_Model):
+    items: list[SqlAlertOut]
+    next_cursor: str | None = None
+
+
+class SqlAlertOut(_Model):
+    id: str
+    workspace: str
+    name: str
+    saved_query_id: str
+    saved_query_name: str
+    owner: str
+    mine: bool
+    column: str
+    reducer: Literal['first', 'min', 'max', 'count', 'sum', 'avg'] | str
+    op: Literal['>', '>=', '<', '<=', '=', '!=', 'is_null'] | str
+    threshold: bool | int | float | str | None = None
+    schedule: Schedule
+    destinations: list[str | EmailTarget] = Field(description='Email addresses show to the owner only')
+    renotify: Literal['once', 'each', 'interval'] | str
+    renotify_minutes: int | None = None
+    include_value: bool
+    state: Literal['ok', 'triggered', 'error', 'unknown'] | str
+    state_changed_at: datetime
+    outcome_code: str | None = Field(default=None, description='Why the last evaluation did not decide')
+    value_withheld: str | None = Field(default=None, description='protected_source: the last value may not be sent')
+    last_evaluated_at: datetime | None = None
+    next_evaluation_at: datetime | None = Field(default=None, description='None while it is paused')
+    version: int
+    created_at: datetime
+    updated_at: datetime
+    actions: list[str] | None = None
+
+
+class SqlAlertUpdate(_Model):
+    "Only the fields to change. An operator who is not the owner sends ``paused: true`` and nothing else."
+
+    name: str | None = None
+    column: str | None = None
+    reducer: Literal['first', 'min', 'max', 'count', 'sum', 'avg'] | str | None = None
+    op: Literal['>', '>=', '<', '<=', '=', '!=', 'is_null'] | str | None = None
+    threshold: bool | int | float | str | None = None
+    schedule: Schedule | None = None
+    destinations: list[str | EmailTarget] | None = None
+    renotify: Literal['once', 'each', 'interval'] | str | None = None
+    renotify_minutes: int | None = None
+    include_value: bool | None = None
+    paused: bool | None = Field(default=None, description='Pause or resume without sending the schedule')
+
+
 class SqlEndpoint(_Model):
     "A SQL endpoint the deployment publishes (data-api-consistency C21): SQE's own protocol, never proxied."
 
@@ -3187,21 +3412,6 @@ class StatementInfo(_Model):
     error: StatementFailure | None = None
     manifest: ResultManifest | None = None
     result: ResultPage | None = None
-
-
-class StatementRows(_Model):
-    "A finished statement's rows. A failure is an ``ErrorInfo`` (``statement_failed`` with ``details.line`` when\nthe engine named one, ``privilege_refused``, ``catalog_*``, ``too_many_requests`` with ``Retry-After`` when the\nengine was busy), never an answer with an error inside."
-
-    state: Literal['SUCCEEDED'] | str = Field(default='SUCCEEDED')
-    columns: list[StatementColumn]
-    rows: list[list[Any]]
-    row_count: int
-    truncated: bool
-    row_cap: int
-    elapsed_ms: int
-    engine: str
-    ran_as: str | None = None
-    bytes_scanned: int | None = None
 
 
 class StatementSubmit(_Model):
@@ -4169,5 +4379,5 @@ class WorkspaceUpdate(_Model):
     default_catalog: str | None = None
 
 
-for _m in (AccessExplainOut, AccountIdp, AccountOut, AccountSession, AccountSessionOut, AlertOut, AlertStatus, Alerts, AssignedTagOut, AuditEvents, AuditIngestOut, BundleEntryOut, BundleGrantIn, BundleTargetOut, BundleVolumeIn, CatalogBindingInfo, CatalogBindingList, CatalogBindingUpdate, CatalogCreate, CatalogGrantsOut, CatalogInfo, CatalogList, CatalogScope, CatalogUpdate, ChangeIn, ChartSpec, CheckOut, ClassificationSuggestionOut, ClassificationSuggestions, ClassificationUpdate, ColumnInfo, ColumnQualityOut, ColumnRef, ColumnSchema, ColumnStatsOut, ColumnTagEvent, ColumnTagHistory, ComputeProfileAdmin, ComputeProfileInfo, ComputeProfilesBind, ComputeProfilesOut, ConfigComputeProfile, ConfigInfo, ConflictingMaskOut, ContractListItem, ContractOut, ContractPut, ContractStatusOut, CoverageEntry, DashboardImport, DashboardImported, DashboardIn, DashboardList, DashboardOut, DashboardUpdate, DashboardWidgetList, DashboardWidgetResult, DatabricksCoverage, DbcNotebookOut, DbtImportOut, DbtPackageVersionOut, DbtPackageVersions, DeadLetterOut, DeadLetters, Definition, Deliveries, DeliveryOut, DeploymentIn, DeploymentOut, DeploymentValidateIn, DeploymentValidateOut, DestinationOut, DestinationWrite, DestroyOut, DetectionRunOut, DigestOut, DigestWorkspace, DriftOut, ErrorInfo, EventDetail, EventOut, ExplainMaskOut, ExplainOut, ExplainRowFilterOut, ExportCheck, ExternalPolicyMove, ExternalPolicyMoveIn, FileUsageList, FileUsageOut, FlightSqlHost, FromDbt, GatewayAuditOut, GitCredentialOut, GitOAuthComplete, GitOAuthStartOut, GitProviderOut, GitProviders, GitToken, Given, GlossaryImport, GlossaryTermCreate, GlossaryTermHistory, GlossaryTermStatus, GlossaryTermUpdate, GlossaryTerms, GovernanceChange, GovernanceChanges, GrantJobOut, GrantOut, GroupInfo, Groups, HistoryEntry, HistoryEntryList, IdentityRemovedOut, ImpactItemOut, ImpactOut, ImportDataset, ImportOut, ImportPage, ImportSql, ImportWidget, InactiveOut, InboxItem, InboxOut, IngestLedgerItem, IngestLedgerList, IngestLedgerSummary, IngestOut, ItemChangeOut, JobBuilderCheckIn, JobBuilderCheckOut, JobBuilderExportIn, JobBuilderExportOut, JobBuilderImportIn, JobBuilderImportOut, JobBuilderJobOut, JobEventPending, JobEventTriggerOut, JobEventTypeOut, JobForEachOut, JobGrantIn, JobGrantOut, JobInfo, JobList, JobPermissionsIn, JobPermissionsOut, JobRunEventOut, JobRunInfo, JobRunList, JobRunStatsOut, JobTaskOut, JobTaskRunInfo, JobUpdate, JobsConsentComplete, JobsConsentStartOut, JobsDeployOut, JobsIdentityOut, JobsProblemOut, JobsRevokedOut, JobsSummaryOut, LastDeliveryOut, LastReadOut, LastRefresh, Limits, LimitsOut, LineageColumnChangeOut, LineageColumnEdgeOut, LineageEdgeOut, LineageGraphOut, LineageJobOut, LineageJobSqlOut, LineageNodeOut, LineageStatusOut, LineageTableColumnOut, LineageTableOut, LinkOut, Maintenance, MaskChangeOut, MaskConflictOut, MaskOut, MaskedSource, MeOut, MoveReason, MovedGrant, MyGitCredentials, MySecrets, NodeQualityOut, NotificationsOut, OneOffJobRunCreate, OneOffJobRunInfo, OwnerOut, PageIn, PageOut, PermissionsChangeItem, PermissionsInfo, PermissionsOut, PermissionsUpdate, PreviewOut, PrincipalIn, PrincipalOut, PrivilegeAssignment, PrivilegeExplainOut, ProducerCreate, ProducerCreatedOut, ProducerOut, Producers, ProfileOut, ProfileSummaryOut, ProjectActionEstimateOut, ProjectActionOut, ProjectActionResult, ProjectActionRun, ProjectActions, ProjectBranchCreate, ProjectBranchGitOut, ProjectBranchName, ProjectBranchOut, ProjectCommit, ProjectCommitCreate, ProjectCommitOut, ProjectCreate, ProjectCreated, ProjectDbcImportOut, ProjectDbtEdge, ProjectDbtGraph, ProjectDbtNode, ProjectDetail, ProjectDiff, ProjectDiffOut, ProjectDocsTicket, ProjectExplainOut, ProjectFileCreate, ProjectFileOut, ProjectFileSave, ProjectFiles, ProjectGrantIn, ProjectGrantOut, ProjectHead, ProjectHistory, ProjectInfo, ProjectLastRun, ProjectList, ProjectParamOut, ProjectPermissionsOut, ProjectPermissionsSet, ProjectPullOut, ProjectRunArtifact, ProjectRunInfo, ProjectRunList, ProjectScaffoldOut, ProjectTreeEntry, ProjectUpdate, ProjectUpdated, PropertyOut, QualityRunCreate, QualityRuns, QualitySummary, QueryEngine, QueryEngines, QueryItemOut, QueryOut, QueryStatsOut, ReasonOut, RecentOut, RefreshRun, RefreshSource, RefreshedStatus, RefreshedTableIn, RefreshedTableInfo, RefreshedTableList, RemoteBranch, RemoteBranches, RemovedOut, ResultManifest, ResultPage, RowFilterOut, RuleOut, RunAsGrantOut, RunCatalogScope, RunCatalogScopeInfo, RunNow, RunOut, RunScopeCapIn, RunScopeCapOut, RunSummaryOut, SampleColumn, SampleInfo, SampleQuestion, SavedChartIn, SavedChartList, SavedChartOut, SavedChartUpdate, SavedQueryIn, SavedQueryList, SavedQueryOut, SavedQueryUpdate, SchemaCreate, SchemaInfo, SchemaList, SearchGroup, SearchHit, SearchOut, SearchResults, SearchTable, SearchTerm, SecretExplainOut, SecretGrantIn, SecretGrantOut, SecretOut, SecretPermissionsOut, SecretPermissionsUpdate, SecretRewrapOut, SecretScopeCreate, SecretScopeOut, SecretScopes, SecretUseOut, SecretValue, Secrets, SelectAdminMissing, SelectBackfillOut, SelectCatalog, SelectCoverageOut, SelectMissing, SessionPip, ShortSecretOut, ShortSecrets, SlaOut, SnapshotInfo, SnapshotList, SourceQualityOut, SpaceColumn, SpaceImport, SpaceImported, SpaceIn, SpaceList, SpaceOut, SpaceSummary, SpaceTable, SpaceTerm, SpaceUpdate, SparkOut, SqeOut, SqlEndpoint, SqlEndpointAuth, StatementColumn, StatementExecute, StatementExplain, StatementFailure, StatementInfo, StatementRows, StatementSubmit, StatementTranspile, StorageLocationGrant, StorageLocationGrantInfo, StorageLocationIn, StorageLocationInfo, StorageLocationList, StorageLocationPatch, StorageLocationPermissions, StorageLocationPermissionsUpdate, StorageNotificationsOut, StrayOut, StraysOut, StraysRemove, SubjectEraseOut, SubjectExportOut, SuggestionOut, SuggestionSourceOut, SuggestionsApply, SuggestionsOut, SystemComputeProfileOut, SystemJobRunOut, SystemKernelOut, SystemOut, SystemRunOut, SystemTagOut, TableAbout, TableAccess, TableContracts, TableInfo, TableLineageCounts, TableList, TableOverview, TableSummary, TableTermOut, TableTerms, TableWriter, TagOnColumnOut, TagOut, TagsOut, TemplateOut, TemplateRepoChange, TemplateRepoCreate, TemplateRepoOut, TemplateRepos, TemplateTypeOut, TemplatesOut, TermOut, TermVersionOut, TestOut, TranspileOut, TranspileReason, TranspiledStatement, TrustedQuery, TrustedResult, TrustedRun, Unmapped, Upload, UploadFromProject, UploadFromVolume, UploadLoad, Uploads, UpstreamProblemOut, UpstreamProblemsOut, VerificationOut, VerificationRun, VerifyOut, VerifyStartedOut, ViewInfo, ViewList, ViewRepresentation, VolumeCreate, VolumeCredentialsRequest, VolumeCredentialsResponse, VolumeExplanation, VolumeFile, VolumeFiles, VolumeGrant, VolumeGrantInfo, VolumeImportIn, VolumeImportOut, VolumeImportReport, VolumeInfo, VolumePermissions, VolumePermissionsUpdate, Volumes, WidgetIn, WidgetOut, WidgetPlace, WidgetRun, WidgetUpdate, WorkspaceCatalogCreate, WorkspaceCatalogInfo, WorkspaceCatalogList, WorkspaceComputeProfiles, WorkspaceCreate, WorkspaceInfo, WorkspaceJobInfo, WorkspaceJobList, WorkspaceJobRunInfo, WorkspaceJobRunList, WorkspaceJobStats, WorkspaceList, WorkspaceStorageOut, WorkspaceSummaryOut, WorkspaceUpdate):
+for _m in (AccessExplainOut, AccountIdp, AccountOut, AccountSession, AccountSessionOut, AlertOut, AlertStatus, Alerts, AssignedTagOut, AuditEvents, AuditIngestOut, BundleEntryOut, BundleGrantIn, BundleTargetOut, BundleVolumeIn, CatalogBindingInfo, CatalogBindingList, CatalogBindingUpdate, CatalogCreate, CatalogGrantsOut, CatalogInfo, CatalogList, CatalogScope, CatalogUpdate, ChangeIn, ChartSpec, CheckOut, ClassificationSuggestionOut, ClassificationSuggestions, ClassificationUpdate, ColumnInfo, ColumnQualityOut, ColumnRef, ColumnSchema, ColumnStatsOut, ColumnTagEvent, ColumnTagHistory, ComputeProfileAdmin, ComputeProfileInfo, ComputeProfilesBind, ComputeProfilesOut, ConfigComputeProfile, ConfigInfo, ConflictingMaskOut, ContractListItem, ContractOut, ContractPut, ContractStatusOut, CoverageEntry, DashboardImport, DashboardImported, DashboardIn, DashboardList, DashboardOut, DashboardUpdate, DashboardWidgetList, DashboardWidgetResult, DatabricksCoverage, DbcNotebookOut, DbtImportOut, DbtPackageVersionOut, DbtPackageVersions, DeadLetterOut, DeadLetters, Definition, Deliveries, DeliveryOut, DependencyFindingOut, DependencyFindingsOut, DependencyNoteOut, DeploymentIn, DeploymentOut, DeploymentValidateIn, DeploymentValidateOut, DestinationOut, DestinationWrite, DestroyOut, DetectionRunOut, DigestOut, DigestWorkspace, DriftOut, EmailTarget, EnvironmentExceptions, EnvironmentFindings, EnvironmentInfo, EnvironmentLock, EnvironmentLog, EnvironmentRef, EnvironmentSave, ErrorInfo, EventDetail, EventOut, ExceptionIn, ExceptionInfo, ExecutedRows, ExplainMaskOut, ExplainOut, ExplainRowFilterOut, ExportCheck, ExternalPolicyMove, ExternalPolicyMoveIn, FileUsageList, FileUsageOut, FlightSqlHost, FromDbt, GatewayAuditOut, GitCredentialOut, GitOAuthComplete, GitOAuthStartOut, GitProviderOut, GitProviders, GitToken, Given, GlossaryImport, GlossaryTermCreate, GlossaryTermHistory, GlossaryTermStatus, GlossaryTermUpdate, GlossaryTerms, GovernanceChange, GovernanceChanges, GrantJobOut, GrantOut, GroupInfo, Groups, HistoryEntry, HistoryEntryList, IdentityRemovedOut, ImpactItemOut, ImpactOut, ImportDataset, ImportOut, ImportPage, ImportSql, ImportWidget, InactiveOut, InboxItem, InboxOut, IngestLedgerItem, IngestLedgerList, IngestLedgerSummary, IngestOut, ItemChangeOut, JobBuilderCheckIn, JobBuilderCheckOut, JobBuilderExportIn, JobBuilderExportOut, JobBuilderImportIn, JobBuilderImportOut, JobBuilderJobOut, JobEventPending, JobEventTriggerOut, JobEventTypeOut, JobForEachOut, JobGrantIn, JobGrantOut, JobInfo, JobList, JobPermissionsIn, JobPermissionsOut, JobRunEventOut, JobRunInfo, JobRunList, JobRunStatsOut, JobTaskOut, JobTaskRunInfo, JobUpdate, JobsConsentComplete, JobsConsentStartOut, JobsDeployOut, JobsIdentityOut, JobsProblemOut, JobsRevokedOut, JobsSummaryOut, LastDeliveryOut, LastReadOut, LastRefresh, Limits, LimitsOut, LineageColumnChangeOut, LineageColumnEdgeOut, LineageEdgeOut, LineageGraphOut, LineageJobOut, LineageJobSqlOut, LineageNodeOut, LineageStatusOut, LineageTableColumnOut, LineageTableOut, LinkOut, Maintenance, MaskChangeOut, MaskConflictOut, MaskOut, MaskedSource, MeOut, MoveReason, MovedGrant, MyGitCredentials, MySecrets, NodeQualityOut, NotificationsOut, OneOffJobRunCreate, OneOffJobRunInfo, OperatorMetric, OwnerOut, PageIn, PageOut, PermissionsChangeItem, PermissionsInfo, PermissionsOut, PermissionsUpdate, PreviewOut, PrincipalIn, PrincipalOut, PrivilegeAssignment, PrivilegeExplainOut, ProducerCreate, ProducerCreatedOut, ProducerOut, Producers, ProfileOut, ProfileSummaryOut, ProjectActionEstimateOut, ProjectActionOut, ProjectActionResult, ProjectActionRun, ProjectActions, ProjectBranchCreate, ProjectBranchGitOut, ProjectBranchName, ProjectBranchOut, ProjectCommit, ProjectCommitCreate, ProjectCommitOut, ProjectCreate, ProjectCreated, ProjectDbcImportOut, ProjectDbtEdge, ProjectDbtGraph, ProjectDbtNode, ProjectDetail, ProjectDiff, ProjectDiffOut, ProjectDocsTicket, ProjectEnvironments, ProjectExplainOut, ProjectFileCreate, ProjectFileOut, ProjectFileSave, ProjectFiles, ProjectGrantIn, ProjectGrantOut, ProjectHead, ProjectHistory, ProjectInfo, ProjectLastRun, ProjectList, ProjectParamOut, ProjectPermissionsOut, ProjectPermissionsSet, ProjectPullOut, ProjectRunArtifact, ProjectRunInfo, ProjectRunList, ProjectScaffoldOut, ProjectTreeEntry, ProjectUpdate, ProjectUpdated, PropertyOut, QualityRunCreate, QualityRuns, QualitySummary, QueryEngine, QueryEngines, QueryItemOut, QueryOut, QueryStatsOut, ReasonOut, RecentOut, RefreshRun, RefreshSource, RefreshedStatus, RefreshedTableIn, RefreshedTableInfo, RefreshedTableList, RemoteBranch, RemoteBranches, RemovedOut, ResultManifest, ResultPage, RowFilterOut, RuleOut, RunAsGrantOut, RunCatalogScope, RunCatalogScopeInfo, RunNow, RunOut, RunScopeCapIn, RunScopeCapOut, RunSummaryOut, SampleColumn, SampleInfo, SampleQuestion, SavedChartIn, SavedChartList, SavedChartOut, SavedChartUpdate, SavedQueryIn, SavedQueryList, SavedQueryOut, SavedQueryUpdate, Schedule, SchemaCreate, SchemaInfo, SchemaList, SearchGroup, SearchHit, SearchOut, SearchResults, SearchTable, SearchTerm, SecretExplainOut, SecretGrantIn, SecretGrantOut, SecretOut, SecretPermissionsOut, SecretPermissionsUpdate, SecretRewrapOut, SecretScopeCreate, SecretScopeOut, SecretScopes, SecretUseOut, SecretValue, Secrets, SelectAdminMissing, SelectBackfillOut, SelectCatalog, SelectCoverageOut, SelectMissing, SessionPackages, SessionPip, ShortSecretOut, ShortSecrets, SlaOut, SnapshotInfo, SnapshotList, SourceQualityOut, SpaceColumn, SpaceImport, SpaceImported, SpaceIn, SpaceList, SpaceOut, SpaceSummary, SpaceTable, SpaceTerm, SpaceUpdate, SparkOut, SqeOut, SqlAlertEvaluationList, SqlAlertEvaluationOut, SqlAlertIn, SqlAlertList, SqlAlertOut, SqlAlertUpdate, SqlEndpoint, SqlEndpointAuth, StatementColumn, StatementExecute, StatementExplain, StatementFailure, StatementInfo, StatementSubmit, StatementTranspile, StorageLocationGrant, StorageLocationGrantInfo, StorageLocationIn, StorageLocationInfo, StorageLocationList, StorageLocationPatch, StorageLocationPermissions, StorageLocationPermissionsUpdate, StorageNotificationsOut, StrayOut, StraysOut, StraysRemove, SubjectEraseOut, SubjectExportOut, SuggestionOut, SuggestionSourceOut, SuggestionsApply, SuggestionsOut, SystemComputeProfileOut, SystemJobRunOut, SystemKernelOut, SystemOut, SystemRunOut, SystemTagOut, TableAbout, TableAccess, TableContracts, TableInfo, TableLineageCounts, TableList, TableOverview, TableSummary, TableTermOut, TableTerms, TableWriter, TagOnColumnOut, TagOut, TagsOut, TemplateOut, TemplateRepoChange, TemplateRepoCreate, TemplateRepoOut, TemplateRepos, TemplateTypeOut, TemplatesOut, TermOut, TermVersionOut, TestOut, TranspileOut, TranspileReason, TranspiledStatement, TrustedQuery, TrustedResult, TrustedRun, Unmapped, Upload, UploadFromProject, UploadFromVolume, UploadLoad, Uploads, UpstreamProblemOut, UpstreamProblemsOut, VerificationOut, VerificationRun, VerifyOut, VerifyStartedOut, ViewInfo, ViewList, ViewRepresentation, VolumeCreate, VolumeCredentialsRequest, VolumeCredentialsResponse, VolumeExplanation, VolumeFile, VolumeFiles, VolumeGrant, VolumeGrantInfo, VolumeImportIn, VolumeImportOut, VolumeImportReport, VolumeInfo, VolumePermissions, VolumePermissionsUpdate, Volumes, WidgetIn, WidgetOut, WidgetPlace, WidgetRun, WidgetUpdate, WorkspaceCatalogCreate, WorkspaceCatalogInfo, WorkspaceCatalogList, WorkspaceComputeProfiles, WorkspaceCreate, WorkspaceInfo, WorkspaceJobInfo, WorkspaceJobList, WorkspaceJobRunInfo, WorkspaceJobRunList, WorkspaceJobStats, WorkspaceList, WorkspaceStorageOut, WorkspaceSummaryOut, WorkspaceUpdate):
     _m.model_rebuild()

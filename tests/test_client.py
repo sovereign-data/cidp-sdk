@@ -339,3 +339,37 @@ def test_space_update_preserves_hidden_items_by_default():
 
     with sql_client(handle) as api:
         assert api.spaces.update("sales", "d", {"trusted_queries": []}, version=7).hidden_queries == 1
+
+
+def test_alert_pause_sends_only_the_pause_and_the_version_read():
+    requests = []
+
+    def handle(request):
+        requests.append(request)
+        return httpx.Response(412, json={"code": "stale_version", "details": {"current": 4}})
+
+    with sql_client(handle) as api, pytest.raises(PreconditionFailed):
+        api.alerts.update("sales", "a", {"paused": True}, version=3)
+    assert [r.headers["if-match"] for r in requests] == ['"3"']
+    assert json.loads(requests[0].content) == {"paused": True}
+
+
+def test_session_packages_are_saved_to_requirements():
+    def handle(request):
+        if request.method == "GET":
+            assert request.url.params["branch"] == "main"
+            session = dict(kernel_id="k", notebook="a.ipynb", packages=["humanize"])
+            return httpx.Response(200, json=dict(items=[], sessions=[session], lock_enabled=True, build_enabled=True))
+        assert request.url.path.endswith("/projects/etl/environments/requirements")
+        assert json.loads(request.content) == {"branch": "main", "kernel_id": "k"}
+        return httpx.Response(
+            200,
+            json=dict(
+                path="requirements.txt", branch="main", sha="s", state="saved", binary=False, large=False,
+                content="humanize\n", kinds=[], editor="text", updated_by="sam", updated_at=NOW,
+            ),
+        )  # fmt: skip
+
+    with sql_client(handle) as api:
+        session = api.environments.list("sales", "etl", "main").sessions[0]
+        assert api.environments.save_session("sales", "etl", "main", session.kernel_id).content == "humanize\n"

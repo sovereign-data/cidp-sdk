@@ -75,6 +75,8 @@ class CIDPClient:
         self.saved_queries = services.SavedQueries(h)
         self.spaces = services.Spaces(h)
         self.charts = services.Charts(h)
+        self.alerts = services.Alerts(h)
+        self.environments = services.ProjectEnvironments(h)
         self.dashboards = services.Dashboards(h)
         # governance
         self.permissions = services.Permissions(h)

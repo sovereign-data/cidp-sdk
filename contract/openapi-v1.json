@@ -10,12 +10,12 @@
       "governance": "1.35",
       "iceberg": "1.0",
       "ingest": "1.6",
-      "jobs": "1.15",
+      "jobs": "1.16",
       "me": "1.10",
       "notifications": "1.3",
-      "projects": "1.15",
+      "projects": "1.18",
       "secrets": "1.3",
-      "sql": "1.13",
+      "sql": "1.16",
       "system": "1.9"
     }
   },
@@ -4614,7 +4614,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; a workspace the caller can see (in the handler)",
         "x-rate-class": "read"
@@ -4782,7 +4782,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -4941,7 +4941,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -5092,7 +5092,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -5224,7 +5224,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.admin",
         "x-rate-class": "admin",
@@ -8509,7 +8509,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -8732,7 +8732,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -8873,7 +8873,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -9088,7 +9088,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -9226,7 +9226,7 @@
         },
         "x-paged": false,
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view",
         "x-rate-class": "read",
@@ -9444,7 +9444,7 @@
         },
         "x-paged": false,
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.view",
         "x-rate-class": "read"
@@ -9575,7 +9575,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -9617,7 +9617,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StatementRows"
+                  "$ref": "#/components/schemas/ExecutedRows"
                 },
                 "example": {
                   "state": "SUCCEEDED",
@@ -9647,7 +9647,25 @@
                   "elapsed_ms": 820,
                   "engine": "sqe",
                   "ran_as": "engineer",
-                  "bytes_scanned": 18432
+                  "bytes_scanned": 18432,
+                  "operators": [
+                    {
+                      "id": 0,
+                      "parent": null,
+                      "name": "AggregateExec",
+                      "compute_ms": 1.5,
+                      "rows": 2,
+                      "bytes_scanned": null
+                    },
+                    {
+                      "id": 1,
+                      "parent": 0,
+                      "name": "DataSourceExec",
+                      "compute_ms": 0.4,
+                      "rows": 1550,
+                      "bytes_scanned": 18432
+                    }
+                  ]
                 }
               }
             }
@@ -9734,7 +9752,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -9747,7 +9765,7 @@
           "statements"
         ],
         "summary": "Statements Export",
-        "description": "A read-only statement's rows as a CSV, Parquet or Excel (``xlsx``) file, up to ``PORTAL_DATA_EXPORT_ROW_CAP``\nrows, as the caller. CSV escapes spreadsheet formulas. In Excel a number it cannot hold exactly is text, and a\nresult it cannot hold is refused (``export_too_large``). ``X-Row-Count`` and ``X-Truncated`` say how much came\nback.\n\nStability: preview. Permission: data.view; view on the workspace.",
+        "description": "A read-only statement's rows as a CSV, Parquet or Excel (``xlsx``) file, up to ``PORTAL_DATA_EXPORT_ROW_CAP``\nrows, as the caller. CSV escapes spreadsheet formulas. In Excel a number it cannot hold exactly is text, and a\nresult it cannot hold is refused (``export_too_large``). ``X-Row-Count`` and ``X-Truncated`` say how much came\nback. ``rows=all`` gives every row instead, whatever ``row_limit`` says: a result of more than\n``PORTAL_DATA_EXPORT_ALL_ROW_CAP`` rows or ``PORTAL_DATA_EXPORT_ALL_MAX_BYTES`` is refused (``export_over_limit``)\nand gives no file. One such export runs at a time; another is answered 429.\n\nStability: preview. Permission: data.view; view on the workspace.",
         "operationId": "statements_export",
         "parameters": [
           {
@@ -9772,6 +9790,20 @@
               "type": "string",
               "default": "csv",
               "title": "Format"
+            }
+          },
+          {
+            "name": "rows",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "capped",
+                "all"
+              ],
+              "type": "string",
+              "default": "capped",
+              "title": "Rows"
             }
           }
         ],
@@ -9890,7 +9922,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -10056,7 +10088,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -10262,7 +10294,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -10371,7 +10403,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query"
@@ -10491,7 +10523,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -10695,7 +10727,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -10849,7 +10881,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; sharing needs operate (in the handler)",
         "x-rate-class": "query",
@@ -11047,7 +11079,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -11249,7 +11281,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin; sharing needs operate (in the handler)",
         "x-rate-class": "query",
@@ -11388,7 +11420,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin (in the handler)",
         "x-rate-class": "query",
@@ -11594,7 +11626,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -11786,7 +11818,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin (in the handler)",
         "x-rate-class": "query",
@@ -11991,7 +12023,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin (in the handler)",
         "x-rate-class": "query",
@@ -12159,11 +12191,1368 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin (in the handler)",
         "x-rate-class": "query",
         "x-audit-action": "data.sql.chart.changed"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/alerts": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Alerts List",
+        "description": "The alerts on saved queries the caller can see, by name, with their state; an operator sees all of them.\n\nStability: stable. Permission: data.view; view on the workspace.",
+        "operationId": "alerts_list",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "saved_query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the alerts on this saved query",
+              "title": "Saved Query"
+            },
+            "description": "Only the alerts on this saved query"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ok",
+                    "triggered",
+                    "error",
+                    "unknown"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the alerts in this state",
+              "title": "State"
+            },
+            "description": "Only the alerts in this state"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "From the previous page's next_cursor; omit for the first page",
+              "title": "Cursor"
+            },
+            "description": "From the previous page's next_cursor; omit for the first page"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Items per page",
+              "default": 100,
+              "title": "Limit"
+            },
+            "description": "Items per page"
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated fields to return: of each item of a list, or of the object. An unknown field is 400 invalid_parameter (data-api-consistency C19)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqlAlertList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "7f6e5d4c-3b2a-4f1e-8d9c-0b1a2c3d4e5f",
+                      "workspace": "sales",
+                      "name": "Too few Dutch customers",
+                      "saved_query_id": "6b5a4f3e-2d1c-4b0a-9f8e-7d6c5b4a3f2e",
+                      "saved_query_name": "Customers per country",
+                      "owner": "engineer",
+                      "mine": true,
+                      "column": "n",
+                      "reducer": "first",
+                      "op": "<",
+                      "threshold": 1000,
+                      "schedule": {
+                        "cron": "0 7 * * *",
+                        "timezone": "Europe/Amsterdam",
+                        "paused": false
+                      },
+                      "destinations": [
+                        "data-team",
+                        {
+                          "email": "team@example.org"
+                        }
+                      ],
+                      "renotify": "once",
+                      "renotify_minutes": null,
+                      "include_value": false,
+                      "state": "ok",
+                      "state_changed_at": "2026-12-24T06:00:00Z",
+                      "outcome_code": null,
+                      "value_withheld": null,
+                      "last_evaluated_at": "2026-12-29T06:00:00Z",
+                      "next_evaluation_at": "2026-12-30T06:00:00Z",
+                      "version": 2,
+                      "created_at": "2026-12-23T09:00:00Z",
+                      "updated_at": "2026-12-23T10:00:00Z",
+                      "actions": null
+                    }
+                  ],
+                  "next_cursor": null
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.16",
+        "x-stability": "stable",
+        "x-permission": "data.view; view on the workspace",
+        "x-rate-class": "read"
+      },
+      "post": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Alerts Create",
+        "description": "An alert that runs the saved query on its schedule as the caller. Who may run SQL here may create one.\nIt needs the caller's consent for jobs to run as them: without it, its state is ``error`` with\n``consent_required``.\n\nStability: stable. Permission: data.view; view on the workspace.",
+        "operationId": "alerts_create",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Makes the request safe to repeat for 24 hours: a repeat answers the first answer with `Idempotent-Replayed: true`, another request with the same key is 409 `idempotency_conflict` (data-api-consistency C10).",
+              "title": "Idempotency-Key"
+            },
+            "description": "Makes the request safe to repeat for 24 hours: a repeat answers the first answer with `Idempotent-Replayed: true`, another request with the same key is 409 `idempotency_conflict` (data-api-consistency C10)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqlAlertIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqlAlertOut"
+                },
+                "example": {
+                  "id": "7f6e5d4c-3b2a-4f1e-8d9c-0b1a2c3d4e5f",
+                  "workspace": "sales",
+                  "name": "Too few Dutch customers",
+                  "saved_query_id": "6b5a4f3e-2d1c-4b0a-9f8e-7d6c5b4a3f2e",
+                  "saved_query_name": "Customers per country",
+                  "owner": "engineer",
+                  "mine": true,
+                  "column": "n",
+                  "reducer": "first",
+                  "op": "<",
+                  "threshold": 1000,
+                  "schedule": {
+                    "cron": "0 7 * * *",
+                    "timezone": "Europe/Amsterdam",
+                    "paused": false
+                  },
+                  "destinations": [
+                    "data-team",
+                    {
+                      "email": "team@example.org"
+                    }
+                  ],
+                  "renotify": "once",
+                  "renotify_minutes": null,
+                  "include_value": false,
+                  "state": "unknown",
+                  "state_changed_at": "2026-12-23T09:00:00Z",
+                  "outcome_code": null,
+                  "value_withheld": null,
+                  "last_evaluated_at": null,
+                  "next_evaluation_at": "2026-12-24T06:00:00Z",
+                  "version": 1,
+                  "created_at": "2026-12-23T09:00:00Z",
+                  "updated_at": "2026-12-23T09:00:00Z",
+                  "actions": [
+                    "delete",
+                    "evaluate",
+                    "pause",
+                    "update"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.16",
+        "x-stability": "stable",
+        "x-permission": "data.view; view on the workspace",
+        "x-rate-class": "query",
+        "x-audit-action": "data.sql.alert.create",
+        "x-idempotency-key": true
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/alerts/{alert_id}": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Alerts Get",
+        "description": "One alert: its condition, schedule, destinations and state.\n\nStability: stable. Permission: data.view; view on the workspace.",
+        "operationId": "alerts_get",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Alert Id"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated fields to return: of each item of a list, or of the object. An unknown field is 400 invalid_parameter (data-api-consistency C19)."
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A tag from an earlier read: 304 with no body while the resource still has it (weak comparison; data-api-consistency C18.4)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqlAlertOut"
+                },
+                "example": {
+                  "id": "7f6e5d4c-3b2a-4f1e-8d9c-0b1a2c3d4e5f",
+                  "workspace": "sales",
+                  "name": "Too few Dutch customers",
+                  "saved_query_id": "6b5a4f3e-2d1c-4b0a-9f8e-7d6c5b4a3f2e",
+                  "saved_query_name": "Customers per country",
+                  "owner": "engineer",
+                  "mine": true,
+                  "column": "n",
+                  "reducer": "first",
+                  "op": "<",
+                  "threshold": 1000,
+                  "schedule": {
+                    "cron": "0 7 * * *",
+                    "timezone": "Europe/Amsterdam",
+                    "paused": false
+                  },
+                  "destinations": [
+                    "data-team",
+                    {
+                      "email": "team@example.org"
+                    }
+                  ],
+                  "renotify": "once",
+                  "renotify_minutes": null,
+                  "include_value": false,
+                  "state": "ok",
+                  "state_changed_at": "2026-12-24T06:00:00Z",
+                  "outcome_code": null,
+                  "value_withheld": null,
+                  "last_evaluated_at": "2026-12-29T06:00:00Z",
+                  "next_evaluation_at": "2026-12-30T06:00:00Z",
+                  "version": 2,
+                  "created_at": "2026-12-23T09:00:00Z",
+                  "updated_at": "2026-12-23T10:00:00Z",
+                  "actions": [
+                    "delete",
+                    "evaluate",
+                    "pause",
+                    "update"
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The resource's tag (weak with fields)."
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "304": {
+            "description": "Not Modified: the resource still has the tag asked about",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The resource's tag (weak with fields)."
+              }
+            }
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.16",
+        "x-stability": "stable",
+        "x-permission": "data.view; view on the workspace",
+        "x-rate-class": "read"
+      },
+      "patch": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Alerts Update",
+        "description": "The owner changes the alert; another condition starts again at ``unknown``. An operator of the workspace may\nsend ``{\"paused\": true}`` for anyone's.\n\nStability: stable. Permission: data.view; view on the workspace; owner; operate may pause (in the handler).",
+        "operationId": "alerts_update",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Alert Id"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "if-match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The ETag of the alert; an evaluation does not change it",
+              "title": "If-Match"
+            },
+            "description": "The ETag of the alert; an evaluation does not change it"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqlAlertUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqlAlertOut"
+                },
+                "example": {
+                  "id": "7f6e5d4c-3b2a-4f1e-8d9c-0b1a2c3d4e5f",
+                  "workspace": "sales",
+                  "name": "Too few Dutch customers",
+                  "saved_query_id": "6b5a4f3e-2d1c-4b0a-9f8e-7d6c5b4a3f2e",
+                  "saved_query_name": "Customers per country",
+                  "owner": "engineer",
+                  "mine": true,
+                  "column": "n",
+                  "reducer": "first",
+                  "op": "<",
+                  "threshold": 1200,
+                  "schedule": {
+                    "cron": "0 7 * * *",
+                    "timezone": "Europe/Amsterdam",
+                    "paused": false
+                  },
+                  "destinations": [
+                    "data-team",
+                    {
+                      "email": "team@example.org"
+                    }
+                  ],
+                  "renotify": "once",
+                  "renotify_minutes": null,
+                  "include_value": false,
+                  "state": "unknown",
+                  "state_changed_at": "2026-12-24T06:00:00Z",
+                  "outcome_code": null,
+                  "value_withheld": null,
+                  "last_evaluated_at": "2026-12-29T06:00:00Z",
+                  "next_evaluation_at": "2026-12-30T06:00:00Z",
+                  "version": 3,
+                  "created_at": "2026-12-23T09:00:00Z",
+                  "updated_at": "2026-12-23T10:00:00Z",
+                  "actions": [
+                    "delete",
+                    "evaluate",
+                    "pause",
+                    "update"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Precondition Failed"
+          },
+          "428": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Precondition Required"
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.16",
+        "x-stability": "stable",
+        "x-permission": "data.view; view on the workspace; owner; operate may pause (in the handler)",
+        "x-rate-class": "query",
+        "x-audit-action": "data.sql.alert.update"
+      },
+      "delete": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Alerts Delete",
+        "description": "The alert and its history; its owner or an operator of the workspace. Deleting its saved query does the same.\n\nStability: stable. Permission: data.view; view on the workspace; owner or operate (in the handler).",
+        "operationId": "alerts_delete",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Alert Id"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "if-match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The ETag of the alert; an evaluation does not change it",
+              "title": "If-Match"
+            },
+            "description": "The ETag of the alert; an evaluation does not change it"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Precondition Failed"
+          },
+          "428": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Precondition Required"
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.16",
+        "x-stability": "stable",
+        "x-permission": "data.view; view on the workspace; owner or operate (in the handler)",
+        "x-rate-class": "query",
+        "x-audit-action": "data.sql.alert.delete"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/alerts/{alert_id}/evaluations": {
+      "post": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Alert Evaluations Create",
+        "description": "Evaluate the alert now, as its owner, who must be the caller. The state is kept and its message goes out as\nafter a scheduled evaluation.\n\nStability: stable. Permission: data.view; view on the workspace; owner (in the handler).",
+        "operationId": "alert_evaluations_create",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Alert Id"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqlAlertEvaluationOut"
+                },
+                "example": {
+                  "id": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+                  "evaluated_at": "2026-12-29T06:00:00Z",
+                  "state": "ok",
+                  "outcome_code": null,
+                  "query_version": 1,
+                  "duration_ms": 640,
+                  "value_withheld": null
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.16",
+        "x-stability": "stable",
+        "x-permission": "data.view; view on the workspace; owner (in the handler)",
+        "x-rate-class": "query",
+        "x-audit-action": "data.sql.alert.evaluate"
+      },
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Alert Evaluations List",
+        "description": "The alert's evaluations, newest first: when, the state and why. Never a value.\n\nStability: stable. Permission: data.view; view on the workspace.",
+        "operationId": "alert_evaluations_list",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Alert Id"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "From the previous page's next_cursor; omit for the first page",
+              "title": "Cursor"
+            },
+            "description": "From the previous page's next_cursor; omit for the first page"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Items per page",
+              "default": 100,
+              "title": "Limit"
+            },
+            "description": "Items per page"
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated fields to return: of each item of a list, or of the object. An unknown field is 400 invalid_parameter (data-api-consistency C19)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqlAlertEvaluationList"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+                      "evaluated_at": "2026-12-29T06:00:00Z",
+                      "state": "ok",
+                      "outcome_code": null,
+                      "query_version": 1,
+                      "duration_ms": 640,
+                      "value_withheld": null
+                    }
+                  ],
+                  "next_cursor": null
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "sql",
+        "x-service-version": "1.16",
+        "x-stability": "stable",
+        "x-permission": "data.view; view on the workspace",
+        "x-rate-class": "read"
       }
     },
     "/api/data/v1/workspaces/{workspace}/dashboards": {
@@ -12367,7 +13756,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -12545,7 +13934,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; sharing needs operate (in the handler)",
         "x-rate-class": "query",
@@ -12747,7 +14136,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -12967,7 +14356,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -13190,7 +14579,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin; sharing needs operate (in the handler)",
         "x-rate-class": "query",
@@ -13348,7 +14737,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin (in the handler)",
         "x-rate-class": "query",
@@ -13550,7 +14939,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -13740,7 +15129,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin (in the handler)",
         "x-rate-class": "query",
@@ -13943,7 +15332,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin (in the handler)",
         "x-rate-class": "query",
@@ -14111,7 +15500,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin (in the handler)",
         "x-rate-class": "query",
@@ -14301,7 +15690,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -14488,7 +15877,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -14723,7 +16112,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; sharing needs operate (in the handler)",
         "x-rate-class": "query",
@@ -14962,7 +16351,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -15217,7 +16606,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -15481,7 +16870,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin; sharing needs operate (in the handler)",
         "x-rate-class": "query",
@@ -15639,7 +17028,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; owner or data.admin (in the handler)",
         "x-rate-class": "query",
@@ -15840,7 +17229,7 @@
           }
         },
         "x-service": "sql",
-        "x-service-version": "1.13",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query",
@@ -23950,7 +25339,7 @@
           "quality-runs"
         ],
         "summary": "Quality Runs List",
-        "description": "The table's latest 20 runs, newest first.\n\nStability: preview. Permission: data.view; view on the workspace.",
+        "description": "The table's latest 20 runs, newest first: its contract's and its dbt tests' (``source``); empty without either.\n\nStability: preview. Permission: data.view; view on the workspace.",
         "operationId": "quality_runs_list",
         "parameters": [
           {
@@ -25111,7 +26500,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -25321,7 +26710,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; the owner group is one of the workspace's groups the caller is in (in the handler)",
         "x-rate-class": "write",
@@ -25496,7 +26885,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -25723,7 +27112,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -25950,7 +27339,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -26101,7 +27490,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -26307,7 +27696,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -26457,7 +27846,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write",
@@ -26641,7 +28030,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write",
@@ -26845,7 +28234,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -26995,7 +28384,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write"
@@ -27156,7 +28545,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write"
@@ -27324,7 +28713,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -27632,7 +29021,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -27814,7 +29203,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -27996,7 +29385,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; the action's privilege on the project (in the handler)",
         "x-rate-class": "query",
@@ -28119,6 +29508,7 @@
                       "created_at": "2026-10-10T09:20:00Z",
                       "started_at": "2026-10-10T09:20:02Z",
                       "finished_at": null,
+                      "lock_hash": null,
                       "catalog": null,
                       "catalog_binding": null,
                       "catalog_scope": null,
@@ -28153,6 +29543,7 @@
                       "created_at": "2026-10-10T09:14:00Z",
                       "started_at": "2026-10-10T09:14:03Z",
                       "finished_at": "2026-10-10T09:15:41Z",
+                      "lock_hash": null,
                       "catalog": null,
                       "catalog_binding": null,
                       "catalog_scope": null,
@@ -28193,6 +29584,7 @@
                       "created_at": "2026-10-09T15:02:00Z",
                       "started_at": "2026-10-09T15:02:02Z",
                       "finished_at": "2026-10-09T15:02:40Z",
+                      "lock_hash": null,
                       "catalog": null,
                       "catalog_binding": null,
                       "catalog_scope": null,
@@ -28299,7 +29691,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -28395,6 +29787,7 @@
                   "created_at": "2026-10-10T09:14:00Z",
                   "started_at": "2026-10-10T09:14:03Z",
                   "finished_at": "2026-10-10T09:15:41Z",
+                  "lock_hash": null,
                   "catalog": null,
                   "catalog_binding": null,
                   "catalog_scope": null,
@@ -28512,7 +29905,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW, or CAN VIEW on a job whose task ran it (in the handler)",
         "x-rate-class": "read"
@@ -28710,7 +30103,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; as the run (in the handler)",
         "x-rate-class": "read"
@@ -28933,7 +30326,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; as the run (in the handler)",
         "x-rate-class": "read"
@@ -29074,7 +30467,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; as the run (in the handler)",
         "x-rate-class": "write",
@@ -29146,6 +30539,7 @@
                   "created_at": "2026-10-10T09:20:00Z",
                   "started_at": "2026-10-10T09:20:02Z",
                   "finished_at": "2026-10-10T09:21:10Z",
+                  "lock_hash": null,
                   "catalog": null,
                   "catalog_binding": null,
                   "catalog_scope": null,
@@ -29239,7 +30633,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; who started it, or CAN MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -29399,7 +30793,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; as the run (in the handler)",
         "x-rate-class": "read"
@@ -29556,7 +30950,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -29699,7 +31093,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write",
@@ -29859,7 +31253,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write",
@@ -29914,7 +31308,8 @@
                 },
                 "example": {
                   "sha": "2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b57",
-                  "jobs": null
+                  "jobs": null,
+                  "dependencies": null
                 }
               }
             }
@@ -30001,7 +31396,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
         "x-rate-class": "write",
@@ -30177,7 +31572,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -30359,7 +31754,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read"
@@ -30537,7 +31932,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE (in the handler)",
         "x-rate-class": "write",
@@ -30721,10 +32116,1512 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "query"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/projects/{project}/environments": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Projects Environments List",
+        "description": "CAN VIEW. The project's own environment and those ``project.yml`` names: each lock and the state of its image.\n\nStability: preview. Permission: data.view; view on the workspace; CAN VIEW (in the handler).",
+        "operationId": "projects_environments_list",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "The branch",
+              "title": "Branch"
+            },
+            "description": "The branch"
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated fields to return: of each item of a list, or of the object. An unknown field is 400 invalid_parameter (data-api-consistency C19)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectEnvironments"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "environment_key": null,
+                      "requirements": "requirements.txt",
+                      "lock": "requirements.lock",
+                      "lock_sha": "2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b57",
+                      "lock_hash": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+                      "state": "ready",
+                      "stale": false,
+                      "packages": 14,
+                      "size_bytes": 48210944,
+                      "error": null,
+                      "updated_at": "2026-10-10T09:14:00Z"
+                    },
+                    {
+                      "environment_key": "daily",
+                      "requirements": "daily/requirements.txt",
+                      "lock": "daily/requirements.lock",
+                      "lock_sha": null,
+                      "lock_hash": null,
+                      "state": "unlocked",
+                      "stale": false,
+                      "packages": null,
+                      "size_bytes": null,
+                      "error": null,
+                      "updated_at": null
+                    }
+                  ],
+                  "sessions": [
+                    {
+                      "kernel_id": "0b7f7c56-3f0e-4c0f-9a57-6d3a1c2e4b10",
+                      "notebook": "notebooks/explore.ipynb",
+                      "packages": [
+                        "openpyxl>=3.1"
+                      ]
+                    }
+                  ],
+                  "lock_enabled": true,
+                  "build_enabled": true
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-paged": false,
+        "x-service": "projects",
+        "x-service-version": "1.18",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
+        "x-rate-class": "read"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/projects/{project}/environments/log": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Projects Environments Log Get",
+        "description": "CAN VIEW. The log of the environment's last build, as far as it is.\n\nStability: preview. Permission: data.view; view on the workspace; CAN VIEW (in the handler).",
+        "operationId": "projects_environments_log_get",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "The branch",
+              "title": "Branch"
+            },
+            "description": "The branch"
+          },
+          {
+            "name": "environment_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A named environment; none: the project's own",
+              "title": "Environment Key"
+            },
+            "description": "A named environment; none: the project's own"
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated fields to return: of each item of a list, or of the object. An unknown field is 400 invalid_parameter (data-api-consistency C19)."
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A tag from an earlier read: 304 with no body while the resource still has it (weak comparison; data-api-consistency C18.4)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentLog"
+                },
+                "example": {
+                  "state": "ready",
+                  "log": "Building 14 packages from requirements.lock\nInstalled 14 packages\nReady\n"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The resource's tag (weak with fields)."
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "304": {
+            "description": "Not Modified: the resource still has the tag asked about",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The resource's tag (weak with fields)."
+              }
+            }
+          }
+        },
+        "x-service": "projects",
+        "x-service-version": "1.18",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
+        "x-rate-class": "read"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/projects/{project}/environments/lock": {
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Projects Environment Lock",
+        "description": "CAN EDIT. Resolves the draft of ``requirements.txt``, checks the packages for known vulnerabilities and saves the\nlock beside it as a draft. The environment's image is then built in the background, where this deployment does.\n\nStability: preview. Permission: data.view; view on the workspace; CAN EDIT (in the handler).",
+        "operationId": "projects_environment_lock",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnvironmentLock"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectFileOut"
+                },
+                "example": {
+                  "path": "requirements.lock",
+                  "branch": "feature/accruals",
+                  "sha": "2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b57",
+                  "state": "added",
+                  "binary": false,
+                  "large": false,
+                  "content": "openpyxl==3.1.5 \\\n    --hash=sha256:5282c12b5282c12b5282c12b5282c12b5282c12b5282c12b5282c12b5282c12b\n",
+                  "kinds": [
+                    "dbt"
+                  ],
+                  "editor": "sql",
+                  "updated_by": "engineer",
+                  "updated_at": "2026-10-10T09:12:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "projects",
+        "x-service-version": "1.18",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
+        "x-rate-class": "write",
+        "x-audit-action": "data.env.lock"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/projects/{project}/environments/requirements": {
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Projects Environment Requirements Save",
+        "description": "CAN EDIT. Adds what you installed with ``%pip install`` in one of your kernels to the project's own\n``requirements.txt``, as a draft. Other lines stay. Nothing is locked: ask for the lock next.\n\nStability: preview. Permission: data.view; view on the workspace; CAN EDIT (in the handler).",
+        "operationId": "projects_environment_requirements_save",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnvironmentSave"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectFileOut"
+                },
+                "example": {
+                  "path": "requirements.txt",
+                  "branch": "feature/accruals",
+                  "sha": "5e7a9c1b3d5f7a9c1b3d5f7a9c1b3d5f7a9c1b3d",
+                  "state": "added",
+                  "binary": false,
+                  "large": false,
+                  "content": "openpyxl>=3.1\n",
+                  "kinds": [
+                    "dbt"
+                  ],
+                  "editor": "sql",
+                  "updated_by": "engineer",
+                  "updated_at": "2026-10-10T09:12:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "projects",
+        "x-service-version": "1.18",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
+        "x-rate-class": "write"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/projects/{project}/environments/build": {
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Projects Environment Build",
+        "description": "CAN EDIT. Builds the image of the environment's lock when there is none, also after a build that failed.\n\nStability: preview. Permission: data.view; view on the workspace; CAN EDIT (in the handler).",
+        "operationId": "projects_environment_build",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnvironmentRef"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentInfo"
+                },
+                "example": {
+                  "environment_key": null,
+                  "requirements": "requirements.txt",
+                  "lock": "requirements.lock",
+                  "lock_sha": "2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b57",
+                  "lock_hash": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+                  "state": "queued",
+                  "stale": false,
+                  "packages": 14,
+                  "size_bytes": null,
+                  "error": null,
+                  "updated_at": "2026-10-10T09:14:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "projects",
+        "x-service-version": "1.18",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; CAN EDIT (in the handler)",
+        "x-rate-class": "write"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/projects/{project}/environments/findings": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Projects Environment Findings List",
+        "description": "CAN VIEW. Known vulnerabilities in the packages the branch's dependency files name, by file and line (at most\n500). The files are read, never executed. ``blocking``: a lock, a deploy or a build with it is refused. Empty when\nthe deployment has no environments.\n\nStability: preview. Permission: data.view; view on the workspace; CAN VIEW (in the handler).",
+        "operationId": "projects_environment_findings_list",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "branch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "The branch",
+              "title": "Branch"
+            },
+            "description": "The branch"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this file",
+              "title": "Path"
+            },
+            "description": "Only this file"
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated fields to return: of each item of a list, or of the object. An unknown field is 400 invalid_parameter (data-api-consistency C19)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentFindings"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "file": "requirements.txt",
+                      "line": 3,
+                      "package": "example-parser",
+                      "version": "2.0.0",
+                      "advisory": "GHSA-xxxx-xxxx-xxxx",
+                      "aliases": [
+                        "CVE-2026-0001"
+                      ],
+                      "severity": "high",
+                      "summary": "Unsafe parsing of untrusted input",
+                      "fixed": [
+                        "2.0.1"
+                      ],
+                      "certain": true,
+                      "excepted": false,
+                      "blocking": true
+                    }
+                  ],
+                  "notes": [
+                    {
+                      "file": "requirements.txt",
+                      "line": 7,
+                      "message": "No version: nothing to check before a lock"
+                    }
+                  ],
+                  "unavailable": null,
+                  "advisories_refreshed_at": "2026-10-10T03:00:00Z"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-paged": false,
+        "x-service": "projects",
+        "x-service-version": "1.18",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
+        "x-rate-class": "read"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/projects/{project}/environments/exceptions": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Projects Environment Exceptions List",
+        "description": "CAN VIEW. The vulnerabilities the project accepts, with the reason, by whom and until when.\n\nStability: preview. Permission: data.view; view on the workspace; CAN VIEW (in the handler).",
+        "operationId": "projects_environment_exceptions_list",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated fields to return: of each item of a list, or of the object. An unknown field is 400 invalid_parameter (data-api-consistency C19)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentExceptions"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "exception_id": "0b9f3c52-6a1e-4d7b-8c2f-1e5a7d9b3c40",
+                      "package": "example-parser",
+                      "advisory": "GHSA-xxxx-xxxx-xxxx",
+                      "reason": "The parser only reads our own files",
+                      "expired": false,
+                      "expires_at": "2026-11-09T09:20:00Z",
+                      "created_by": "engineer",
+                      "created_at": "2026-10-10T09:20:00Z"
+                    }
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/x-ndjson": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-paged": false,
+        "x-service": "projects",
+        "x-service-version": "1.18",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
+        "x-rate-class": "read"
+      },
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Projects Environment Exceptions Create",
+        "description": "CAN MANAGE. Accepts one advisory for one package in this project, for at most 90 days.\n\nStability: preview. Permission: data.view; view on the workspace; CAN MANAGE (in the handler).",
+        "operationId": "projects_environment_exceptions_create",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExceptionIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInfo"
+                },
+                "example": {
+                  "exception_id": "0b9f3c52-6a1e-4d7b-8c2f-1e5a7d9b3c40",
+                  "package": "example-parser",
+                  "advisory": "GHSA-xxxx-xxxx-xxxx",
+                  "reason": "The parser only reads our own files",
+                  "expired": false,
+                  "expires_at": "2026-11-09T09:20:00Z",
+                  "created_by": "engineer",
+                  "created_at": "2026-10-10T09:20:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "projects",
+        "x-service-version": "1.18",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; CAN MANAGE (in the handler)",
+        "x-rate-class": "write",
+        "x-audit-action": "data.env.exception.create"
+      }
+    },
+    "/api/data/v1/workspaces/{workspace}/projects/{project}/environments/exceptions/{exception_id}": {
+      "delete": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Projects Environment Exceptions Delete",
+        "description": "CAN MANAGE. The advisory blocks again, from the next lock, deploy or build.\n\nStability: preview. Permission: data.view; view on the workspace; CAN MANAGE (in the handler).",
+        "operationId": "projects_environment_exceptions_delete",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project"
+            }
+          },
+          {
+            "name": "exception_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Exception Id"
+            }
+          },
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workspace"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorInfo"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-service": "projects",
+        "x-service-version": "1.18",
+        "x-stability": "preview",
+        "x-permission": "data.view; view on the workspace; CAN MANAGE (in the handler)",
+        "x-rate-class": "write",
+        "x-audit-action": "data.env.exception.delete"
       }
     },
     "/api/data/v1/workspaces/{workspace}/projects/{project}/kernels": {
@@ -30858,7 +33755,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN RUN (in the handler)",
         "x-rate-class": "write",
@@ -31004,7 +33901,7 @@
         },
         "x-paged": false,
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN VIEW; the caller's own (in the handler)",
         "x-rate-class": "read"
@@ -31151,7 +34048,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN RUN; the kernel's owner (in the handler)",
         "x-rate-class": "write",
@@ -31289,7 +34186,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN RUN; the kernel's owner (in the handler)",
         "x-rate-class": "write",
@@ -31420,7 +34317,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; the kernel's owner (in the handler)",
         "x-rate-class": "write"
@@ -31574,7 +34471,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN RUN; the kernel's owner (in the handler)",
         "x-rate-class": "write",
@@ -31705,7 +34602,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; the kernel's owner (in the handler)",
         "x-rate-class": "write",
@@ -31878,7 +34775,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN VIEW (in the handler)",
         "x-rate-class": "read",
@@ -32016,7 +34913,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "internal",
         "x-permission": "data.view; view on the workspace; CAN VIEW; document updates CAN EDIT (in the handler)",
         "x-rate-class": "write"
@@ -32225,7 +35122,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -32581,7 +35478,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -32744,7 +35641,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; the action's privilege on the project; the caller's own D3 consent (in the handler)",
         "x-rate-class": "query",
@@ -33328,7 +36225,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -33633,7 +36530,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE on the job (in the handler)",
         "x-rate-class": "write"
@@ -33843,7 +36740,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -34048,7 +36945,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -34247,7 +37144,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE on the job (in the handler)",
         "x-rate-class": "write",
@@ -34501,7 +37398,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -34835,7 +37732,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read",
@@ -35083,7 +37980,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -35288,7 +38185,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE RUN (in the handler)",
         "x-rate-class": "write",
@@ -35541,7 +38438,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; CAN VIEW on the job; paths: READ VOLUME (in the handler)",
         "x-rate-class": "read",
@@ -35737,7 +38634,7 @@
         },
         "x-paged": false,
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; CAN VIEW on the job (in the handler)",
         "x-rate-class": "search"
@@ -35906,7 +38803,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "preview",
         "x-permission": "data.view; view on the workspace; CAN MANAGE RUN (in the handler)",
         "x-rate-class": "write",
@@ -36101,7 +38998,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -36275,7 +39172,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE on the project (in the handler)",
         "x-rate-class": "write",
@@ -36428,7 +39325,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN MANAGE on the project (in the handler)",
         "x-rate-class": "write",
@@ -36631,7 +39528,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write"
@@ -36813,7 +39710,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -36986,7 +39883,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.admin; data.view; view on the workspace",
         "x-rate-class": "write"
@@ -37133,7 +40030,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.admin; data.view; view on the workspace",
         "x-rate-class": "write"
@@ -37375,7 +40272,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write"
@@ -37540,7 +40437,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace; CAN EDIT on the project (in the handler)",
         "x-rate-class": "write",
@@ -37684,7 +40581,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "write",
@@ -38001,7 +40898,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -38259,7 +41156,7 @@
           }
         },
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -38436,7 +41333,7 @@
         },
         "x-paged": false,
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-stability": "stable",
         "x-permission": "data.view; view on the workspace",
         "x-rate-class": "read"
@@ -38686,7 +41583,7 @@
         },
         "x-stability": "preview",
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-permission": "data.view; view on the workspace; CAN VIEW on the project, or the table (in the handler)",
         "x-rate-class": "read"
       },
@@ -38836,7 +41733,7 @@
         },
         "x-stability": "preview",
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-permission": "data.view; view on the workspace; CAN EDIT on the project (in the handler)",
         "x-rate-class": "write",
         "x-audit-action": "data.refreshed_tables.create"
@@ -39060,7 +41957,7 @@
         },
         "x-stability": "preview",
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-permission": "data.view; view on the workspace; CAN VIEW on the project, or the table (in the handler)",
         "x-rate-class": "read"
       },
@@ -39198,7 +42095,7 @@
         },
         "x-stability": "preview",
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-permission": "data.view; view on the workspace; CAN EDIT on the project (in the handler)",
         "x-rate-class": "write",
         "x-audit-action": "data.refreshed_tables.delete"
@@ -39334,7 +42231,7 @@
         },
         "x-stability": "preview",
         "x-service": "jobs",
-        "x-service-version": "1.15",
+        "x-service-version": "1.16",
         "x-permission": "data.view; view on the workspace; CAN MANAGE RUN on the job (in the handler)",
         "x-rate-class": "write",
         "x-audit-action": "data.jobs.run"
@@ -52967,7 +55864,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "preview",
         "x-permission": "data.view",
         "x-rate-class": "read",
@@ -55611,7 +58508,7 @@
           }
         },
         "x-service": "projects",
-        "x-service-version": "1.15",
+        "x-service-version": "1.18",
         "x-stability": "preview",
         "x-permission": "public or key; a docs ticket: one run, one use, a minute (in the handler)",
         "x-rate-class": "read"
@@ -60404,8 +63301,164 @@
         ],
         "title": "DeliveryOut"
       },
+      "DependencyFindingOut": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "package": {
+            "type": "string",
+            "title": "Package"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "description": "The pinned or locked version, else the range"
+          },
+          "advisory": {
+            "type": "string",
+            "title": "Advisory"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aliases",
+            "default": []
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Severity"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "default": ""
+          },
+          "fixed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fixed",
+            "description": "The versions that fix it",
+            "default": []
+          },
+          "certain": {
+            "type": "boolean",
+            "title": "Certain",
+            "description": "False: only some versions the range allows have it"
+          },
+          "excepted": {
+            "type": "boolean",
+            "title": "Excepted",
+            "description": "An exception of the project accepts it for now",
+            "default": false
+          },
+          "blocking": {
+            "type": "boolean",
+            "title": "Blocking",
+            "description": "A lock, a deploy or a build with it is refused"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "line",
+          "package",
+          "version",
+          "advisory",
+          "severity",
+          "certain",
+          "blocking"
+        ],
+        "title": "DependencyFindingOut",
+        "description": "A known vulnerability in a package a dependency file names (data-environments E9)."
+      },
+      "DependencyFindingsOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DependencyFindingOut"
+            },
+            "type": "array",
+            "title": "Items",
+            "default": []
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/DependencyNoteOut"
+            },
+            "type": "array",
+            "title": "Notes",
+            "default": []
+          },
+          "unavailable": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable"
+          }
+        },
+        "type": "object",
+        "title": "DependencyFindingsOut"
+      },
+      "DependencyNoteOut": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "line",
+          "message"
+        ],
+        "title": "DependencyNoteOut"
+      },
       "DeploymentIn": {
         "properties": {
+          "branch": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Branch",
+            "description": "Development target source branch"
+          },
           "target": {
             "anyOf": [
               {
@@ -61145,6 +64198,334 @@
         ],
         "title": "DriftOut"
       },
+      "EmailTarget": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "pattern": "^[^@\\s]{1,64}@[A-Za-z0-9.-]{1,189}\\.[A-Za-z]{2,63}$",
+            "title": "Email"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "EmailTarget"
+      },
+      "EnvironmentExceptions": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ExceptionInfo"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "EnvironmentExceptions"
+      },
+      "EnvironmentFindings": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DependencyFindingOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/DependencyNoteOut"
+            },
+            "type": "array",
+            "title": "Notes",
+            "description": "What was not checked, and why"
+          },
+          "unavailable": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable",
+            "description": "Why nothing could be checked"
+          },
+          "advisories_refreshed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Advisories Refreshed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "notes"
+        ],
+        "title": "EnvironmentFindings"
+      },
+      "EnvironmentInfo": {
+        "properties": {
+          "environment_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Key",
+            "description": "Its name in project.yml; null for the project's own"
+          },
+          "requirements": {
+            "type": "string",
+            "title": "Requirements",
+            "description": "The path of its requirements.txt"
+          },
+          "lock": {
+            "type": "string",
+            "title": "Lock",
+            "description": "The path of its lock"
+          },
+          "lock_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lock Sha",
+            "description": "The lock file's sha: `base_sha` of the next lock"
+          },
+          "lock_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lock Hash",
+            "description": "Of the lock's packages; a run records it"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "unlocked",
+              "invalid",
+              "locked",
+              "queued",
+              "building",
+              "ready",
+              "failed",
+              "evicted"
+            ],
+            "title": "State",
+            "description": "`locked`: no image was asked for yet, or this deployment builds none"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale",
+            "description": "requirements.txt asks for something the lock does not have",
+            "default": false
+          },
+          "packages": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Packages"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes",
+            "description": "What the packages add to the runner image"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "environment_key",
+          "requirements",
+          "lock",
+          "state"
+        ],
+        "title": "EnvironmentInfo"
+      },
+      "EnvironmentLock": {
+        "properties": {
+          "branch": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Branch"
+          },
+          "environment_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Key"
+          },
+          "base_sha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Sha",
+            "description": "Current requirements.lock SHA, null for a new file"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "branch"
+        ],
+        "title": "EnvironmentLock"
+      },
+      "EnvironmentLog": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "unlocked",
+              "invalid",
+              "locked",
+              "queued",
+              "building",
+              "ready",
+              "failed",
+              "evicted"
+            ],
+            "title": "State"
+          },
+          "log": {
+            "type": "string",
+            "title": "Log"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "log"
+        ],
+        "title": "EnvironmentLog"
+      },
+      "EnvironmentRef": {
+        "properties": {
+          "branch": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Branch"
+          },
+          "environment_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Key"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "branch"
+        ],
+        "title": "EnvironmentRef"
+      },
+      "EnvironmentSave": {
+        "properties": {
+          "branch": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Branch"
+          },
+          "kernel_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Kernel Id",
+            "description": "Your kernel, as `sessions` names it"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "branch",
+          "kernel_id"
+        ],
+        "title": "EnvironmentSave"
+      },
       "ErrorInfo": {
         "properties": {
           "code": {
@@ -61446,6 +64827,189 @@
           "attributes"
         ],
         "title": "EventOut"
+      },
+      "ExceptionIn": {
+        "properties": {
+          "package": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "title": "Package"
+          },
+          "advisory": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]*$",
+            "title": "Advisory"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Reason"
+          },
+          "days": {
+            "type": "integer",
+            "maximum": 90.0,
+            "minimum": 1.0,
+            "title": "Days"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "package",
+          "advisory",
+          "reason",
+          "days"
+        ],
+        "title": "ExceptionIn"
+      },
+      "ExceptionInfo": {
+        "properties": {
+          "exception_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Exception Id"
+          },
+          "package": {
+            "type": "string",
+            "title": "Package"
+          },
+          "advisory": {
+            "type": "string",
+            "title": "Advisory"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "expired": {
+            "type": "boolean",
+            "title": "Expired"
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exception_id",
+          "package",
+          "advisory",
+          "reason",
+          "expires_at",
+          "expired",
+          "created_by",
+          "created_at"
+        ],
+        "title": "ExceptionInfo"
+      },
+      "ExecutedRows": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "const": "SUCCEEDED",
+            "title": "State",
+            "default": "SUCCEEDED"
+          },
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/StatementColumn"
+            },
+            "type": "array",
+            "title": "Columns"
+          },
+          "rows": {
+            "items": {
+              "items": {},
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "row_count": {
+            "type": "integer",
+            "title": "Row Count"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          },
+          "row_cap": {
+            "type": "integer",
+            "title": "Row Cap"
+          },
+          "elapsed_ms": {
+            "type": "integer",
+            "title": "Elapsed Ms"
+          },
+          "engine": {
+            "type": "string",
+            "title": "Engine"
+          },
+          "ran_as": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ran As"
+          },
+          "bytes_scanned": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bytes Scanned"
+          },
+          "operators": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/OperatorMetric"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operators"
+          }
+        },
+        "type": "object",
+        "required": [
+          "columns",
+          "rows",
+          "row_count",
+          "truncated",
+          "row_cap",
+          "elapsed_ms",
+          "engine"
+        ],
+        "title": "ExecutedRows",
+        "description": "The rows of a statement its caller just ran, with the engine's counters per operator (SQE only; null when the\nengine sent none, as where a row filter applies). Dashboards and trusted queries do not carry them."
       },
       "ExplainMaskOut": {
         "properties": {
@@ -67733,6 +71297,79 @@
         ],
         "title": "OneOffJobRunInfo"
       },
+      "OperatorMetric": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Id"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,80}Exec$",
+            "title": "Name"
+          },
+          "compute_ms": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compute Ms"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          },
+          "bytes_scanned": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bytes Scanned"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "OperatorMetric"
+      },
       "OwnerOut": {
         "properties": {
           "group": {
@@ -69144,6 +72781,17 @@
                 "type": "null"
               }
             ]
+          },
+          "dependencies": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DependencyFindingsOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Known vulnerabilities in the branch's dependency files; none when there is nothing to say"
           }
         },
         "type": "object",
@@ -69789,6 +73437,40 @@
           "expires_at"
         ],
         "title": "ProjectDocsTicket"
+      },
+      "ProjectEnvironments": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EnvironmentInfo"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/SessionPackages"
+            },
+            "type": "array",
+            "title": "Sessions",
+            "description": "Your own kernels on the branch with packages installed for the session"
+          },
+          "lock_enabled": {
+            "type": "boolean",
+            "title": "Lock Enabled"
+          },
+          "build_enabled": {
+            "type": "boolean",
+            "title": "Build Enabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "lock_enabled",
+          "build_enabled"
+        ],
+        "title": "ProjectEnvironments"
       },
       "ProjectExplainOut": {
         "properties": {
@@ -70709,6 +74391,18 @@
             ],
             "title": "Artifacts",
             "description": "In a single run: the names of its artifacts"
+          },
+          "lock_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lock Hash",
+            "description": "The locked environment it ran in; null: the runner image"
           }
         },
         "type": "object",
@@ -73360,6 +77054,30 @@
         "title": "SavedQueryUpdate",
         "description": "A partial update: only the fields sent change. The version edited comes in ``If-Match``."
       },
+      "Schedule": {
+        "properties": {
+          "cron": {
+            "type": "string",
+            "title": "Cron"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone",
+            "default": "UTC"
+          },
+          "paused": {
+            "type": "boolean",
+            "title": "Paused",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "cron"
+        ],
+        "title": "Schedule"
+      },
       "SchemaCreate": {
         "properties": {
           "name": {
@@ -74408,6 +78126,35 @@
           "principals"
         ],
         "title": "SelectMissing"
+      },
+      "SessionPackages": {
+        "properties": {
+          "kernel_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Kernel Id"
+          },
+          "notebook": {
+            "type": "string",
+            "title": "Notebook",
+            "description": "The path of the kernel's notebook"
+          },
+          "packages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Packages",
+            "description": "What was asked for with `%pip install`; gone when the kernel restarts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kernel_id",
+          "notebook",
+          "packages"
+        ],
+        "title": "SessionPackages"
       },
       "SessionPip": {
         "properties": {
@@ -75483,6 +79230,687 @@
         ],
         "title": "SqeOut"
       },
+      "SqlAlertEvaluationList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SqlAlertEvaluationOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "SqlAlertEvaluationList"
+      },
+      "SqlAlertEvaluationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "evaluated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Evaluated At"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "triggered",
+              "error",
+              "unknown"
+            ],
+            "title": "State"
+          },
+          "outcome_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome Code"
+          },
+          "query_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query Version"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "title": "Duration Ms"
+          },
+          "value_withheld": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Withheld"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "evaluated_at",
+          "state",
+          "duration_ms"
+        ],
+        "title": "SqlAlertEvaluationOut",
+        "description": "One evaluation. It never holds the value."
+      },
+      "SqlAlertIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f][^\\x00-\\x1f\\x7f]*$",
+            "title": "Name"
+          },
+          "saved_query_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Saved Query Id",
+            "description": "Your own saved query or a shared one; its parameters' defaults apply"
+          },
+          "column": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f][^\\x00-\\x1f\\x7f]*$",
+            "title": "Column",
+            "description": "The result column it looks at"
+          },
+          "reducer": {
+            "type": "string",
+            "enum": [
+              "first",
+              "min",
+              "max",
+              "count",
+              "sum",
+              "avg"
+            ],
+            "title": "Reducer",
+            "description": "How the column's rows become one value",
+            "default": "first"
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              ">",
+              ">=",
+              "<",
+              "<=",
+              "=",
+              "!=",
+              "is_null"
+            ],
+            "title": "Op"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold",
+            "description": "What the value is compared with; none with is_null"
+          },
+          "schedule": {
+            "$ref": "#/components/schemas/Schedule"
+          },
+          "destinations": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,62}$"
+                },
+                {
+                  "$ref": "#/components/schemas/EmailTarget"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Destinations",
+            "description": "Names of the workspace's notification destinations, 'owner', or {email}"
+          },
+          "renotify": {
+            "type": "string",
+            "enum": [
+              "once",
+              "each",
+              "interval"
+            ],
+            "title": "Renotify",
+            "description": "While it stays triggered: once, at each evaluation, or every renotify_minutes",
+            "default": "once"
+          },
+          "renotify_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10080.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Renotify Minutes"
+          },
+          "include_value": {
+            "type": "boolean",
+            "title": "Include Value",
+            "description": "Put the value in the message; it is withheld when a source is masked, filtered, tagged, personal or unknown",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "saved_query_id",
+          "column",
+          "op",
+          "schedule"
+        ],
+        "title": "SqlAlertIn"
+      },
+      "SqlAlertList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SqlAlertOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "SqlAlertList"
+      },
+      "SqlAlertOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "workspace": {
+            "type": "string",
+            "title": "Workspace"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "saved_query_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Saved Query Id"
+          },
+          "saved_query_name": {
+            "type": "string",
+            "title": "Saved Query Name"
+          },
+          "owner": {
+            "type": "string",
+            "title": "Owner"
+          },
+          "mine": {
+            "type": "boolean",
+            "title": "Mine"
+          },
+          "column": {
+            "type": "string",
+            "title": "Column"
+          },
+          "reducer": {
+            "type": "string",
+            "enum": [
+              "first",
+              "min",
+              "max",
+              "count",
+              "sum",
+              "avg"
+            ],
+            "title": "Reducer"
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              ">",
+              ">=",
+              "<",
+              "<=",
+              "=",
+              "!=",
+              "is_null"
+            ],
+            "title": "Op"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold"
+          },
+          "schedule": {
+            "$ref": "#/components/schemas/Schedule"
+          },
+          "destinations": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,62}$"
+                },
+                {
+                  "$ref": "#/components/schemas/EmailTarget"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Destinations",
+            "description": "Email addresses show to the owner only"
+          },
+          "renotify": {
+            "type": "string",
+            "enum": [
+              "once",
+              "each",
+              "interval"
+            ],
+            "title": "Renotify"
+          },
+          "renotify_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Renotify Minutes"
+          },
+          "include_value": {
+            "type": "boolean",
+            "title": "Include Value"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "triggered",
+              "error",
+              "unknown"
+            ],
+            "title": "State"
+          },
+          "state_changed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "State Changed At"
+          },
+          "outcome_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome Code",
+            "description": "Why the last evaluation did not decide"
+          },
+          "value_withheld": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Withheld",
+            "description": "protected_source: the last value may not be sent"
+          },
+          "last_evaluated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Evaluated At"
+          },
+          "next_evaluation_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Evaluation At",
+            "description": "None while it is paused"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "actions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "workspace",
+          "name",
+          "saved_query_id",
+          "saved_query_name",
+          "owner",
+          "mine",
+          "column",
+          "reducer",
+          "op",
+          "schedule",
+          "destinations",
+          "renotify",
+          "include_value",
+          "state",
+          "state_changed_at",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "SqlAlertOut"
+      },
+      "SqlAlertUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f][^\\x00-\\x1f\\x7f]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "column": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f][^\\x00-\\x1f\\x7f]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Column"
+          },
+          "reducer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "first",
+                  "min",
+                  "max",
+                  "count",
+                  "sum",
+                  "avg"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reducer"
+          },
+          "op": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ">",
+                  ">=",
+                  "<",
+                  "<=",
+                  "=",
+                  "!=",
+                  "is_null"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Op"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Schedule"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "destinations": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9_-]{0,62}$"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EmailTarget"
+                    }
+                  ]
+                },
+                "type": "array",
+                "maxItems": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Destinations"
+          },
+          "renotify": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "once",
+                  "each",
+                  "interval"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Renotify"
+          },
+          "renotify_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10080.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Renotify Minutes"
+          },
+          "include_value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Include Value"
+          },
+          "paused": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paused",
+            "description": "Pause or resume without sending the schedule"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SqlAlertUpdate",
+        "description": "Only the fields to change. An operator who is not the owner sends ``paused: true`` and nothing else."
+      },
       "SqlEndpoint": {
         "properties": {
           "protocol": {
@@ -75888,85 +80316,6 @@
           "submitted_at"
         ],
         "title": "StatementInfo"
-      },
-      "StatementRows": {
-        "properties": {
-          "state": {
-            "type": "string",
-            "const": "SUCCEEDED",
-            "title": "State",
-            "default": "SUCCEEDED"
-          },
-          "columns": {
-            "items": {
-              "$ref": "#/components/schemas/StatementColumn"
-            },
-            "type": "array",
-            "title": "Columns"
-          },
-          "rows": {
-            "items": {
-              "items": {},
-              "type": "array"
-            },
-            "type": "array",
-            "title": "Rows"
-          },
-          "row_count": {
-            "type": "integer",
-            "title": "Row Count"
-          },
-          "truncated": {
-            "type": "boolean",
-            "title": "Truncated"
-          },
-          "row_cap": {
-            "type": "integer",
-            "title": "Row Cap"
-          },
-          "elapsed_ms": {
-            "type": "integer",
-            "title": "Elapsed Ms"
-          },
-          "engine": {
-            "type": "string",
-            "title": "Engine"
-          },
-          "ran_as": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Ran As"
-          },
-          "bytes_scanned": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Bytes Scanned"
-          }
-        },
-        "type": "object",
-        "required": [
-          "columns",
-          "rows",
-          "row_count",
-          "truncated",
-          "row_cap",
-          "elapsed_ms",
-          "engine"
-        ],
-        "title": "StatementRows",
-        "description": "A finished statement's rows. A failure is an ``ErrorInfo`` (``statement_failed`` with ``details.line`` when\nthe engine named one, ``privilege_refused``, ``catalog_*``, ``too_many_requests`` with ``Retry-After`` when the\nengine was busy), never an answer with an error inside."
       },
       "StatementSubmit": {
         "properties": {

@@ -622,7 +622,7 @@ class Statements(_Service):
     def execute(self, slug: str, sql: str, *, engine: str = "sqe", catalog: str | None = None,
                 schema: str | None = None, row_limit: int | None = None,
                 parameters: Mapping[str, Any] | Sequence[Mapping[str, Any] | m.Given] | None = None,
-                definitions: Sequence[Mapping[str, Any] | m.Definition] | None = None) -> m.StatementRows:  # fmt: skip
+                definitions: Sequence[Mapping[str, Any] | m.Definition] | None = None) -> m.ExecutedRows:  # fmt: skip
         """Run one statement and answer its rows directly (capped; nothing is stored, as the query page).
 
         ``parameters``: values for its ``:name`` markers (data-parameters), as ``{"region": "eu", "year": 2026}``
@@ -631,7 +631,7 @@ class Statements(_Service):
         value left out takes its default): ``execute(slug, q.sql, parameters={...}, definitions=q.parameters)``."""
         body = _body(m.StatementExecute, sql=sql, engine=engine, catalog=catalog, schema=schema, row_limit=row_limit,
                      parameters=_given(parameters, definitions))  # fmt: skip
-        return self._http.send("POST", _p("workspaces", slug, "statements", "execute"), m.StatementRows, body)
+        return self._http.send("POST", _p("workspaces", slug, "statements", "execute"), m.ExecutedRows, body)
 
     @op("statements_export")
     def export(self, slug: str, sql: str, *, format: str = "csv", engine: str = "sqe", catalog: str | None = None,
@@ -799,6 +799,116 @@ class Charts(_Service):
     def delete(self, slug: str, saved_query_id: str, chart_id: str, *, version: int) -> None:
         path = _p("workspaces", slug, "saved-queries", saved_query_id, "charts", chart_id)
         self._http.call("DELETE", path, headers=_version(version))
+
+
+class Alerts(_Service):
+    """SQL alerts: a saved query's value against a threshold, on a schedule, run as the alert's owner.
+
+    ``Audit.alerts`` is another thing: the platform's audit findings."""
+
+    def _path(self, slug: str, *rest: str) -> str:
+        return _p("workspaces", slug, "alerts", *rest)
+
+    @op("alerts_list")
+    def list(
+        self, slug: str, *, saved_query: str | None = None, state: str | None = None, limit: int | None = None
+    ) -> Iterator[m.SqlAlertOut]:
+        return self._http.pages(
+            self._path(slug), m.SqlAlertOut.model_validate, limit=limit, saved_query=saved_query, state=state
+        )
+
+    @op("alerts_get")
+    def get(self, slug: str, alert_id: str) -> m.SqlAlertOut:
+        return self._http.get(self._path(slug, alert_id), m.SqlAlertOut)
+
+    @op("alerts_create")
+    def create(
+        self, slug: str, alert: Mapping[str, Any] | m.SqlAlertIn, *, idempotency_key: str | None = None
+    ) -> m.SqlAlertOut:
+        body = _body(m.SqlAlertIn, alert)
+        return self._http.send("POST", self._path(slug), m.SqlAlertOut, body, headers=_key(idempotency_key))
+
+    @op("alerts_update")
+    def update(
+        self, slug: str, alert_id: str, changes: Mapping[str, Any] | m.SqlAlertUpdate, *, version: int
+    ) -> m.SqlAlertOut:
+        """Edit only the supplied fields; ``{"paused": True}`` pauses it."""
+        body = _body(m.SqlAlertUpdate, changes)
+        return self._http.send("PATCH", self._path(slug, alert_id), m.SqlAlertOut, body, headers=_version(version))
+
+    @op("alerts_delete")
+    def delete(self, slug: str, alert_id: str, *, version: int) -> None:
+        self._http.call("DELETE", self._path(slug, alert_id), headers=_version(version))
+
+    @op("alert_evaluations_create")
+    def evaluate(self, slug: str, alert_id: str) -> m.SqlAlertEvaluationOut:
+        """Evaluate it now. The answer says the state, never the value."""
+        return self._http.send("POST", self._path(slug, alert_id, "evaluations"), m.SqlAlertEvaluationOut)
+
+    @op("alert_evaluations_list")
+    def evaluations(self, slug: str, alert_id: str, *, limit: int | None = None) -> Iterator[m.SqlAlertEvaluationOut]:
+        path = self._path(slug, alert_id, "evaluations")
+        return self._http.pages(path, m.SqlAlertEvaluationOut.model_validate, limit=limit)
+
+
+class ProjectEnvironments(_Service):
+    """A project's Python packages: ``requirements.txt``, its lock and the image runs use. A notebook run or a job
+    takes the locked packages; ``%pip install`` holds for one session until ``save_session`` keeps it."""
+
+    def _path(self, slug: str, project: str, *rest: str) -> str:
+        return _p("workspaces", slug, "projects", project, "environments", *rest)
+
+    @op("projects_environments_list")
+    def list(self, slug: str, project: str, branch: str) -> m.ProjectEnvironments:
+        """Its environments, and your own sessions with packages that are not saved."""
+        return self._http.get(self._path(slug, project), m.ProjectEnvironments, branch=branch)
+
+    @op("projects_environment_requirements_save")
+    def save_session(self, slug: str, project: str, branch: str, kernel_id: str) -> m.ProjectFileOut:
+        """Add your session's ``%pip install`` packages to ``requirements.txt``."""
+        body = _body(m.EnvironmentSave, branch=branch, kernel_id=kernel_id)
+        return self._http.send("POST", self._path(slug, project, "requirements"), m.ProjectFileOut, body)
+
+    @op("projects_environment_lock")
+    def lock(
+        self, slug: str, project: str, branch: str, *, environment_key: str | None = None, base_sha: str | None = None
+    ) -> m.ProjectFileOut:
+        """Resolve ``requirements.txt`` into the lock. ``base_sha``: the environment's ``lock_sha``, none for a first
+        lock."""
+        body = _body(m.EnvironmentLock, branch=branch, environment_key=environment_key, base_sha=base_sha)
+        return self._http.send("POST", self._path(slug, project, "lock"), m.ProjectFileOut, body)
+
+    @op("projects_environment_build")
+    def build(self, slug: str, project: str, branch: str, *, environment_key: str | None = None) -> m.EnvironmentInfo:
+        """Ask for the image of the locked packages; read ``list`` for its state and ``log`` when it fails."""
+        body = _body(m.EnvironmentRef, branch=branch, environment_key=environment_key)
+        return self._http.send("POST", self._path(slug, project, "build"), m.EnvironmentInfo, body)
+
+    @op("projects_environments_log_get")
+    def log(self, slug: str, project: str, branch: str, *, environment_key: str | None = None) -> m.EnvironmentLog:
+        path = self._path(slug, project, "log")
+        return self._http.get(path, m.EnvironmentLog, branch=branch, environment_key=environment_key)
+
+    @op("projects_environment_findings_list")
+    def findings(self, slug: str, project: str, branch: str, *, path: str | None = None) -> m.EnvironmentFindings:
+        """Known vulnerabilities in the branch's packages."""
+        return self._http.get(self._path(slug, project, "findings"), m.EnvironmentFindings, branch=branch, path=path)
+
+    @op("projects_environment_exceptions_list")
+    def exceptions(self, slug: str, project: str) -> m.EnvironmentExceptions:
+        return self._http.get(self._path(slug, project, "exceptions"), m.EnvironmentExceptions)
+
+    @op("projects_environment_exceptions_create")
+    def add_exception(
+        self, slug: str, project: str, package: str, advisory: str, *, reason: str, days: int
+    ) -> m.ExceptionInfo:
+        """Accept one advisory for one package for a number of days."""
+        body = _body(m.ExceptionIn, package=package, advisory=advisory, reason=reason, days=days)
+        return self._http.send("POST", self._path(slug, project, "exceptions"), m.ExceptionInfo, body)
+
+    @op("projects_environment_exceptions_delete")
+    def remove_exception(self, slug: str, project: str, exception_id: str) -> None:
+        self._http.call("DELETE", self._path(slug, project, "exceptions", exception_id))
 
 
 class Dashboards(_Service):

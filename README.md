@@ -115,6 +115,29 @@ Use `client.dashboards.import_dashboard("sales", payload)` for the portal import
 widgets rendered as tables. Use `client.spaces.list("sales")` to discover spaces and
 `client.spaces.run_trusted("sales", space_id, query_id, values={"region": "eu"})` to run a trusted query as yourself.
 
+### SQL alerts and project packages
+
+An alert runs a saved query on a schedule as its owner and compares one value with a threshold.
+
+```python
+alert = client.alerts.create("sales", {
+    "name": "Late orders", "saved_query_id": query.id, "column": "orders", "op": ">", "threshold": 10,
+    "schedule": {"cron": "0 7 * * *", "timezone": "Europe/Amsterdam"}, "destinations": ["owner"],
+})
+print(client.alerts.evaluate("sales", alert.id).state)
+```
+
+`client.environments` works on a project's Python packages (preview). It saves what a notebook session installed
+with `%pip install`, then locks and builds:
+
+```python
+for session in client.environments.list("sales", "etl", "main").sessions or []:
+    client.environments.save_session("sales", "etl", "main", session.kernel_id)
+env = client.environments.list("sales", "etl", "main").items[0]
+client.environments.lock("sales", "etl", "main", base_sha=env.lock_sha)
+client.environments.build("sales", "etl", "main")
+```
+
 ## Governance
 
 Column masks, row filters, governed tags and their policies, and grants and owners in one batch with a dry run. These

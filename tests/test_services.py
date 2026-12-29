@@ -36,6 +36,14 @@ ALL = {**OPERATIONS, **INTERNAL_OPERATIONS}
 
 # Arguments a stand-in string cannot fill: bodies passed whole, and lists of grants or changes.
 WHOLE = {
+    "alert": {
+        "name": "Late orders",
+        "saved_query_id": "q",
+        "column": "n",
+        "op": ">",
+        "threshold": 10,
+        "schedule": {"cron": "0 7 * * *"},
+    },
     "spec": {"kind": "bar", "x": "day", "series": ["count"]},
     "space": {"name": "Daily"},
     "dashboard": {"name": "Daily", "pages": [{"name": "Overview"}]},

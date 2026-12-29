@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Updated the contract from ai-portal-data on 29 Dec 2026. Added `client.alerts` for SQL alerts (VPFDATA-809) and
+  `client.environments` for a project's packages, lock and image, with `save_session` for the packages a notebook
+  session installed (VPFDATA-648). `client.statements.execute` returns `ExecutedRows`: the same fields as before and
+  the engine's `operators`. The model `StatementRows` is gone from the contract.
 - Updated the contract from ai-portal-data `3d594738` on 28 Dec 2026. Added `client.charts` (VPFDATA-808),
   `client.dashboards` (VPFDATA-810) and `client.spaces` (VPFDATA-632). Edits take the parent version.
   HTTP 412 now raises `PreconditionFailed`, a subclass of `CIDPError`.
