@@ -11,7 +11,8 @@ Profiles live in ``~/.cidp/connections.toml`` (``CIDP_CONFIG_FILE``), as Snowfla
 
 A profile never holds a secret: a ``token``, ``secret`` or ``password`` key is refused, as is a file that others may
 read. Tokens come from ``CIDP_TOKEN``, client secrets from ``CIDP_CLIENT_SECRET``, refresh tokens from the OS
-keyring.
+keyring. A ``private_key_jwt`` client names the path of its PEM private key (``private_key_file``, or
+``CIDP_CLIENT_KEY_FILE``), never the key, and optionally its ``key_id`` (``CIDP_CLIENT_KEY_ID``).
 """
 
 from __future__ import annotations
@@ -46,6 +47,14 @@ class Connection:
     token: str | None = field(default=None, repr=False)
     client_secret: str | None = field(default=None, repr=False)
     upstream_token: str | None = field(default=None, repr=False)
+    # private_key_jwt: the PEM key itself (an argument only) or the path of a PEM file, and the registered kid.
+    private_key: bytes | None = field(default=None, repr=False)
+    private_key_file: str | None = None
+    key_id: str | None = None
+
+    @property
+    def uses_private_key(self) -> bool:
+        return self.private_key is not None or self.private_key_file is not None
 
 
 def config_file(env: Mapping[str, str]) -> Path:
@@ -90,6 +99,9 @@ def _profile(data: dict[str, Any], name: str, path: Path, explicit: bool) -> dic
         "token_env",
         "upstream_token_env",
         "upstream_idp",
+        "private_key_file",
+        "private_key_file_env",
+        "key_id",
     }
     unknown = sorted(set(section) - allowed_keys)
     if unknown:
@@ -103,8 +115,16 @@ def _profile(data: dict[str, Any], name: str, path: Path, explicit: bool) -> dic
 def resolve(*, profile: str | None = None, host: str | None = None, token: str | None = None,
             client_id: str | None = None, client_secret: str | None = None, workspace: str | None = None,
             device: bool = False, upstream_token: str | Callable[[], str] | None = None,
-            upstream_idp: str | None = None, env: Mapping[str, str] | None = None) -> Connection:  # fmt: skip
-    """The connection: each value from the arguments, else the environment, else the profile."""
+            upstream_idp: str | None = None, private_key: bytes | str | None = None,
+            private_key_file: str | os.PathLike[str] | None = None, key_id: str | None = None,
+            env: Mapping[str, str] | None = None) -> Connection:  # fmt: skip
+    """The connection: each value from the arguments, else the environment, else the profile.
+
+    A confidential client authenticates with a secret or a private key (``private_key_jwt``), never both: a kind given
+    as an argument wins over the other kind from the environment or profile; both from there is ``ambiguous_auth``.
+    """
+    if private_key is not None and private_key_file is not None:
+        raise ConfigError("Pass only one of private_key or private_key_file", code="ambiguous_auth")
     if upstream_token is not None and (token is not None or device):
         raise ConfigError("Pass only one of token, device or upstream_token", code="ambiguous_auth")
     env = os.environ if env is None else env
@@ -123,7 +143,23 @@ def resolve(*, profile: str | None = None, host: str | None = None, token: str |
     if not host.startswith(("https://", "http://")):
         raise ConfigError(f"host must be an http(s) URL, not {host!r}", code="invalid_host")
     client_id = client_id or env.get("CIDP_CLIENT_ID") or section.get("client_id")
-    client_secret = client_secret or env.get("CIDP_CLIENT_SECRET")
+    key_bytes = private_key.encode() if isinstance(private_key, str) else private_key
+    key_file: str | None = str(private_key_file) if private_key_file is not None else None
+    if client_secret and (key_bytes is not None or key_file):
+        raise ConfigError("Pass only one of client_secret or a private key", code="ambiguous_auth")
+    if client_secret:
+        pass  # the argument's kind wins: no key from the environment or the profile
+    elif key_bytes is not None or key_file:
+        client_secret = None
+    else:
+        client_secret = env.get("CIDP_CLIENT_SECRET") or None
+        key_file = env.get(section.get("private_key_file_env") or "CIDP_CLIENT_KEY_FILE") or None
+        key_file = key_file or section.get("private_key_file")
+        if client_secret and key_file:
+            raise ConfigError("Both a client secret (CIDP_CLIENT_SECRET) and a private key file are set: keep one",
+                              code="ambiguous_auth")  # fmt: skip
+    key_id = key_id or env.get("CIDP_CLIENT_KEY_ID") or section.get("key_id")
+    credential = bool(client_secret or key_bytes is not None or key_file)
     kind = section.get("auth")
 
     auth: Auth
@@ -133,9 +169,9 @@ def resolve(*, profile: str | None = None, host: str | None = None, token: str |
     env_upstream_token = env.get(upstream_env_name) or None
     resolved_upstream_idp = upstream_idp or env.get("CIDP_UPSTREAM_IDP") or section.get("upstream_idp")
     if upstream_token is not None:
-        if not (client_id and client_secret):
-            raise ConfigError("upstream_token exchange needs a client id and CIDP_CLIENT_SECRET",
-                              code="no_client_secret")  # fmt: skip
+        if not (client_id and credential):
+            raise ConfigError("upstream_token exchange needs a client id and CIDP_CLIENT_SECRET or a private key "
+                              "(CIDP_CLIENT_KEY_FILE)", code="no_client_secret")  # fmt: skip
         auth = "token_exchange"
         if isinstance(upstream_token, str):
             resolved_upstream_token = upstream_token
@@ -150,17 +186,17 @@ def resolve(*, profile: str | None = None, host: str | None = None, token: str |
                     f"Profile [{name}] reads its upstream token from {upstream_env_name}, which is not set",
                     code="no_upstream_token",
                 )
-            if not (client_id and client_secret):
+            if not (client_id and credential):
                 raise ConfigError(
-                    "token_exchange needs a client id and CIDP_CLIENT_SECRET",
+                    "token_exchange needs a client id and CIDP_CLIENT_SECRET or a private key (CIDP_CLIENT_KEY_FILE)",
                     code="no_client_secret",
                 )
             auth = "token_exchange"
             resolved_upstream_token = env_upstream_token
-        elif kind == "client_credentials" or (kind is None and client_id and client_secret and not device):
-            if not (client_id and client_secret):
-                raise ConfigError("client_credentials needs a client id and CIDP_CLIENT_SECRET",
-                                  code="no_client_secret")  # fmt: skip
+        elif kind == "client_credentials" or (kind is None and client_id and credential and not device):
+            if not (client_id and credential):
+                raise ConfigError("client_credentials needs a client id and CIDP_CLIENT_SECRET or a private key "
+                                  "(CIDP_CLIENT_KEY_FILE)", code="no_client_secret")  # fmt: skip
             auth = "client_credentials"
         elif kind == "token_env":
             raise ConfigError(f"Profile [{name}] reads its token from {section.get('token_env') or 'CIDP_TOKEN'}, "
@@ -169,6 +205,7 @@ def resolve(*, profile: str | None = None, host: str | None = None, token: str |
             auth = "device"
         else:
             auth = "browser"
+    confidential = auth in ("client_credentials", "token_exchange")
     return Connection(
         host=host.rstrip("/"),
         auth=auth,
@@ -178,6 +215,9 @@ def resolve(*, profile: str | None = None, host: str | None = None, token: str |
         client_id=client_id,
         upstream_idp=resolved_upstream_idp if auth == "token_exchange" else None,
         token=resolved_token,
-        client_secret=client_secret if auth in ("client_credentials", "token_exchange") else None,
+        client_secret=client_secret if confidential else None,
         upstream_token=resolved_upstream_token if auth == "token_exchange" else None,
+        private_key=key_bytes if confidential else None,
+        private_key_file=key_file if confidential else None,
+        key_id=key_id if confidential and (key_bytes is not None or key_file) else None,
     )

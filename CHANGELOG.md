@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- `private_key_jwt` client authentication (RFC 7523, OpenID Connect Core section 9) for service principals,
+  next to client secrets (VPFDATA-1336, VPFDATA-1404). `CIDPClient(private_key_file=..., key_id=...)`,
+  `private_key=<PEM>`, `CIDP_CLIENT_KEY_FILE` and `CIDP_CLIENT_KEY_ID`, or `private_key_file`
+  (`private_key_file_env`) and `key_id` in a profile. Client credentials and token exchange then send a new signed
+  assertion per request, following dp-idp's rules: ES256, RS256 or PS256; `iss` = `sub` = client id;
+  `aud` = issuer; a new `jti`; 60-second lifetime. `PrivateKeyJwt` signs. `ClientCredentials` and
+  `UpstreamTokenExchange` take one in place of the secret. New commands: `cidp keygen` makes a key pair and prints
+  the public JWK to register, and `cidp jwk` prints the JWK of an existing key. The new `keys` extra installs
+  `cryptography` (Apache-2.0 OR BSD-3-Clause). Secret-based clients are unchanged.
 - Updated the contract from ai-portal-data on 29 Dec 2026. Added `client.alerts` for SQL alerts (VPFDATA-809) and
   `client.environments` for a project's packages, lock and image, with `save_session` for the packages a notebook
   session installed (VPFDATA-648). `client.statements.execute` returns `ExecutedRows`: the same fields as before and
