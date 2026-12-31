@@ -26,6 +26,7 @@ from urllib.parse import parse_qs, urlencode, urlparse
 import httpx
 
 from cidp_sdk._http import TokenSource, remember
+from cidp_sdk.client_assertion import PrivateKeyJwt
 from cidp_sdk.errors import ConfigError, Unauthenticated
 
 KEYRING_SERVICE = "cidp-sdk"
@@ -77,6 +78,16 @@ class _Endpoints:
         return self._get("token_endpoint")
 
     @property
+    def issuer_id(self) -> str:
+        """The discovery document's ``issuer``, exactly as the IdP names itself: a client assertion's ``aud``."""
+        try:
+            return self._get("issuer")
+        except ConfigError as e:
+            if e.code == "issuer_unreachable":
+                raise
+            return self.issuer
+
+    @property
     def authorize(self) -> str:
         return self._get("authorization_endpoint")
 
@@ -122,19 +133,51 @@ class _Grant(TokenSource):
         self._access = None
 
 
-class ClientCredentials(_Grant):
-    """A service's own identity: the client credentials of a project service principal (``job_principals``)."""
+ClientCredential = str | PrivateKeyJwt
+"""How a confidential client authenticates: its secret (``client_secret_post``) or a ``PrivateKeyJwt`` signer."""
 
-    def __init__(self, endpoints: _Endpoints, client_id: str, client_secret: str, http: httpx.Client,
+
+def _client_auth(endpoints: _Endpoints, client_id: str, credential: ClientCredential) -> dict[str, str]:
+    """The token request's client authentication: the secret, or a new signed assertion for every request."""
+    if isinstance(credential, PrivateKeyJwt):
+        # The assertion is not given to ``remember``: it is single use, expires in a minute and is never logged, and a
+        # long-running process would otherwise collect one per token.
+        return credential.form(endpoints.issuer_id)
+    return {"client_id": client_id, "client_secret": credential}
+
+
+def _check_credential(client_id: str, credential: ClientCredential) -> None:
+    if isinstance(credential, PrivateKeyJwt):
+        if credential.client_id != client_id:
+            raise ConfigError("The private key signer is for another client id", code="client_id_mismatch")
+    else:
+        remember(credential)
+
+
+class ClientCredentials(_Grant):
+    """A service's own identity: the client credentials of a project service principal (``job_principals``).
+
+    ``client_secret`` is the client's secret, or a ``PrivateKeyJwt`` that signs a new assertion for every request.
+    """
+
+    def __init__(self, endpoints: _Endpoints, client_id: str, client_secret: ClientCredential, http: httpx.Client,
                  clock: Callable[[], float] = time.monotonic):  # fmt: skip
         if client_id == SERVICE_ACCOUNT:
             raise ConfigError(f"{SERVICE_ACCOUNT} is the data service's platform account and never signs in through "
                               "the SDK: use a project service principal", code="service_account")  # fmt: skip
         super().__init__(endpoints, http, clock)
-        remember(client_secret)
+        _check_credential(client_id, client_secret)
         self._client_id = client_id
         self._secret = client_secret
         self._lock = threading.Lock()
+
+    @property
+    def method(self) -> str:
+        """``private_key_jwt`` or ``client_secret_post``."""
+        return "private_key_jwt" if isinstance(self._secret, PrivateKeyJwt) else "client_secret_post"
+
+    def _form(self) -> dict[str, str]:
+        return {"grant_type": "client_credentials", **_client_auth(self._endpoints, self._client_id, self._secret)}
 
     def __repr__(self) -> str:
         return f"ClientCredentials(client_id={self._client_id!r})"
@@ -142,27 +185,28 @@ class ClientCredentials(_Grant):
     def token(self) -> str:
         with self._lock:
             if not self._valid():
-                self._post({"grant_type": "client_credentials", "client_id": self._client_id,
-                            "client_secret": self._secret})  # fmt: skip
+                self._post(self._form())
             assert self._access is not None
             return self._access
 
     def refresh(self) -> bool:
         with self._lock:
             self._access = None
-            self._post({"grant_type": "client_credentials", "client_id": self._client_id,
-                        "client_secret": self._secret})  # fmt: skip
+            self._post(self._form())
             return True
 
 
 class UpstreamTokenExchange(_Grant):
-    """RFC 8693 token exchange: trade an upstream IdP JWT (Keycloak, Entra ID) for a CIDP access token."""
+    """RFC 8693 token exchange: trade an upstream IdP JWT (Keycloak, Entra ID) for a CIDP access token.
+
+    The client authenticates with its secret or, given a ``PrivateKeyJwt``, a new signed assertion per exchange.
+    """
 
     def __init__(
         self,
         endpoints: _Endpoints,
         client_id: str,
-        client_secret: str,
+        client_secret: ClientCredential,
         upstream_token: str | Callable[[], str],
         http: httpx.Client,
         *,
@@ -175,7 +219,7 @@ class UpstreamTokenExchange(_Grant):
             raise ConfigError(f"{SERVICE_ACCOUNT} is the data service's platform account and never signs in through "
                               "the SDK: use a project service principal", code="service_account")  # fmt: skip
         super().__init__(endpoints, http, clock)
-        remember(client_secret)
+        _check_credential(client_id, client_secret)
         if isinstance(upstream_token, str):
             remember(upstream_token)
         self._client_id = client_id
@@ -199,8 +243,7 @@ class UpstreamTokenExchange(_Grant):
         remember(subject_token)
         form: dict[str, str] = {
             "grant_type": TOKEN_EXCHANGE_GRANT_TYPE,
-            "client_id": self._client_id,
-            "client_secret": self._secret,
+            **_client_auth(self._endpoints, self._client_id, self._secret),
             "subject_token": subject_token,
             "subject_token_type": self._subject_token_type,
         }

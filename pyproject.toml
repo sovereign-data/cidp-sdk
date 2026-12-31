@@ -20,6 +20,8 @@ pandas = ["pandas>=2.2"]
 iceberg = ["pyiceberg>=0.9"]
 # The cidp command (OpenSpec change data-cli): typer, as Chameleon's CLI; rich comes with it.
 cli = ["typer>=0.27"]
+# private_key_jwt client authentication (RFC 7523): signs the client assertions. Apache-2.0 OR BSD-3-Clause.
+keys = ["cryptography>=42"]
 
 [project.scripts]
 cidp = "cidp_sdk.cli:app"
@@ -36,7 +38,7 @@ include = ["src/cidp_sdk", "tests", "scripts", "contract", "README.md", "LICENSE
 
 [dependency-groups]
 dev = [
-    "cidp-sdk[pandas,iceberg,cli]",
+    "cidp-sdk[pandas,iceberg,cli,keys]",
     "pytest>=9.0",
     "ruff>=0.15",
 ]

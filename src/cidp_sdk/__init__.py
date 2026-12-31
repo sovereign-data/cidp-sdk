@@ -10,6 +10,7 @@ __version__ = "0.3.0"
 
 from cidp_sdk.auth import DeviceLogin, DevicePrompt, UpstreamTokenExchange  # noqa: E402
 from cidp_sdk.client import CIDPClient  # noqa: E402
+from cidp_sdk.client_assertion import PrivateKeyJwt  # noqa: E402
 from cidp_sdk.errors import (  # noqa: E402
     CIDPError,
     ConfigError,
@@ -34,6 +35,7 @@ from cidp_sdk.spark import SparkTokenInterceptor  # noqa: E402
 
 __all__ = [
     "ConfigError", "Conflict", "DeviceLogin", "DevicePrompt", "InvalidParameter", "NotFound", "PermissionDenied",
+    "PrivateKeyJwt",
     "CIDPClient", "CIDPError", "InternalWarning", "OutcomeUnknown", "PreconditionFailed", "PreviewWarning",
     "Result", "Session", "SparkTokenInterceptor", "StatementFailed", "TooManyRequests", "TransportError",
     "Unauthenticated", "Unavailable", "UpstreamTokenExchange", "WaitTimeout", "__version__", "raise_for_outcome",

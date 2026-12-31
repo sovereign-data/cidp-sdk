@@ -6,7 +6,7 @@ runs as you: your token reaches the service and Polaris, so grants, masks, row f
 engine runs locally.
 
 ```sh
-# from a checkout of this repository (extras: [pandas], [iceberg], [cli])
+# from a checkout of this repository (extras: [pandas], [iceberg], [cli], [keys])
 uv add "cidp-sdk[cli] @ path/to/cidp-sdk"
 pip install "path/to/cidp-sdk[cli]"
 # or from a built wheel (make build)
@@ -35,14 +35,64 @@ token_env = "CI_TOKEN"         # the variable's name, never the token (SDK only,
 host = "https://portal.example.org"
 auth = "client_credentials"
 client_id = "svc-project-etl"  # the secret from CIDP_CLIENT_SECRET
+
+[etl-key]
+host = "https://portal.example.org"
+auth = "client_credentials"
+client_id = "svc-project-etl"
+private_key_file = "~/.cidp/svc-project-etl.pem"  # private_key_jwt: the key's path, never the key
+key_id = "etl-2026-12"                            # the kid registered with the IdP
 ```
 
 - A profile with `token`, `secret` or `password`, or a file that group or others can read, is refused.
 - The browser login uses code and PKCE over a loopback port. The refresh token is kept only in the OS keyring, or in
   memory with a warning when there is no keyring. `client.logout()` removes it.
 - Environment: `CIDP_HOST`, `CIDP_PROFILE`, `CIDP_TOKEN`, `CIDP_CLIENT_ID`, `CIDP_CLIENT_SECRET`,
-  `CIDP_WORKSPACE`.
+  `CIDP_CLIENT_KEY_FILE`, `CIDP_CLIENT_KEY_ID`, `CIDP_WORKSPACE`.
 - Tokens never appear in a `repr`, an exception or the `cidp_sdk` and `httpx` logs.
+
+### Private key client authentication (`private_key_jwt`)
+
+A service principal can sign in with a private key instead of a client secret (RFC 7523, OpenID Connect Core
+section 9). Install the `keys` extra (`cryptography`, Apache-2.0 OR BSD-3-Clause). For every token request, client
+credentials or token exchange, the SDK signs a new assertion. The IdP refuses a repeated `jti`, so an assertion is
+never reused.
+
+| | Value | CIDP IdP (dp-idp) |
+|---|---|---|
+| `alg` | `ES256` (EC P-256), `RS256` or `PS256` (RSA 2048 to 4096 bits) | `cidp-jose/src/assertion.rs` `AssertionAlg` |
+| `iss`, `sub` | the client id | `check_claims` |
+| `aud` | the issuer from the discovery document. The token endpoint is accepted too, but the IdP logs it | `client_auth.rs` |
+| `jti` | 32 random bytes, new each time | `assertion_jti_use` (replay) |
+| `iat`, `exp` | now, now + 60 s (the IdP allows at most 300 s and 60 s of clock skew) | `MAX_ASSERTION_LIFETIME_SECS` |
+| `kid` | `key_id` / `CIDP_CLIENT_KEY_ID`; without it the client must have exactly one key | `verify_assertion` |
+| `client_assertion_type` | `urn:ietf:params:oauth:client-assertion-type:jwt-bearer` | `CLIENT_ASSERTION_TYPE` |
+
+```sh
+cidp keygen ~/.cidp/svc-project-etl.pem --kid etl-2026-12   # ES256; --alg RS256 --bits 3072 for RSA
+# prints the public JWK; the key file is created 0600 and never overwritten
+cidp jwk ~/.cidp/svc-project-etl.pem --kid etl-2026-12      # the public JWK of an existing key
+```
+
+Register the public JWK with the IdP's admin API. It is one public JWK with a `kid` of 1 to 255 bytes; the API
+refuses private members. Add it to an existing `private_key_jwt` client with `POST /admin/v1/clients/{id}/keys`
+(the body is the JWK, with an `Idempotency-Key` header). Or create the client with
+`auth_method: "private_key_jwt"` and `credential: {"jwk": {...}}`.
+
+```python
+from cidp_sdk import CIDPClient, PrivateKeyJwt
+
+client = CIDPClient(host=..., client_id="svc-project-etl", private_key_file="/run/secrets/etl.pem",
+                    key_id="etl-2026-12")       # or private_key=<PEM bytes>, or CIDP_CLIENT_KEY_FILE
+signer = PrivateKeyJwt.from_file("svc-project-etl", "/run/secrets/etl.pem", kid="etl-2026-12")
+signer.public_jwk()                             # what to register
+```
+
+- A connection has a secret or a key, never both. A kind given as an argument wins. If both come from the
+  environment or a profile, you get `ambiguous_auth`.
+- A key file that group or others may read gets a `RuntimeWarning`. Keys with a passphrase work only from Python
+  (`PrivateKeyJwt(..., password=...)`).
+- The key, its PEM and the assertions never appear in a `repr`, an error or a log.
 
 ## Use
 
@@ -259,7 +309,8 @@ cidp events --since <id>                 # your changes as they commit, until Ct
   you repeat it), 130 interrupted. Exit 2 is also an unconfirmed `DELETE` without a
   terminal.
 - There is no option for a token or secret. The CLI signs in as you (`cidp login`, a browser) or as a service
-  principal (`CIDP_CLIENT_ID` and `CIDP_CLIENT_SECRET`, or a `client_credentials` profile). A bare token
+  principal (`CIDP_CLIENT_ID` and `CIDP_CLIENT_SECRET` or `CIDP_CLIENT_KEY_FILE`, or a `client_credentials`
+  profile). A bare token
   (`CIDP_TOKEN`, a `token_env` profile) is refused with exit 3 (`token_not_for_cli`): it cannot be renewed, so a long
   command would fail when it expires. The SDK still accepts one.
 - Exit code 1: the command ran but what it asked for did not happen (a deploy with errors, an upload not staged or

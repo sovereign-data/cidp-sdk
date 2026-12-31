@@ -547,6 +547,10 @@ def register(cli: Any) -> None:
             env_vars["CIDP_CLIENT_ID"] = conn.client_id
         if conn.upstream_idp:
             env_vars["CIDP_UPSTREAM_IDP"] = conn.upstream_idp
+        if conn.private_key_file:  # the path and the kid only, never the key
+            env_vars["CIDP_CLIENT_KEY_FILE"] = conn.private_key_file
+        if conn.key_id:
+            env_vars["CIDP_CLIENT_KEY_ID"] = conn.key_id
         if state.output in (cli.Output.json, cli.Output.jsonl):
             cli.out.print(json.dumps({"env": env_vars}, indent=None if state.output is cli.Output.jsonl else 2),
                           markup=False)  # fmt: skip

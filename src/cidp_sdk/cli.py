@@ -21,6 +21,7 @@ import csv
 import itertools
 import json
 import logging
+import os
 import queue
 import re
 import sys
@@ -39,7 +40,7 @@ try:
 except ImportError as e:  # pragma: no cover - the extra is missing
     raise SystemExit("The cidp command needs the cli extra: pip install 'cidp-sdk[cli]'") from e
 
-from cidp_sdk import __version__, auth, config, services
+from cidp_sdk import __version__, auth, client_assertion, config, services
 from cidp_sdk._events import Follower
 from cidp_sdk._http import _Redact, raw_body
 from cidp_sdk._operations import OPERATIONS
@@ -111,8 +112,9 @@ def _device_prompt(prompt: auth.DevicePrompt) -> None:
 
 SIGN_IN = (
     "The CLI signs in as you (`cidp login`, browser or `--device`), via upstream JWT exchange "
-    "(CIDP_UPSTREAM_TOKEN + CIDP_CLIENT_ID + CIDP_CLIENT_SECRET, or a token_exchange profile), or as a service "
-    "principal (CIDP_CLIENT_ID and CIDP_CLIENT_SECRET, or a client_credentials profile). Unset CIDP_TOKEN: a bare "
+    "(CIDP_UPSTREAM_TOKEN + CIDP_CLIENT_ID + CIDP_CLIENT_SECRET or CIDP_CLIENT_KEY_FILE, or a token_exchange profile), "
+    "or as a service principal (CIDP_CLIENT_ID and CIDP_CLIENT_SECRET, or CIDP_CLIENT_KEY_FILE for private_key_jwt, "
+    "or a client_credentials profile). Unset CIDP_TOKEN: a bare "
     "token is for the SDK"
 )
 
@@ -178,7 +180,8 @@ def main(
     version: Annotated[bool, typer.Option("--version", callback=_version, is_eager=True, help="The version")] = False,
 ) -> None:  # fmt: skip
     """Connect as the SDK does: options, then CIDP_* variables, then a profile. Sign in with `cidp login` (a browser;
-    the refresh token stays in the OS keyring) or as a service principal (CIDP_CLIENT_SECRET), never with an option."""
+    the refresh token stays in the OS keyring) or as a service principal (CIDP_CLIENT_SECRET, or CIDP_CLIENT_KEY_FILE
+    for private_key_jwt), never with an option."""
     ctx.obj = State(profile=profile, host=host, workspace=workspace, output=output, debug=debug)
 
 
@@ -305,7 +308,7 @@ def login(
         if exchange and client.connection.auth != "token_exchange":
             raise ConfigError(
                 "Upstream exchange sign-in needs CIDP_UPSTREAM_TOKEN (or a token_exchange profile) "
-                "with CIDP_CLIENT_ID and CIDP_CLIENT_SECRET",
+                "with CIDP_CLIENT_ID and CIDP_CLIENT_SECRET or CIDP_CLIENT_KEY_FILE",
                 code="exchange_not_configured",
             )
         if state.device and isinstance(client.tokens, auth.ClientCredentials):
@@ -349,11 +352,65 @@ def show_config(ctx: typer.Context) -> None:
 
     def work(client: CIDPClient, state: State) -> None:
         c = client.connection
-        record = {"host": c.host, "profile": c.profile, "auth": c.auth, "workspace": c.workspace,
-                  **{k: v for k, v in _plain(client.config).items()}}  # fmt: skip
+        record: dict[str, Any] = {"host": c.host, "profile": c.profile, "auth": c.auth, "workspace": c.workspace}
+        if c.auth in ("client_credentials", "token_exchange"):
+            # The method and the key's path and kid; never the secret or the key.
+            record["client_auth"] = "private_key_jwt" if c.uses_private_key else "client_secret_post"
+            if c.uses_private_key:
+                record["private_key_file"] = c.private_key_file
+                record["key_id"] = c.key_id
+        record.update(_plain(client.config))
         emit_one(state, record)
 
     _run(ctx, work)
+
+
+AlgOpt = Annotated[str, typer.Option("--alg", help="ES256 (EC P-256), RS256 or PS256 (RSA)")]
+KidOpt = Annotated[str | None, typer.Option("--kid", help="The key id to register (default: RFC 7638 thumbprint)")]
+
+
+@app.command()
+def keygen(
+    key_out: Annotated[
+        Path, typer.Argument(metavar="OUT", help="Where to write the private key (PEM, chmod 600; never overwritten)")
+    ],
+    alg: AlgOpt = "ES256",
+    kid: KidOpt = None,
+    bits: Annotated[int, typer.Option("--bits", help="RSA key size, 2048 to 4096")] = 3072,
+) -> None:
+    """Make a key pair for private_key_jwt: write the private key to OUT and print the public JWK to register
+    (POST /admin/v1/clients/{id}/keys). Then set CIDP_CLIENT_KEY_FILE=OUT and CIDP_CLIENT_KEY_ID to its kid."""
+    try:
+        pem, key = client_assertion.generate(alg, bits=bits)
+        jwk = client_assertion.public_jwk(key, kid=kid, alg=alg)
+    except CIDPError as e:
+        _fail(e)
+    path = key_out.expanduser()
+    try:
+        # O_EXCL: never replace a key; 0600 from the start, so the key is never readable by others.
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError:
+        _fail(ConfigError(f"{path} exists: choose another path", code="key_file_exists"))
+    except OSError as e:
+        _fail(ConfigError(f"{path} could not be created ({type(e).__name__})", code="key_file_unwritable"))
+    with os.fdopen(fd, "wb") as f:
+        f.write(pem)
+    out.print(json.dumps(jwk, indent=2), markup=False)
+    err.print(f"Private key written to {path}. Register the public JWK above; kid {jwk['kid']}.", markup=False)
+
+
+@app.command()
+def jwk(
+    key_file: Annotated[Path, typer.Argument(help="A PEM private key (RSA 2048 to 4096 bits or EC P-256)")],
+    alg: Annotated[str | None, typer.Option("--alg", help="RS256 or PS256 for an RSA key (default RS256)")] = None,
+    kid: KidOpt = None,
+) -> None:
+    """Print the public JWK of an existing private key, to register for private_key_jwt. Never prints the key."""
+    try:
+        signer = client_assertion.PrivateKeyJwt.from_file("jwk", key_file, kid=kid, alg=alg)
+        out.print(json.dumps(signer.public_jwk(), indent=2), markup=False)
+    except CIDPError as e:
+        _fail(e)
 
 
 # --- workspaces and catalogs -------------------------------------------------------------------------------------

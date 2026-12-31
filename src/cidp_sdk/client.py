@@ -13,6 +13,7 @@ import httpx
 from cidp_sdk import _models as m
 from cidp_sdk import auth, config, iceberg, services, spark
 from cidp_sdk._http import Http, TokenSource
+from cidp_sdk.client_assertion import PrivateKeyJwt
 from cidp_sdk.errors import ConfigError
 from cidp_sdk.objects import WorkspaceRef
 
@@ -25,12 +26,16 @@ class CIDPClient:
 
     ``transport`` replaces the network for both the service and the issuer (tests, a proxy). The deployment's
     ``/v1/config`` is read once, without a token; it names the issuer, the public client and Polaris.
+
+    A service principal authenticates with ``client_secret`` or, for ``private_key_jwt``, with ``private_key`` (PEM)
+    or ``private_key_file`` and the registered ``key_id``; each request then carries a new signed assertion.
     """
 
     def __init__(self, profile: str | None = None, *, host: str | None = None, token: str | None = None,
                  client_id: str | None = None, client_secret: str | None = None,
                  upstream_token: str | Callable[[], str] | None = None, upstream_idp: str | None = None,
-                 audience: str | None = None, device: bool = False,
+                 audience: str | None = None, device: bool = False, private_key: bytes | str | None = None,
+                 private_key_file: str | os.PathLike[str] | None = None, key_id: str | None = None,
                  device_notify: Callable[[auth.DevicePrompt], Any] | None = None, workspace: str | None = None,
                  env: Mapping[str, str] | None = None, transport: httpx.BaseTransport | None = None,
                  timeout: float = 60.0, verify: Any = True, opener: Callable[[str], Any] = webbrowser.open,
@@ -38,7 +43,9 @@ class CIDPClient:
                  sleep: Callable[[float], Any] = time.sleep):  # fmt: skip
         self.connection = config.resolve(profile=profile, host=host, token=token, client_id=client_id,
                                          client_secret=client_secret, workspace=workspace, device=device,
-                                         upstream_token=upstream_token, upstream_idp=upstream_idp, env=env)  # fmt: skip
+                                         upstream_token=upstream_token, upstream_idp=upstream_idp,
+                                         private_key=private_key, private_key_file=private_key_file, key_id=key_id,
+                                         env=env)  # fmt: skip
         self._http = Http(self.connection.host, None, transport=transport, timeout=timeout, verify=verify)
         self._idp = httpx.Client(transport=transport, timeout=timeout, verify=verify, follow_redirects=False)
         try:
@@ -132,15 +139,15 @@ class CIDPClient:
             return auth.StaticToken(c.token)
         endpoints = auth._Endpoints(self.config.issuer, self._idp)
         if c.auth == "client_credentials":
-            assert c.client_id is not None and c.client_secret is not None
-            return auth.ClientCredentials(endpoints, c.client_id, c.client_secret, self._idp, clock)
+            assert c.client_id is not None
+            return auth.ClientCredentials(endpoints, c.client_id, self._credential(), self._idp, clock)
         if c.auth == "token_exchange":
             effective_upstream = upstream_token if upstream_token is not None else c.upstream_token
-            assert c.client_id is not None and c.client_secret is not None and effective_upstream is not None
+            assert c.client_id is not None and effective_upstream is not None
             return auth.UpstreamTokenExchange(
                 endpoints,
                 c.client_id,
-                c.client_secret,
+                self._credential(),
                 effective_upstream,
                 self._idp,
                 audience=audience,
@@ -162,6 +169,17 @@ class CIDPClient:
                 sleep=sleep,
             )
         return auth.BrowserLogin(endpoints, client_id, store, self._idp, opener=opener, clock=clock)
+
+    def _credential(self) -> auth.ClientCredential:
+        """The confidential client's secret, or a ``PrivateKeyJwt`` signer from its key."""
+        c = self.connection
+        assert c.client_id is not None
+        if c.private_key is not None:
+            return PrivateKeyJwt(c.client_id, c.private_key, kid=c.key_id)
+        if c.private_key_file is not None:
+            return PrivateKeyJwt.from_file(c.client_id, c.private_key_file, kid=c.key_id)
+        assert c.client_secret is not None
+        return c.client_secret
 
     def __repr__(self) -> str:
         return f"CIDPClient(host={self.connection.host!r}, auth={self.connection.auth!r})"
